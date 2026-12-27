@@ -1,0 +1,189 @@
+{
+  "run_id": "stage2-baseline-rewrite-test-v1__bm25_lucene",
+  "benchmark_version": "stage1-mini-v1 (UNREVIEWED snapshot; R1 query validation pending; A1 passage verdicts partial)",
+  "status": "UNREVIEWED - process test only",
+  "system_id": "bm25_lucene912_persian",
+  "system_family": "bm25",
+  "tier": "off_the_shelf",
+  "track": "baseline_rewrite",
+  "model_id": null,
+  "model_revision": null,
+  "weight_file": null,
+  "tokenizer_id": "org.apache.lucene.analysis.fa.PersianAnalyzer (Lucene 9.12.0)",
+  "tokenizer_revision": "9.12.0",
+  "code_commit": null,
+  "code_sha256": {
+    "run_test_retrieval.py": "fc560895520c16eb88e24d5ec52e2d94ff700968d80b778a5d08f2752d34909e",
+    "exploratory/run_bm25.py": "0aeb1c28238c27ef9a130ef98d47d14e949abdf0fdb3b26185f83b81abe03954",
+    "exploratory/bm25_lucene/Bm25Lucene.java": "d6aa6d73d9662a75a3cdb10316662d43514e22da38fccaa45d26ac39b882306f",
+    "exploratory/bm25_lucene/classes/Bm25Lucene.class": "a7d2f84af233471daab7ca6772706b1f2121bdedffa463ffb1fc7011eea3e102"
+  },
+  "license": "Apache-2.0 (Apache Lucene 9.12.0)",
+  "pooling": null,
+  "similarity": "bm25",
+  "query_template": "{text}",
+  "document_template": "{index_text}",
+  "prompt_name": null,
+  "rewrite_component": {
+    "type": "transliteration",
+    "version": "elektito/finglish 1.5.1 @ b71250293c26ba5401cc156a88b6da340a52ed6b + punctuation wrapper v1",
+    "applies_to": "query",
+    "rules_or_lexicon_sha256": "2b3b02beed55a3f61d0549eb5aa95cc8ade5626a05ae8ec545186bfefc9a29c4",
+    "model_id": null,
+    "model_revision": null,
+    "model_license": "MIT",
+    "model_source": "https://github.com/elektito/finglish",
+    "model_commit": "b71250293c26ba5401cc156a88b6da340a52ed6b",
+    "library_version": "1.5.1",
+    "parameters": {
+      "max_word_size": 15,
+      "cutoff": 3,
+      "candidate_selection": "top candidate by library confidence",
+      "tie_break": "library candidate order (highest confidence; first among equal-confidence candidates as returned by f2p_word)",
+      "script_routing": "pass through if any Arabic-script letter; transliterate if ASCII-Latin-only; otherwise logged failure",
+      "separator_handling": "tokenize ASCII Latin letter runs [A-Za-z]+ with f2p_word; preserve every non-Latin-letter character verbatim in place"
+    },
+    "vendor_data_sha256": {
+      "finglish/__init__.py": "34ad1de11a8793874d90820b65131e076092ecb6670d907913b71a89f7602657",
+      "finglish/version.py": "717bb942496df9390cdb661b60e3bc8dfafa08e07ca7684573602d65cf4ad4db",
+      "finglish/f2p.py": "f402b588679e77d1586c3253aa82613cfad56f890f822b1ed1e0afd677b8621c",
+      "finglish/f2p-beginning.txt": "fe2ac2b0e7099a9bea678cf312939feca2b2fa430b0016f5574ba25353379074",
+      "finglish/f2p-middle.txt": "4fae9c54e906aa9fd0785306e0e191d2812f64ce68e700b5b6b9c31468db4bff",
+      "finglish/f2p-ending.txt": "f27ec008dad6349447fdd653dd7debf21692af0dba88e8409e6e62e65589683b",
+      "finglish/f2p-dict.txt": "25fb290f6647ba073146e90df795a937aacf5c6f191ddfdd4ccf279f1a9529e3",
+      "finglish/persian-word-freq.txt": "05e91f5ae20a7dda6cb260b41afc59d45e0ff881706f9add5b719a43f5c1fc3d"
+    },
+    "prompt_template": null,
+    "temperature": null,
+    "seed": null,
+    "rewritten_text_log": "stage-2/baseline_rewrite/runs/test_v1/rewritten_text_log.jsonl",
+    "rewritten_text_log_sha256": "4d579c537123f70c338007ea00c8d96fb98d36f5b318acd535013fc432b6dd3b",
+    "code_sha256": {
+      "baseline_norm.py": "634a70c9084ba5c31f9e0037dc74842aeaf79c15793b775baa3e3411144117bf",
+      "rewriter.py": "a74faf02ca00c3b35561fdcc4368525b3a98a835a308201da990f426e2619471",
+      "run_test.py": "7a40bec5a00122d8979b800cd815b0d49417351630f966bc48bc0fbb1488fd0e"
+    },
+    "tuned": false,
+    "tuning_note": "No tuning; frozen dev_v1 configuration and default data/parameters applied unchanged. No hand fixes.",
+    "frozen_dev_v1_rewriter_sha256": "a74faf02ca00c3b35561fdcc4368525b3a98a835a308201da990f426e2619471",
+    "frozen_dev_v1_baseline_norm_sha256": "634a70c9084ba5c31f9e0037dc74842aeaf79c15793b775baa3e3411144117bf"
+  },
+  "max_query_tokens": null,
+  "max_document_tokens": null,
+  "truncation_side": null,
+  "dtype": null,
+  "batch_size_query": 1,
+  "batch_size_document": null,
+  "framework_versions": {
+    "python": "3.12.0",
+    "java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+    "lucene": "9.12.0"
+  },
+  "hardware": {
+    "gpu": "not used (CPU-only run)",
+    "cpu": "Intel64 Family 6 Model 151 Stepping 5, GenuineIntel",
+    "cpu_count": 8,
+    "vram_gb": null,
+    "driver": null,
+    "cuda": null
+  },
+  "index": {
+    "type": "exact",
+    "params": {
+      "directory": "ByteBuffersDirectory (in-memory)",
+      "field": "contents",
+      "index_text": "title + '\\n' + text when title non-empty, else text",
+      "field_weights": "none (single field)",
+      "num_docs": 30
+    },
+    "verified_ann_recall_at_5": null
+  },
+  "bm25": {
+    "implementation": "Apache Lucene 9.12.0",
+    "similarity_class": "org.apache.lucene.search.similarities.BM25Similarity",
+    "k1": 1.2,
+    "b": 0.75,
+    "discount_overlaps": true,
+    "analyzer_class": "org.apache.lucene.analysis.fa.PersianAnalyzer",
+    "analyzer_chain": [
+      "PersianCharFilter (ZWNJ -> space)",
+      "StandardTokenizer",
+      "DecimalDigitFilter",
+      "ArabicNormalizationFilter",
+      "PersianNormalizationFilter",
+      "LowerCaseFilter",
+      "PersianStopFilter (default stopword set)"
+    ],
+    "stopword_set": "PersianAnalyzer.getDefaultStopSet()",
+    "query_builder": "org.apache.lucene.util.QueryBuilder.createBooleanQuery('contents', text); default SHOULD operator",
+    "jars": [
+      {
+        "name": "lucene-core-9.12.0.jar",
+        "sha256": "6c7b774b75cd8f369e246f365a47caa54ae991cae6afa49c7f339e9921ca58a0"
+      },
+      {
+        "name": "lucene-analysis-common-9.12.0.jar",
+        "sha256": "8c79d8741f711cc6d7501805b03f7b5f505805d09cab1beb95f0be24b6d27655"
+      }
+    ],
+    "jdk": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+    "per_query_stats_path": "stage-2/baseline_rewrite/runs/test_v1/bm25_lucene/stats.json",
+    "analyzed_tokens_path": "stage-2/baseline_rewrite/runs/test_v1/bm25_lucene/tokens.tsv",
+    "class_file_sha256": "a7d2f84af233471daab7ca6772706b1f2121bdedffa463ffb1fc7011eea3e102"
+  },
+  "tie_break": "score desc, doc_id asc",
+  "query_independence_attestation": true,
+  "submission_date": "2026-12-27",
+  "wall_clock_seconds": 1.0162,
+  "notes": "UNREVIEWED baseline_rewrite test process run (contaminated; queries seen before). Frozen exploratory BM25 config applied unchanged to rewritten test queries. Corpus documents are raw (baseline_rewrite is query-only; no document normalization in this run). The 20 Persian-script queries are unchanged by the rewrite; only 5 Finglish queries differ. No tuning or hand fixes. Separate baseline table, not primary_native.",
+  "normalization_component": {
+    "type": "deterministic_norm",
+    "id": "baseline-norm-v1",
+    "version": "1.0.0",
+    "applies_to": "query",
+    "recipe_declared_applies_to": "query+document",
+    "documents_normalized_in_this_run": false,
+    "documents_note": "baseline_rewrite is query-only (spec §6.6 B2): documents are not rewritten or normalized in this run; the frozen corpus/index of the exploratory baseline is reused unchanged so the before/after contrast isolates the query rewrite. This matches dev_v1, where no corpus was supplied and only queries were normalized. A document-normalizing run would be a separate baseline_norm variant.",
+    "recipe_spec": {
+      "id": "baseline-norm-v1",
+      "version": "1.0.0",
+      "steps": [
+        "Unicode NFKC normalization",
+        "unify Arabic letter forms: U+064A -> U+06CC, U+0643 -> U+06A9, U+0649 -> U+06CC",
+        "remove Arabic tatweel U+0640",
+        "map Arabic-Indic digits U+0660-U+0669 and Extended Arabic-Indic digits U+06F0-U+06F9 to ASCII 0-9",
+        "collapse ZWNJ runs; remove ZWNJ at string boundaries or adjacent to whitespace",
+        "collapse Unicode whitespace runs to one ASCII space and strip ends"
+      ],
+      "excluded": [
+        "spell correction",
+        "transliteration",
+        "query expansion",
+        "translation",
+        "LLM rewriting"
+      ],
+      "applies_to": "query+document"
+    },
+    "rules_or_lexicon_sha256": "634a70c9084ba5c31f9e0037dc74842aeaf79c15793b775baa3e3411144117bf",
+    "code_sha256": {
+      "baseline_norm.py": "634a70c9084ba5c31f9e0037dc74842aeaf79c15793b775baa3e3411144117bf"
+    }
+  },
+  "applies_to": "query",
+  "documents_normalized_in_this_run": false,
+  "query_text_source": "stage-2/baseline_rewrite/runs/test_v1/rewritten_text_log.jsonl (rewritten_text field)",
+  "corpus_file": "stage-1/templates/public/corpus.jsonl",
+  "corpus_sha256": "d3066038a4698a0ba479532df5063db4297ef8281c400d9310c554cddaead3b6",
+  "before_rankings_path": "stage-2/exploratory/rankings/bm25_lucene.jsonl",
+  "before_rankings_sha256": "0f79c66e6e2e876aa28022a59f21a2ea0b5449a2bd2803050770a621baf4ebf9",
+  "frozen_exploratory_manifest": "stage-2/exploratory/manifests/bm25_lucene.json",
+  "frozen_exploratory_manifest_sha256": "36b9c1ac437c885121def5ed88b26d87f5cd846129f37ecf344673ab32a22892",
+  "retrieval_config_unchanged_vs_exploratory": true,
+  "tuned": false,
+  "tuning_note": "No tuning after seeing results; frozen exploratory retrieval configuration applied unchanged.",
+  "test_queries_already_seen_earlier": true,
+  "confirmatory": false,
+  "contamination_note": "UNREVIEWED, contaminated process run: the test queries were already seen earlier during the Stage 2 exploratory baseline, including rankings and rank-1 misses. This is a separate baseline table, not primary_native, and not a benchmark result.",
+  "rankings_path": "stage-2/baseline_rewrite/runs/test_v1/rankings/bm25_lucene.jsonl",
+  "rankings_sha256": "4f4391ce4d9a3e8c2d4b3ea1cefef2cf0ed2cb3912d20ab709dc46eb2c430205"
+}

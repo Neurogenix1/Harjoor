@@ -1,0 +1,16 @@
+{
+  "version": "stage1-mini-v1",
+  "group_key": "need_id",
+  "seed": "stage1-mini-2026-12-26",
+  "splits": {
+    "train": [],
+    "dev": [],
+    "test": [
+      "n_7k2m9x",
+      "n_4p8q1v",
+      "n_9r3t6w",
+      "n_2h5n8c",
+      "n_6s1y4b"
+    ]
+  }
+}

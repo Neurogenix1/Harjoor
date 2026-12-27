@@ -1,0 +1,5 @@
+status,system_id,system_display,non_finglish_queries,non_finglish_text_unchanged,ranking_pairs_identical,score_rows_checked,score_rows_identical,max_abs_score_diff,scores_bit_identical,rankings_identical,non_finglish_variant_metrics_identical,analyzed_tokens_identical_non_finglish
+UNREVIEWED - process test only,bm25_lucene,BM25 (Lucene 9.12 PersianAnalyzer),20,20,20,600,600,0.000000000000,True,True,True,20
+UNREVIEWED - process test only,multilingual_e5_small,multilingual-e5-small,20,20,20,600,600,0.000000000000,True,True,True,
+UNREVIEWED - process test only,yalda_embedding,Yalda-Embedding,20,20,20,600,600,0.000000000000,True,True,True,
+UNREVIEWED - process test only,bge_m3,bge-m3,20,20,20,600,600,0.000000000000,True,True,True,

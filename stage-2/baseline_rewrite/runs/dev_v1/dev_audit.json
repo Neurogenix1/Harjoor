@@ -1,0 +1,1164 @@
+{
+  "run_id": "stage2-baseline-rewrite-dev-v1",
+  "audit_date": "2026-12-27",
+  "scope": "dev only (20 synthetic dev queries); no test data; no retrievers run",
+  "query_count": 20,
+  "overall": {
+    "normalization_changed": 0,
+    "normalization_change_rate": 0.0,
+    "rewriter_changed": 5,
+    "rewrite_change_rate": 0.25,
+    "pipeline_changed": 5,
+    "pipeline_change_rate": 0.25,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "empty_outputs": 0,
+    "empty_output_rate": 0.0,
+    "routes": {
+      "passthrough_arabic_script": 15,
+      "transliterate_latin": 5
+    },
+    "persian_script_rows": 15,
+    "persian_script_verbatim_pass_through": 15,
+    "persian_script_pass_through_rate": 1.0,
+    "finglish_nonempty_persian_outputs": 5,
+    "finglish_residual_latin_rows": []
+  },
+  "by_variant": {
+    "colloquial": {
+      "queries": 5,
+      "normalization_changed": 0,
+      "rewriter_changed": 0,
+      "pipeline_changed": 0,
+      "failures": 0,
+      "empty_outputs": 0,
+      "verbatim_pass_through": 5,
+      "query_ids": [
+        "q_2d89e72b",
+        "q_3420e67c",
+        "q_7df8ea8b",
+        "q_afb8fa7c",
+        "q_c59eee84"
+      ]
+    },
+    "finglish": {
+      "queries": 5,
+      "normalization_changed": 0,
+      "rewriter_changed": 5,
+      "pipeline_changed": 5,
+      "failures": 0,
+      "empty_outputs": 0,
+      "verbatim_pass_through": 0,
+      "query_ids": [
+        "q_0936d39f",
+        "q_3028cc21",
+        "q_41bbdeee",
+        "q_85853b9e",
+        "q_fb465201"
+      ]
+    },
+    "typo": {
+      "queries": 5,
+      "normalization_changed": 0,
+      "rewriter_changed": 0,
+      "pipeline_changed": 0,
+      "failures": 0,
+      "empty_outputs": 0,
+      "verbatim_pass_through": 5,
+      "query_ids": [
+        "q_06b55814",
+        "q_36970b5c",
+        "q_9c85cfd2",
+        "q_d92c8a98",
+        "q_f832d07a"
+      ]
+    },
+    "english_mix": {
+      "queries": 5,
+      "normalization_changed": 0,
+      "rewriter_changed": 0,
+      "pipeline_changed": 0,
+      "failures": 0,
+      "empty_outputs": 0,
+      "verbatim_pass_through": 5,
+      "query_ids": [
+        "q_012321fe",
+        "q_0d5a3565",
+        "q_64123f2a",
+        "q_7f3ba54c",
+        "q_dbf8e4b4"
+      ]
+    }
+  },
+  "word_accuracy_definition": {
+    "method": "align whitespace-separated word tokens after stripping leading/trailing punctuation; ZWNJ is kept as a word character; exact token equality; no stemming or fuzzy matching; denominator = matching colloquial query word count",
+    "note": "Evaluator-side comparison only. The rewriter received neither the colloquial query nor metadata.",
+    "micro_matched": 24,
+    "micro_reference_words": 35,
+    "micro_accuracy": 0.6857142857142857,
+    "macro_accuracy": 0.6645021645021645,
+    "full_string_exact_matches": 0,
+    "raw_whitespace_token_matches": 18,
+    "raw_whitespace_reference_tokens": 35
+  },
+  "finglish_vs_colloquial": [
+    {
+      "need_id": "n_6b7bf7aa",
+      "label_fa": "لغو",
+      "gloss_en": "cancellation",
+      "finglish_query_id": "q_41bbdeee",
+      "colloquial_query_id": "q_2d89e72b",
+      "finglish_input": "ta ki mitunam sefaresham ro konsel konam?",
+      "normalized_input": "ta ki mitunam sefaresham ro konsel konam?",
+      "rewritten_output": "تا کی میتونم سفرشم رو کنسل کنم?",
+      "matching_colloquial": "تا کی می‌تونم سفارشم رو کنسل کنم؟",
+      "matched_words": 5,
+      "reference_word_count": 7,
+      "output_word_count": 7,
+      "word_accuracy": 0.7142857142857143,
+      "mismatches": [
+        {
+          "position": 3,
+          "rewritten_word": "میتونم",
+          "colloquial_word": "می‌تونم"
+        },
+        {
+          "position": 4,
+          "rewritten_word": "سفرشم",
+          "colloquial_word": "سفارشم"
+        }
+      ],
+      "raw_whitespace_token_matches": 4,
+      "raw_whitespace_reference_count": 7,
+      "full_string_exact_match": false,
+      "output_word_tokens": [
+        "تا",
+        "کی",
+        "میتونم",
+        "سفرشم",
+        "رو",
+        "کنسل",
+        "کنم"
+      ],
+      "colloquial_word_tokens": [
+        "تا",
+        "کی",
+        "می‌تونم",
+        "سفارشم",
+        "رو",
+        "کنسل",
+        "کنم"
+      ],
+      "residual_latin_tokens": [],
+      "rewrite_status": "transliterated",
+      "word_records": [
+        {
+          "input_word": "ta",
+          "output_word": "تا",
+          "confidence": 1.0,
+          "candidates": [
+            {
+              "word": "تا",
+              "confidence": 1.0
+            },
+            {
+              "word": "طا",
+              "confidence": 0.0001253020674841135
+            }
+          ],
+          "residual_latin": false
+        },
+        {
+          "input_word": "ki",
+          "output_word": "کی",
+          "confidence": 1.0,
+          "candidates": [
+            {
+              "word": "کی",
+              "confidence": 1.0
+            },
+            {
+              "word": "کیع",
+              "confidence": 0.0
+            }
+          ],
+          "residual_latin": false
+        },
+        {
+          "input_word": "mitunam",
+          "output_word": "میتونم",
+          "confidence": 1.0,
+          "candidates": [
+            {
+              "word": "میتونم",
+              "confidence": 1.0
+            },
+            {
+              "word": "میتونعم",
+              "confidence": 0.0
+            },
+            {
+              "word": "میتونام",
+              "confidence": 0.0
+            }
+          ],
+          "residual_latin": false
+        },
+        {
+          "input_word": "sefaresham",
+          "output_word": "سفرشم",
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "word": "سفرشم",
+              "confidence": 0.0
+            },
+            {
+              "word": "سفرشعم",
+              "confidence": 0.0
+            },
+            {
+              "word": "سفرشام",
+              "confidence": 0.0
+            }
+          ],
+          "residual_latin": false
+        },
+        {
+          "input_word": "ro",
+          "output_word": "رو",
+          "confidence": 1.0,
+          "candidates": [
+            {
+              "word": "رو",
+              "confidence": 1.0
+            },
+            {
+              "word": "ر",
+              "confidence": 0.17082961641391614
+            },
+            {
+              "word": "روع",
+              "confidence": 0.0
+            }
+          ],
+          "residual_latin": false
+        },
+        {
+          "input_word": "konsel",
+          "output_word": "کنسل",
+          "confidence": 1.0,
+          "candidates": [
+            {
+              "word": "کنسل",
+              "confidence": 1.0
+            },
+            {
+              "word": "کنسعل",
+              "confidence": 0.0
+            },
+            {
+              "word": "کنسأل",
+              "confidence": 0.0
+            }
+          ],
+          "residual_latin": false
+        },
+        {
+          "input_word": "konam",
+          "output_word": "کنم",
+          "confidence": 1.0,
+          "candidates": [
+            {
+              "word": "کنم",
+              "confidence": 1.0
+            },
+            {
+              "word": "کنام",
+              "confidence": 0.013816925734024179
+            },
+            {
+              "word": "کنعم",
+              "confidence": 0.0
+            }
+          ],
+          "residual_latin": false
+        }
+      ]
+    },
+    {
+      "need_id": "n_65553a64",
+      "label_fa": "نشانی",
+      "gloss_en": "address",
+      "finglish_query_id": "q_3028cc21",
+      "colloquial_query_id": "q_7df8ea8b",
+      "finglish_input": "chejuri adres tahvile sefaresham ro avaz konam?",
+      "normalized_input": "chejuri adres tahvile sefaresham ro avaz konam?",
+      "rewritten_output": "چجوری آدرس تحویل سفرشم رو آواز کنم?",
+      "matching_colloquial": "چجوری آدرس تحویل سفارشم رو عوض کنم؟",
+      "matched_words": 5,
+      "reference_word_count": 7,
+      "output_word_count": 7,
+      "word_accuracy": 0.7142857142857143,
+      "mismatches": [
+        {
+          "position": 4,
+          "rewritten_word": "سفرشم",
+          "colloquial_word": "سفارشم"
+        },
+        {
+          "position": 6,
+          "rewritten_word": "آواز",
+          "colloquial_word": "عوض"
+        }
+      ],
+      "raw_whitespace_token_matches": 4,
+      "raw_whitespace_reference_count": 7,
+      "full_string_exact_match": false,
+      "output_word_tokens": [
+        "چجوری",
+        "آدرس",
+        "تحویل",
+        "سفرشم",
+        "رو",
+        "آواز",
+        "کنم"
+      ],
+      "colloquial_word_tokens": [
+        "چجوری",
+        "آدرس",
+        "تحویل",
+        "سفارشم",
+        "رو",
+        "عوض",
+        "کنم"
+      ],
+      "residual_latin_tokens": [],
+      "rewrite_status": "transliterated",
+      "word_records": [
+        {
+          "input_word": "chejuri",
+          "output_word": "چجوری",
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "word": "چجوری",
+              "confidence": 0.0
+            },
+            {
+              "word": "چجوریع",
+              "confidence": 0.0
+            },
+            {
+              "word": "چجوعری",
+              "confidence": 0.0
+            }
+          ],
+          "residual_latin": false
+        },
+        {
+          "input_word": "adres",
+          "output_word": "آدرس",
+          "confidence": 1.0,
+          "candidates": [
+            {
+              "word": "آدرس",
+              "confidence": 1.0
+            },
+            {
+              "word": "ادرس",
+              "confidence": 0.016415868673050615
+            },
+            {
+              "word": "ادرث",
+              "confidence": 0.0
+            }
+          ],
+          "residual_latin": false
+        },
+        {
+          "input_word": "tahvile",
+          "output_word": "تحویل",
+          "confidence": 1.0,
+          "candidates": [
+            {
+              "word": "تحویل",
+              "confidence": 1.0
+            },
+            {
+              "word": "تهویلع",
+              "confidence": 0.0
+            },
+            {
+              "word": "تهویله",
+              "confidence": 0.0
+            }
+          ],
+          "residual_latin": false
+        },
+        {
+          "input_word": "sefaresham",
+          "output_word": "سفرشم",
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "word": "سفرشم",
+              "confidence": 0.0
+            },
+            {
+              "word": "سفرشعم",
+              "confidence": 0.0
+            },
+            {
+              "word": "سفرشام",
+              "confidence": 0.0
+            }
+          ],
+          "residual_latin": false
+        },
+        {
+          "input_word": "ro",
+          "output_word": "رو",
+          "confidence": 1.0,
+          "candidates": [
+            {
+              "word": "رو",
+              "confidence": 1.0
+            },
+            {
+              "word": "ر",
+              "confidence": 0.17082961641391614
+            },
+            {
+              "word": "روع",
+              "confidence": 0.0
+            }
+          ],
+          "residual_latin": false
+        },
+        {
+          "input_word": "avaz",
+          "output_word": "آواز",
+          "confidence": 1.0,
+          "candidates": [
+            {
+              "word": "آواز",
+              "confidence": 1.0
+            },
+            {
+              "word": "عوض",
+              "confidence": 0.5503826530612245
+            },
+            {
+              "word": "اوز",
+              "confidence": 0.07908163265306123
+            }
+          ],
+          "residual_latin": false
+        },
+        {
+          "input_word": "konam",
+          "output_word": "کنم",
+          "confidence": 1.0,
+          "candidates": [
+            {
+              "word": "کنم",
+              "confidence": 1.0
+            },
+            {
+              "word": "کنام",
+              "confidence": 0.013816925734024179
+            },
+            {
+              "word": "کنعم",
+              "confidence": 0.0
+            }
+          ],
+          "residual_latin": false
+        }
+      ]
+    },
+    {
+      "need_id": "n_d20c946e",
+      "label_fa": "زمان تحویل",
+      "gloss_en": "delivery time",
+      "finglish_query_id": "q_85853b9e",
+      "colloquial_query_id": "q_3420e67c",
+      "finglish_input": "sefaresham ki mirese dastam?",
+      "normalized_input": "sefaresham ki mirese dastam?",
+      "rewritten_output": "سفرشم کی میرس دستم?",
+      "matching_colloquial": "سفارشم کی می‌رسه دستم؟",
+      "matched_words": 2,
+      "reference_word_count": 4,
+      "output_word_count": 4,
+      "word_accuracy": 0.5,
+      "mismatches": [
+        {
+          "position": 1,
+          "rewritten_word": "سفرشم",
+          "colloquial_word": "سفارشم"
+        },
+        {
+          "position": 3,
+          "rewritten_word": "میرس",
+          "colloquial_word": "می‌رسه"
+        }
+      ],
+      "raw_whitespace_token_matches": 1,
+      "raw_whitespace_reference_count": 4,
+      "full_string_exact_match": false,
+      "output_word_tokens": [
+        "سفرشم",
+        "کی",
+        "میرس",
+        "دستم"
+      ],
+      "colloquial_word_tokens": [
+        "سفارشم",
+        "کی",
+        "می‌رسه",
+        "دستم"
+      ],
+      "residual_latin_tokens": [],
+      "rewrite_status": "transliterated",
+      "word_records": [
+        {
+          "input_word": "sefaresham",
+          "output_word": "سفرشم",
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "word": "سفرشم",
+              "confidence": 0.0
+            },
+            {
+              "word": "سفرشعم",
+              "confidence": 0.0
+            },
+            {
+              "word": "سفرشام",
+              "confidence": 0.0
+            }
+          ],
+          "residual_latin": false
+        },
+        {
+          "input_word": "ki",
+          "output_word": "کی",
+          "confidence": 1.0,
+          "candidates": [
+            {
+              "word": "کی",
+              "confidence": 1.0
+            },
+            {
+              "word": "کیع",
+              "confidence": 0.0
+            }
+          ],
+          "residual_latin": false
+        },
+        {
+          "input_word": "mirese",
+          "output_word": "میرس",
+          "confidence": 1.0,
+          "candidates": [
+            {
+              "word": "میرس",
+              "confidence": 1.0
+            },
+            {
+              "word": "میرسه",
+              "confidence": 0.2
+            },
+            {
+              "word": "میرسع",
+              "confidence": 0.0
+            }
+          ],
+          "residual_latin": false
+        },
+        {
+          "input_word": "dastam",
+          "output_word": "دستم",
+          "confidence": 1.0,
+          "candidates": [
+            {
+              "word": "دستم",
+              "confidence": 1.0
+            },
+            {
+              "word": "دستعم",
+              "confidence": 0.0
+            },
+            {
+              "word": "دستام",
+              "confidence": 0.0
+            }
+          ],
+          "residual_latin": false
+        }
+      ]
+    },
+    {
+      "need_id": "n_52791a31",
+      "label_fa": "کالای اشتباه",
+      "gloss_en": "wrong item",
+      "finglish_query_id": "q_0936d39f",
+      "colloquial_query_id": "q_c59eee84",
+      "finglish_input": "jense eshtebahi baram ferestadin, chikar konam?",
+      "normalized_input": "jense eshtebahi baram ferestadin, chikar konam?",
+      "rewritten_output": "جنس اشتباهی برم فرستدین, چیکار کنم?",
+      "matching_colloquial": "جنس اشتباهی برام فرستادین، چیکار کنم؟",
+      "matched_words": 4,
+      "reference_word_count": 6,
+      "output_word_count": 6,
+      "word_accuracy": 0.6666666666666666,
+      "mismatches": [
+        {
+          "position": 3,
+          "rewritten_word": "برم",
+          "colloquial_word": "برام"
+        },
+        {
+          "position": 4,
+          "rewritten_word": "فرستدین",
+          "colloquial_word": "فرستادین"
+        }
+      ],
+      "raw_whitespace_token_matches": 3,
+      "raw_whitespace_reference_count": 6,
+      "full_string_exact_match": false,
+      "output_word_tokens": [
+        "جنس",
+        "اشتباهی",
+        "برم",
+        "فرستدین",
+        "چیکار",
+        "کنم"
+      ],
+      "colloquial_word_tokens": [
+        "جنس",
+        "اشتباهی",
+        "برام",
+        "فرستادین",
+        "چیکار",
+        "کنم"
+      ],
+      "residual_latin_tokens": [],
+      "rewrite_status": "transliterated",
+      "word_records": [
+        {
+          "input_word": "jense",
+          "output_word": "جنس",
+          "confidence": 1.0,
+          "candidates": [
+            {
+              "word": "جنس",
+              "confidence": 1.0
+            },
+            {
+              "word": "جنسع",
+              "confidence": 0.0
+            },
+            {
+              "word": "جنسه",
+              "confidence": 0.0
+            }
+          ],
+          "residual_latin": false
+        },
+        {
+          "input_word": "eshtebahi",
+          "output_word": "اشتباهی",
+          "confidence": 1.0,
+          "candidates": [
+            {
+              "word": "اشتباهی",
+              "confidence": 1.0
+            },
+            {
+              "word": "اشتبهی",
+              "confidence": 0.0
+            },
+            {
+              "word": "اشتبهیع",
+              "confidence": 0.0
+            }
+          ],
+          "residual_latin": false
+        },
+        {
+          "input_word": "baram",
+          "output_word": "برم",
+          "confidence": 1.0,
+          "candidates": [
+            {
+              "word": "برم",
+              "confidence": 1.0
+            },
+            {
+              "word": "برام",
+              "confidence": 0.7368421052631579
+            },
+            {
+              "word": "بارام",
+              "confidence": 0.039473684210526314
+            }
+          ],
+          "residual_latin": false
+        },
+        {
+          "input_word": "ferestadin",
+          "output_word": "فرستدین",
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "word": "فرستدین",
+              "confidence": 0.0
+            },
+            {
+              "word": "فرستدیعن",
+              "confidence": 0.0
+            },
+            {
+              "word": "فرستدئین",
+              "confidence": 0.0
+            }
+          ],
+          "residual_latin": false
+        },
+        {
+          "input_word": "chikar",
+          "output_word": "چیکار",
+          "confidence": 1.0,
+          "candidates": [
+            {
+              "word": "چیکار",
+              "confidence": 1.0
+            },
+            {
+              "word": "چیکر",
+              "confidence": 0.0
+            },
+            {
+              "word": "چیکعر",
+              "confidence": 0.0
+            }
+          ],
+          "residual_latin": false
+        },
+        {
+          "input_word": "konam",
+          "output_word": "کنم",
+          "confidence": 1.0,
+          "candidates": [
+            {
+              "word": "کنم",
+              "confidence": 1.0
+            },
+            {
+              "word": "کنام",
+              "confidence": 0.013816925734024179
+            },
+            {
+              "word": "کنعم",
+              "confidence": 0.0
+            }
+          ],
+          "residual_latin": false
+        }
+      ]
+    },
+    {
+      "need_id": "n_4025773b",
+      "label_fa": "کسر وجه",
+      "gloss_en": "deduction",
+      "finglish_query_id": "q_fb465201",
+      "colloquial_query_id": "q_afb8fa7c",
+      "finglish_input": "pul az kartam kam shode vali sefaresham sabt nashode, chikar konam?",
+      "normalized_input": "pul az kartam kam shode vali sefaresham sabt nashode, chikar konam?",
+      "rewritten_output": "پول از کرتم کم شد ولی سفرشم ثبت نشده, چیکار کنم?",
+      "matching_colloquial": "پول از کارتم کم شده ولی سفارشم ثبت نشده، چیکار کنم؟",
+      "matched_words": 8,
+      "reference_word_count": 11,
+      "output_word_count": 11,
+      "word_accuracy": 0.7272727272727273,
+      "mismatches": [
+        {
+          "position": 3,
+          "rewritten_word": "کرتم",
+          "colloquial_word": "کارتم"
+        },
+        {
+          "position": 5,
+          "rewritten_word": "شد",
+          "colloquial_word": "شده"
+        },
+        {
+          "position": 7,
+          "rewritten_word": "سفرشم",
+          "colloquial_word": "سفارشم"
+        }
+      ],
+      "raw_whitespace_token_matches": 6,
+      "raw_whitespace_reference_count": 11,
+      "full_string_exact_match": false,
+      "output_word_tokens": [
+        "پول",
+        "از",
+        "کرتم",
+        "کم",
+        "شد",
+        "ولی",
+        "سفرشم",
+        "ثبت",
+        "نشده",
+        "چیکار",
+        "کنم"
+      ],
+      "colloquial_word_tokens": [
+        "پول",
+        "از",
+        "کارتم",
+        "کم",
+        "شده",
+        "ولی",
+        "سفارشم",
+        "ثبت",
+        "نشده",
+        "چیکار",
+        "کنم"
+      ],
+      "residual_latin_tokens": [],
+      "rewrite_status": "transliterated",
+      "word_records": [
+        {
+          "input_word": "pul",
+          "output_word": "پول",
+          "confidence": 1.0,
+          "candidates": [
+            {
+              "word": "پول",
+              "confidence": 1.0
+            },
+            {
+              "word": "پوعل",
+              "confidence": 0.0
+            },
+            {
+              "word": "پئول",
+              "confidence": 0.0
+            }
+          ],
+          "residual_latin": false
+        },
+        {
+          "input_word": "az",
+          "output_word": "از",
+          "confidence": 1.0,
+          "candidates": [
+            {
+              "word": "از",
+              "confidence": 1.0
+            },
+            {
+              "word": "آز",
+              "confidence": 0.00013839959738298944
+            },
+            {
+              "word": "عز",
+              "confidence": 3.984230833752726e-05
+            }
+          ],
+          "residual_latin": false
+        },
+        {
+          "input_word": "kartam",
+          "output_word": "کرتم",
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "word": "کرتم",
+              "confidence": 0.0
+            },
+            {
+              "word": "کرتعم",
+              "confidence": 0.0
+            },
+            {
+              "word": "کرتام",
+              "confidence": 0.0
+            }
+          ],
+          "residual_latin": false
+        },
+        {
+          "input_word": "kam",
+          "output_word": "کم",
+          "confidence": 1.0,
+          "candidates": [
+            {
+              "word": "کم",
+              "confidence": 1.0
+            },
+            {
+              "word": "کام",
+              "confidence": 0.058172879967226546
+            },
+            {
+              "word": "کعم",
+              "confidence": 0.0
+            }
+          ],
+          "residual_latin": false
+        },
+        {
+          "input_word": "shode",
+          "output_word": "شد",
+          "confidence": 1.0,
+          "candidates": [
+            {
+              "word": "شد",
+              "confidence": 1.0
+            },
+            {
+              "word": "سهوده",
+              "confidence": 1.0
+            },
+            {
+              "word": "سحده",
+              "confidence": 1.0
+            }
+          ],
+          "residual_latin": false
+        },
+        {
+          "input_word": "vali",
+          "output_word": "ولی",
+          "confidence": 1.0,
+          "candidates": [
+            {
+              "word": "ولی",
+              "confidence": 1.0
+            },
+            {
+              "word": "والی",
+              "confidence": 0.043329532497149374
+            },
+            {
+              "word": "وعلی",
+              "confidence": 0.0007601672367920942
+            }
+          ],
+          "residual_latin": false
+        },
+        {
+          "input_word": "sefaresham",
+          "output_word": "سفرشم",
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "word": "سفرشم",
+              "confidence": 0.0
+            },
+            {
+              "word": "سفرشعم",
+              "confidence": 0.0
+            },
+            {
+              "word": "سفرشام",
+              "confidence": 0.0
+            }
+          ],
+          "residual_latin": false
+        },
+        {
+          "input_word": "sabt",
+          "output_word": "ثبت",
+          "confidence": 1.0,
+          "candidates": [
+            {
+              "word": "ثبت",
+              "confidence": 1.0
+            },
+            {
+              "word": "ثابت",
+              "confidence": 0.8265512265512266
+            },
+            {
+              "word": "سبط",
+              "confidence": 0.010678210678210679
+            }
+          ],
+          "residual_latin": false
+        },
+        {
+          "input_word": "nashode",
+          "output_word": "نشده",
+          "confidence": 1.0,
+          "candidates": [
+            {
+              "word": "نشده",
+              "confidence": 1.0
+            },
+            {
+              "word": "نشد",
+              "confidence": 0.68017578125
+            },
+            {
+              "word": "نشود",
+              "confidence": 0.326171875
+            }
+          ],
+          "residual_latin": false
+        },
+        {
+          "input_word": "chikar",
+          "output_word": "چیکار",
+          "confidence": 1.0,
+          "candidates": [
+            {
+              "word": "چیکار",
+              "confidence": 1.0
+            },
+            {
+              "word": "چیکر",
+              "confidence": 0.0
+            },
+            {
+              "word": "چیکعر",
+              "confidence": 0.0
+            }
+          ],
+          "residual_latin": false
+        },
+        {
+          "input_word": "konam",
+          "output_word": "کنم",
+          "confidence": 1.0,
+          "candidates": [
+            {
+              "word": "کنم",
+              "confidence": 1.0
+            },
+            {
+              "word": "کنام",
+              "confidence": 0.013816925734024179
+            },
+            {
+              "word": "کنعم",
+              "confidence": 0.0
+            }
+          ],
+          "residual_latin": false
+        }
+      ]
+    }
+  ],
+  "english_preservation": {
+    "english_mix_rows": 5,
+    "rows_unchanged": 5,
+    "latin_spans_preserved": 5,
+    "latin_spans_checked": [
+      "cancel",
+      "address",
+      "order",
+      "item",
+      "order"
+    ],
+    "cancel_order_rows_intact": true,
+    "rows": [
+      {
+        "need_id": "n_6b7bf7aa",
+        "label_fa": "لغو",
+        "gloss_en": "cancellation",
+        "query_id": "q_dbf8e4b4",
+        "original_text": "تا چه زمانی می‌توانم سفارشم را cancel کنم؟",
+        "normalized_text": "تا چه زمانی می‌توانم سفارشم را cancel کنم؟",
+        "rewritten_text": "تا چه زمانی می‌توانم سفارشم را cancel کنم؟",
+        "original_latin_spans": [
+          "cancel"
+        ],
+        "rewritten_latin_spans": [
+          "cancel"
+        ],
+        "latin_spans_preserved": true,
+        "full_text_unchanged": true,
+        "punctuation_preserved": true
+      },
+      {
+        "need_id": "n_65553a64",
+        "label_fa": "نشانی",
+        "gloss_en": "address",
+        "query_id": "q_012321fe",
+        "original_text": "چگونه می‌توانم address تحویل سفارشم را تغییر دهم؟",
+        "normalized_text": "چگونه می‌توانم address تحویل سفارشم را تغییر دهم؟",
+        "rewritten_text": "چگونه می‌توانم address تحویل سفارشم را تغییر دهم؟",
+        "original_latin_spans": [
+          "address"
+        ],
+        "rewritten_latin_spans": [
+          "address"
+        ],
+        "latin_spans_preserved": true,
+        "full_text_unchanged": true,
+        "punctuation_preserved": true
+      },
+      {
+        "need_id": "n_d20c946e",
+        "label_fa": "زمان تحویل",
+        "gloss_en": "delivery time",
+        "query_id": "q_64123f2a",
+        "original_text": "order من چه زمانی به دستم می‌رسد؟",
+        "normalized_text": "order من چه زمانی به دستم می‌رسد؟",
+        "rewritten_text": "order من چه زمانی به دستم می‌رسد؟",
+        "original_latin_spans": [
+          "order"
+        ],
+        "rewritten_latin_spans": [
+          "order"
+        ],
+        "latin_spans_preserved": true,
+        "full_text_unchanged": true,
+        "punctuation_preserved": true
+      },
+      {
+        "need_id": "n_52791a31",
+        "label_fa": "کالای اشتباه",
+        "gloss_en": "wrong item",
+        "query_id": "q_7f3ba54c",
+        "original_text": "item اشتباهی دریافت کرده‌ام، چه کاری باید انجام دهم؟",
+        "normalized_text": "item اشتباهی دریافت کرده‌ام، چه کاری باید انجام دهم؟",
+        "rewritten_text": "item اشتباهی دریافت کرده‌ام، چه کاری باید انجام دهم؟",
+        "original_latin_spans": [
+          "item"
+        ],
+        "rewritten_latin_spans": [
+          "item"
+        ],
+        "latin_spans_preserved": true,
+        "full_text_unchanged": true,
+        "punctuation_preserved": true
+      },
+      {
+        "need_id": "n_4025773b",
+        "label_fa": "کسر وجه",
+        "gloss_en": "deduction",
+        "query_id": "q_0d5a3565",
+        "original_text": "مبلغ از حسابم کسر شده ولی order ثبت نشده است، چه کاری باید انجام دهم؟",
+        "normalized_text": "مبلغ از حسابم کسر شده ولی order ثبت نشده است، چه کاری باید انجام دهم؟",
+        "rewritten_text": "مبلغ از حسابم کسر شده ولی order ثبت نشده است، چه کاری باید انجام دهم؟",
+        "original_latin_spans": [
+          "order"
+        ],
+        "rewritten_latin_spans": [
+          "order"
+        ],
+        "latin_spans_preserved": true,
+        "full_text_unchanged": true,
+        "punctuation_preserved": true
+      }
+    ]
+  }
+}

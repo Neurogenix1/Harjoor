@@ -1,0 +1,120 @@
+NOTICE
+======
+
+This repository contains project-authored code, documentation, and data, together
+with references to third-party software, data, and model snapshots. Third-party
+model weights, the pinned rewriter source tree, and the Persian word-frequency
+list are not committed to this repository; they are fetched locally when needed.
+
+## 1. Project licence scope
+
+- **Code, scripts, tests, and documentation** authored for this project are
+  licensed under the MIT License; see `LICENSE`. Copyright (c) 2026 Alireza
+  Rezaei Aref and The Persian online-store retrieval robustness contributors.
+- **Project-authored or project-supplied queries, passages, annotations, and
+  metadata** -- including the Stage 1 mini-set files under `stage-1/templates/`
+  and `stage-1/review/` and the synthetic dev queries and metadata under
+  `stage-2/dev/` -- are dedicated to the public domain under CC0 1.0 Universal;
+  see `LICENSE-CC0-1.0.txt`. This applies to the extent copyright and related
+  rights are held by the project contributors. The synthetic passages in
+  `stage-1/templates/public/corpus.jsonl` also carry per-row
+  `"license": "CC0-1.0"`.
+- Third-party components retain their own licences. Nothing in this repository
+  relicenses third-party material or grants rights to model weights or upstream
+  data beyond what their own licences allow.
+
+## 2. Pinned rewriter: elektito/finglish
+
+- **Project:** `elektito/finglish` (Finglish to Persian Converter), version
+  1.5.1, commit `b71250293c26ba5401cc156a88b6da340a52ed6b`.
+- **Source:** <https://github.com/elektito/finglish>
+- **Pinning:** the 12 upstream files are listed with byte sizes, SHA-256 hashes,
+  git blob SHA-1 hashes, and pinned raw URLs in
+  `stage-2/baseline_rewrite/vendor/elektito-finglish/vendor_manifest.json`.
+  Only that manifest is tracked. The other upstream files are not redistributed
+  in this repository; `stage-2/baseline_rewrite/setup_rewriter.py` fetches and
+  verifies them from the pinned commit.
+- **Licence of the package:** MIT License. The upstream `LICENSE.txt` is fetched
+  with the package and is reproduced here for attribution:
+
+  ```text
+  The MIT License (MIT)
+  Copyright (c) 2017 Mostafa Razavi
+
+  Permission is hereby granted, free of charge, to any person obtaining
+  a copy of this software and associated documentation files (the
+  "Software"), to deal in the Software without restriction, including
+  without limitation the rights to use, copy, modify, merge, publish,
+  distribute, sublicense, and/or sell copies of the Software, and to
+  permit persons to whom the Software is furnished to do so, subject to
+  the following conditions:
+
+  The above copyright notice and this permission notice shall be
+  included in all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+  EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+  MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+  NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+  LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+  OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+  WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+  ```
+
+### 2.1 Bundled frequency data: Persian Words Frequency Database
+
+One file in the upstream snapshot, `finglish/persian-word-freq.txt` (7,111,364
+bytes), carries its own header terms, independent of the package's MIT licence:
+
+- **Work:** Persian Words Frequency Database -- Words Frequency in Persian
+  Wikipedia.
+- **Copyright:** Copyright 2012 Behnam Esfahbod.
+- **Data version:** 2012.02.02.
+- **Source:** <https://fa.wikipedia.org/>.
+- **Project page stated in the file:** <https://github.com/behnam/persian-word-frequency>
+  (returned HTTP 404 when checked on 2026-12-27).
+- **Licence stated in the file:** Creative Commons Attribution-ShareAlike 3.0
+  Unported (CC BY-SA 3.0), <https://creativecommons.org/licenses/by-sa/3.0/>.
+
+This file is **not committed to or redistributed by this repository**. It is
+part of the upstream snapshot and is fetched locally by
+`setup_rewriter.py` because the pinned rewriter requires it. Anyone who fetches,
+redistributes, or adapts this frequency list must comply with CC BY-SA 3.0,
+including attribution and share-alike requirements. The project does not take a
+position on whether rewriter outputs are adaptations of this data; that
+provenance/share-alike question remains open. The other upstream data files
+(`f2p-beginning.txt`, `f2p-middle.txt`, `f2p-ending.txt`, `f2p-dict.txt`) carry
+no per-file licence header in the pinned snapshot; they are not committed here,
+and their provenance should be confirmed before redistribution.
+
+## 3. Model snapshots (not redistributed)
+
+Model weights are fetched locally into the gitignored
+`stage-2/exploratory/models/` directory and are not part of this repository.
+Hub metadata checked on 2026-12-27:
+
+| Model | Pinned revision | Hub-declared licence | Upstream |
+|---|---|---|---|
+| `intfloat/multilingual-e5-small` | `614241f622f53c4eeff9890bdc4f31cfecc418b3` | MIT | <https://huggingface.co/intfloat/multilingual-e5-small> |
+| `Yaldat/Yalda-Embedding` | `998d1710853957d4108eff6ebebdc9474d986552` | Apache-2.0 | <https://huggingface.co/Yaldat/Yalda-Embedding> |
+| `BAAI/bge-m3` | `5617a9f61b028005a4858fdac845db406aefb181` | MIT | <https://huggingface.co/BAAI/bge-m3> |
+
+The local snapshots do not bundle the upstream licence/README files. If these
+weights are redistributed, include the upstream licence, copyright notices, and
+any model-card requirements (including the Apache License 2.0 text for
+Yalda-Embedding). The repository itself only links to these models and does not
+redistribute them.
+
+## 4. Other third-party software (not vendored)
+
+- **Apache Lucene 9.12.0** (`lucene-core`, `lucene-analysis-common`):
+  Apache License 2.0, <https://www.apache.org/licenses/LICENSE-2.0>. Supplied
+  externally by the user and verified against pinned SHA-256 hashes; not stored
+  in this repository.
+- **OpenJDK 21** (local runtime only): GPLv2 with the Classpath Exception; not
+  vendored.
+- **Python packages used at runtime** (not vendored): per installed metadata,
+  the packages include BSD-3-Clause, Apache-2.0, MIT, and other permissive
+  licences (for example numpy, scipy, scikit-learn, torch, transformers,
+  sentence-transformers, huggingface-hub, safetensors, tokenizers). Refer to
+  each package's own distribution for full licence texts.

@@ -1,0 +1,140 @@
+{
+  "run_id": "exploratory-multilingual-e5-small-20261226",
+  "benchmark_version": "stage1-mini-v1 (UNREVIEWED snapshot; R1 query validation pending; A1 passage verdicts partial)",
+  "status": "UNREVIEWED - process test only",
+  "system_id": "multilingual_e5_small",
+  "system_family": "dense",
+  "tier": "off_the_shelf",
+  "track": "primary_native",
+  "model_id": "intfloat/multilingual-e5-small",
+  "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "model_source": {
+    "type": "local_snapshot",
+    "path": "models/e5_small",
+    "fetched_from": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+  },
+  "weight_file": {
+    "name": "model.safetensors",
+    "sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+    "bytes": 470641600
+  },
+  "tokenizer_id": "intfloat/multilingual-e5-small",
+  "tokenizer_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "code_commit": null,
+  "code_sha256": {
+    "run_dense.py": "c69311bff231df71f8a3e0b483a94faf7bb73fa36adaac2253e583471d75d9f5"
+  },
+  "license": "MIT",
+  "pooling": "mean",
+  "similarity": "cosine",
+  "query_template": "query: {text}",
+  "document_template": "passage: {index_text}",
+  "query_prefix_literal": "query: ",
+  "document_prefix_literal": "passage: ",
+  "prompt_name": null,
+  "saved_prompts": {
+    "query": "",
+    "document": ""
+  },
+  "rewrite_component": {
+    "type": "none",
+    "version": null,
+    "applies_to": "none",
+    "rules_or_lexicon_sha256": null,
+    "model_id": null,
+    "model_revision": null,
+    "prompt_template": null,
+    "temperature": null,
+    "seed": null,
+    "rewritten_text_log": null
+  },
+  "max_query_tokens": 512,
+  "max_document_tokens": 512,
+  "native_max_seq_length": 512,
+  "truncation_side": "right",
+  "dtype": "float32",
+  "parameter_dtypes": [
+    "torch.float32"
+  ],
+  "floating_buffer_dtypes": [],
+  "batch_size_query": 1,
+  "batch_size_document": 16,
+  "padding_side": "right",
+  "framework_versions": {
+    "python": "3.12.0",
+    "torch": "2.13.0+cpu",
+    "transformers": "5.27.1",
+    "sentence_transformers": "6.3.0",
+    "numpy": "2.5.5",
+    "huggingface_hub": "2.8.0"
+  },
+  "hardware": {
+    "gpu": "not used (CPU-only run; torch CPU build)",
+    "cpu": "Intel64 Family 6 Model 151 Stepping 5, GenuineIntel",
+    "cpu_count": 8,
+    "vram_gb": null,
+    "driver": null,
+    "cuda": null
+  },
+  "index": {
+    "type": "exact",
+    "params": {
+      "method": "exhaustive cosine similarity over L2-normalized embeddings",
+      "num_docs": 30
+    },
+    "verified_ann_recall_at_5": null
+  },
+  "token_length_stats": {
+    "queries_including_prefix": {
+      "count": 25,
+      "min": 13,
+      "mean": 19.08,
+      "p95": 26,
+      "max": 27
+    },
+    "documents_including_prefix": {
+      "count": 30,
+      "min": 23,
+      "mean": 33.2,
+      "p95": 47,
+      "max": 52
+    }
+  },
+  "truncation_counts_by_variant": {
+    "colloquial": {
+      "count": 5,
+      "truncated_over_512": 0,
+      "max_tokens": 22
+    },
+    "english_mix": {
+      "count": 5,
+      "truncated_over_512": 0,
+      "max_tokens": 24
+    },
+    "finglish": {
+      "count": 5,
+      "truncated_over_512": 0,
+      "max_tokens": 25
+    },
+    "formal": {
+      "count": 5,
+      "truncated_over_512": 0,
+      "max_tokens": 26
+    },
+    "typo": {
+      "count": 5,
+      "truncated_over_512": 0,
+      "max_tokens": 27
+    }
+  },
+  "tie_break": "score desc, doc_id asc",
+  "query_independence_attestation": true,
+  "submission_date": "2026-12-26",
+  "wall_clock_seconds": {
+    "total": 4.959,
+    "encode_documents": 0.348,
+    "encode_queries": 0.411
+  },
+  "notes": "Exploratory process test only; mini-set is unreviewed. R1 query validation is pending, and A1's passage verdicts are only partially recorded from the supplied yes/partial/no table (schema acceptance pending). Required E5 prefixes applied: 'query: ' (trailing space) and 'passage: ' (trailing space)."
+}

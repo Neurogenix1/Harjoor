@@ -1,0 +1,5 @@
+﻿system_id,system_display,register_gap_recall_at_1,script_gap_recall_at_1,register_gap_recall_at_5,script_gap_recall_at_5,register_gap_mrr,script_gap_mrr,status
+bm25_lucene,BM25 (Lucene 9.12 PersianAnalyzer),0.0000,0.6000,0.4000,0.6000,0.0992,0.5839,UNREVIEWED - process test only
+multilingual_e5_small,multilingual-e5-small,0.6000,0.4000,0.2000,0.8000,0.4683,0.4444,UNREVIEWED - process test only
+yalda_embedding,Yalda-Embedding,0.6000,0.0000,0.0000,0.6000,0.3333,0.2277,UNREVIEWED - process test only
+bge_m3,bge-m3,0.0000,0.6000,0.0000,0.4000,0.0000,0.5278,UNREVIEWED - process test only

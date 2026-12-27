@@ -1,0 +1,133 @@
+{
+  "run_id": "stage2-baseline-rewrite-dev-v1",
+  "created_at": "2026-12-27",
+  "scope": "dev-only standalone rewrite diagnostic; no retriever run and no test evaluation",
+  "benchmark_version": "stage2-dev-v1",
+  "split": "dev",
+  "system_id": "baseline_rewrite__elektito_finglish_b7125029__punct_wrapper_v1",
+  "system_family": "other",
+  "tier": "off_the_shelf",
+  "track": "baseline_rewrite",
+  "model_id": null,
+  "model_revision": null,
+  "weight_file": null,
+  "tokenizer_id": null,
+  "tokenizer_revision": null,
+  "code_commit": null,
+  "license": "MIT (elektito/finglish); baseline_norm, rewriter wrapper, and runners authored for this stage",
+  "pooling": null,
+  "similarity": null,
+  "query_template": null,
+  "document_template": null,
+  "prompt_name": null,
+  "rewrite_component": {
+    "type": "transliteration",
+    "version": "elektito/finglish 1.5.1 @ b71250293c26ba5401cc156a88b6da340a52ed6b + punctuation wrapper v1",
+    "applies_to": "query",
+    "rules_or_lexicon_sha256": "2b3b02beed55a3f61d0549eb5aa95cc8ade5626a05ae8ec545186bfefc9a29c4",
+    "model_id": null,
+    "model_revision": null,
+    "model_license": "MIT",
+    "model_source": "https://github.com/elektito/finglish",
+    "model_commit": "b71250293c26ba5401cc156a88b6da340a52ed6b",
+    "library_version": "1.5.1",
+    "parameters": {
+      "max_word_size": 15,
+      "cutoff": 3,
+      "candidate_selection": "top candidate by library confidence",
+      "tie_break": "library candidate order (highest confidence; first among equal-confidence candidates as returned by f2p_word)",
+      "script_routing": "pass through if any Arabic-script letter; transliterate if ASCII-Latin-only; otherwise logged failure",
+      "separator_handling": "tokenize ASCII Latin letter runs [A-Za-z]+ with f2p_word; preserve every non-Latin-letter character verbatim in place"
+    },
+    "vendor_data_sha256": {
+      "finglish/__init__.py": "34ad1de11a8793874d90820b65131e076092ecb6670d907913b71a89f7602657",
+      "finglish/version.py": "717bb942496df9390cdb661b60e3bc8dfafa08e07ca7684573602d65cf4ad4db",
+      "finglish/f2p.py": "f402b588679e77d1586c3253aa82613cfad56f890f822b1ed1e0afd677b8621c",
+      "finglish/f2p-beginning.txt": "fe2ac2b0e7099a9bea678cf312939feca2b2fa430b0016f5574ba25353379074",
+      "finglish/f2p-middle.txt": "4fae9c54e906aa9fd0785306e0e191d2812f64ce68e700b5b6b9c31468db4bff",
+      "finglish/f2p-ending.txt": "f27ec008dad6349447fdd653dd7debf21692af0dba88e8409e6e62e65589683b",
+      "finglish/f2p-dict.txt": "25fb290f6647ba073146e90df795a937aacf5c6f191ddfdd4ccf279f1a9529e3",
+      "finglish/persian-word-freq.txt": "05e91f5ae20a7dda6cb260b41afc59d45e0ff881706f9add5b719a43f5c1fc3d"
+    },
+    "prompt_template": null,
+    "temperature": null,
+    "seed": null,
+    "rewritten_text_log": "stage-2/baseline_rewrite/runs/dev_v1/rewritten_text_log.jsonl",
+    "rewritten_text_log_sha256": "61dfd61cb7ac2e5a5bcc10dc094cc606dfd54b6a88b0bdcd8cc850bceb99164c",
+    "code_sha256": {
+      "baseline_norm.py": "634a70c9084ba5c31f9e0037dc74842aeaf79c15793b775baa3e3411144117bf",
+      "rewriter.py": "a74faf02ca00c3b35561fdcc4368525b3a98a835a308201da990f426e2619471",
+      "run_dev.py": "1a97054b7d964ee20e1cc18af7d8c461a9b7464c2d26743817d6b68fc8ab32f9"
+    },
+    "tuned": false,
+    "tuning_note": "No tuning; approved default data and default per-word parameters, plus the approved punctuation-preserving wrapper only."
+  },
+  "normalization_component": {
+    "type": "deterministic_norm",
+    "id": "baseline-norm-v1",
+    "version": "1.0.0",
+    "applies_to": "query+document",
+    "documents_normalized_in_this_run": false,
+    "documents_note": "No dev corpus was supplied; this run normalizes dev queries only. The same function is declared for corpus documents when a corpus exists.",
+    "recipe_spec": {
+      "id": "baseline-norm-v1",
+      "version": "1.0.0",
+      "steps": [
+        "Unicode NFKC normalization",
+        "unify Arabic letter forms: U+064A -> U+06CC, U+0643 -> U+06A9, U+0649 -> U+06CC",
+        "remove Arabic tatweel U+0640",
+        "map Arabic-Indic digits U+0660-U+0669 and Extended Arabic-Indic digits U+06F0-U+06F9 to ASCII 0-9",
+        "collapse ZWNJ runs; remove ZWNJ at string boundaries or adjacent to whitespace",
+        "collapse Unicode whitespace runs to one ASCII space and strip ends"
+      ],
+      "excluded": [
+        "spell correction",
+        "transliteration",
+        "query expansion",
+        "translation",
+        "LLM rewriting"
+      ],
+      "applies_to": "query+document"
+    },
+    "rules_or_lexicon_sha256": "634a70c9084ba5c31f9e0037dc74842aeaf79c15793b775baa3e3411144117bf",
+    "code_sha256": {
+      "baseline_norm.py": "634a70c9084ba5c31f9e0037dc74842aeaf79c15793b775baa3e3411144117bf"
+    }
+  },
+  "applies_to": "query",
+  "max_query_tokens": null,
+  "max_document_tokens": null,
+  "truncation_side": null,
+  "dtype": null,
+  "batch_size_query": 1,
+  "batch_size_document": null,
+  "framework_versions": {
+    "python": "3.12.0"
+  },
+  "hardware": {
+    "platform": "Windows-11-10.0.28000-SP0",
+    "device": "CPU",
+    "note": "standard-library-only rewrite step"
+  },
+  "index": null,
+  "query_independence_attestation": true,
+  "query_order_independence_check": "passed (reverse-order pass produced identical per-query outputs)",
+  "queries_file": "stage-2/dev/queries.jsonl",
+  "queries_file_sha256": "90c6bbda136c15a2aeac113fd68f38204cdfb77698a872eaec692e2b343afab6",
+  "queries_count": 20,
+  "dev_files_sha256": {
+    "baseline_rewrite_plan.md": "fcc34e4b7916f5691ad31cad2363251e7d179a6548bd5cd09773a584a7a81920",
+    "needs.jsonl": "78e4a49106eb8b6e561c0c357c8c9ea899c1644f2220dd37670845f4974b9175",
+    "provenance.json": "c3291f4cf0799b2a33101832d5af93d63f4b372b3425d07162b9de7df480c8d6",
+    "queries.jsonl": "90c6bbda136c15a2aeac113fd68f38204cdfb77698a872eaec692e2b343afab6",
+    "query_metadata.jsonl": "a8ac9765136d30c116eab56630f4d5fae959174c32c25d7c0a158b3dc96d3f71",
+    "README.md": "ab1ae46a8ea4fb878e79cd9f28d187c165a33809ddab50e92b76cc93260888d9",
+    "splits.json": "9c137336ac4af7d5be0642e00a8efb2cc9143f67c682562dd27cc5d9a8776c89"
+  },
+  "dev_metadata_accessed_by_rewriter": false,
+  "test_queries_or_outputs_accessed": false,
+  "llm_row": false,
+  "retrieval_run": false,
+  "dev_corpus_present": false,
+  "submission_date": "2026-12-27"
+}

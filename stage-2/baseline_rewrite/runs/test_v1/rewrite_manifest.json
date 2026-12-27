@@ -1,0 +1,130 @@
+{
+  "run_id": "stage2-baseline-rewrite-test-v1",
+  "created_at": "2026-12-27",
+  "status": "UNREVIEWED - process test only",
+  "scope": "test-split standalone query-rewrite step (UNREVIEWED, contaminated); no retriever run here",
+  "benchmark_snapshot": "stage1-mini-v1 (UNREVIEWED snapshot; R1 query validation pending; A1 passage verdicts partial)",
+  "split": "test",
+  "system_id": "baseline_rewrite__elektito_finglish_b7125029__punct_wrapper_v1",
+  "system_family": "other",
+  "tier": "off_the_shelf",
+  "track": "baseline_rewrite",
+  "model_id": null,
+  "model_revision": null,
+  "weight_file": null,
+  "tokenizer_id": null,
+  "tokenizer_revision": null,
+  "code_commit": null,
+  "license": "MIT (elektito/finglish); baseline_norm, rewriter wrapper, and runners authored for this stage",
+  "pooling": null,
+  "similarity": null,
+  "query_template": null,
+  "document_template": null,
+  "prompt_name": null,
+  "rewrite_component": {
+    "type": "transliteration",
+    "version": "elektito/finglish 1.5.1 @ b71250293c26ba5401cc156a88b6da340a52ed6b + punctuation wrapper v1",
+    "applies_to": "query",
+    "rules_or_lexicon_sha256": "2b3b02beed55a3f61d0549eb5aa95cc8ade5626a05ae8ec545186bfefc9a29c4",
+    "model_id": null,
+    "model_revision": null,
+    "model_license": "MIT",
+    "model_source": "https://github.com/elektito/finglish",
+    "model_commit": "b71250293c26ba5401cc156a88b6da340a52ed6b",
+    "library_version": "1.5.1",
+    "parameters": {
+      "max_word_size": 15,
+      "cutoff": 3,
+      "candidate_selection": "top candidate by library confidence",
+      "tie_break": "library candidate order (highest confidence; first among equal-confidence candidates as returned by f2p_word)",
+      "script_routing": "pass through if any Arabic-script letter; transliterate if ASCII-Latin-only; otherwise logged failure",
+      "separator_handling": "tokenize ASCII Latin letter runs [A-Za-z]+ with f2p_word; preserve every non-Latin-letter character verbatim in place"
+    },
+    "vendor_data_sha256": {
+      "finglish/__init__.py": "34ad1de11a8793874d90820b65131e076092ecb6670d907913b71a89f7602657",
+      "finglish/version.py": "717bb942496df9390cdb661b60e3bc8dfafa08e07ca7684573602d65cf4ad4db",
+      "finglish/f2p.py": "f402b588679e77d1586c3253aa82613cfad56f890f822b1ed1e0afd677b8621c",
+      "finglish/f2p-beginning.txt": "fe2ac2b0e7099a9bea678cf312939feca2b2fa430b0016f5574ba25353379074",
+      "finglish/f2p-middle.txt": "4fae9c54e906aa9fd0785306e0e191d2812f64ce68e700b5b6b9c31468db4bff",
+      "finglish/f2p-ending.txt": "f27ec008dad6349447fdd653dd7debf21692af0dba88e8409e6e62e65589683b",
+      "finglish/f2p-dict.txt": "25fb290f6647ba073146e90df795a937aacf5c6f191ddfdd4ccf279f1a9529e3",
+      "finglish/persian-word-freq.txt": "05e91f5ae20a7dda6cb260b41afc59d45e0ff881706f9add5b719a43f5c1fc3d"
+    },
+    "prompt_template": null,
+    "temperature": null,
+    "seed": null,
+    "rewritten_text_log": "stage-2/baseline_rewrite/runs/test_v1/rewritten_text_log.jsonl",
+    "rewritten_text_log_sha256": "4d579c537123f70c338007ea00c8d96fb98d36f5b318acd535013fc432b6dd3b",
+    "code_sha256": {
+      "baseline_norm.py": "634a70c9084ba5c31f9e0037dc74842aeaf79c15793b775baa3e3411144117bf",
+      "rewriter.py": "a74faf02ca00c3b35561fdcc4368525b3a98a835a308201da990f426e2619471",
+      "run_test.py": "7a40bec5a00122d8979b800cd815b0d49417351630f966bc48bc0fbb1488fd0e"
+    },
+    "tuned": false,
+    "tuning_note": "No tuning; frozen dev_v1 configuration and default data/parameters applied unchanged. No hand fixes.",
+    "frozen_dev_v1_rewriter_sha256": "a74faf02ca00c3b35561fdcc4368525b3a98a835a308201da990f426e2619471",
+    "frozen_dev_v1_baseline_norm_sha256": "634a70c9084ba5c31f9e0037dc74842aeaf79c15793b775baa3e3411144117bf"
+  },
+  "normalization_component": {
+    "type": "deterministic_norm",
+    "id": "baseline-norm-v1",
+    "version": "1.0.0",
+    "applies_to": "query",
+    "recipe_declared_applies_to": "query+document",
+    "documents_normalized_in_this_run": false,
+    "documents_note": "baseline_rewrite is query-only (spec §6.6 B2): documents are not rewritten or normalized in this run; the frozen corpus/index of the exploratory baseline is reused unchanged so the before/after contrast isolates the query rewrite. This matches dev_v1, where no corpus was supplied and only queries were normalized. A document-normalizing run would be a separate baseline_norm variant.",
+    "recipe_spec": {
+      "id": "baseline-norm-v1",
+      "version": "1.0.0",
+      "steps": [
+        "Unicode NFKC normalization",
+        "unify Arabic letter forms: U+064A -> U+06CC, U+0643 -> U+06A9, U+0649 -> U+06CC",
+        "remove Arabic tatweel U+0640",
+        "map Arabic-Indic digits U+0660-U+0669 and Extended Arabic-Indic digits U+06F0-U+06F9 to ASCII 0-9",
+        "collapse ZWNJ runs; remove ZWNJ at string boundaries or adjacent to whitespace",
+        "collapse Unicode whitespace runs to one ASCII space and strip ends"
+      ],
+      "excluded": [
+        "spell correction",
+        "transliteration",
+        "query expansion",
+        "translation",
+        "LLM rewriting"
+      ],
+      "applies_to": "query+document"
+    },
+    "rules_or_lexicon_sha256": "634a70c9084ba5c31f9e0037dc74842aeaf79c15793b775baa3e3411144117bf",
+    "code_sha256": {
+      "baseline_norm.py": "634a70c9084ba5c31f9e0037dc74842aeaf79c15793b775baa3e3411144117bf"
+    }
+  },
+  "applies_to": "query",
+  "max_query_tokens": null,
+  "max_document_tokens": null,
+  "truncation_side": null,
+  "dtype": null,
+  "batch_size_query": 1,
+  "batch_size_document": null,
+  "framework_versions": {
+    "python": "3.12.0"
+  },
+  "hardware": {
+    "platform": "Windows-11-10.0.28000-SP0",
+    "device": "CPU",
+    "note": "standard-library-only rewrite step"
+  },
+  "index": null,
+  "query_independence_attestation": true,
+  "query_order_independence_check": "passed (reverse-order pass produced identical per-query outputs)",
+  "queries_file": "stage-1/templates/public/queries.jsonl",
+  "queries_file_sha256": "e718210b904a0d5f7758d160a3a4ca8c4b1429284a457ae395faf86888f97943",
+  "queries_count": 25,
+  "dev_v1_frozen_hashes_verified": true,
+  "test_metadata_accessed_by_rewriter": false,
+  "corpus_or_rankings_accessed_by_rewriter": false,
+  "test_queries_already_seen_earlier": true,
+  "contamination_note": "The Stage 1 test queries were already seen earlier during the Stage 2 exploratory baseline, including rankings and rank-1 misses. This test run is UNREVIEWED and non-confirmatory.",
+  "llm_row": false,
+  "retrieval_run": false,
+  "submission_date": "2026-12-27"
+}

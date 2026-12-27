@@ -1,0 +1,21 @@
+status,system_id,system_display,variant,n_queries,recall_at_1_before,recall_at_1_after,delta_recall_at_1,recall_at_5_before,recall_at_5_after,delta_recall_at_5,mrr_before,mrr_after,delta_mrr
+UNREVIEWED - process test only,bm25_lucene,BM25 (Lucene 9.12 PersianAnalyzer),formal,5,0.600000,0.600000,+0.000000,1.000000,1.000000,+0.000000,0.733333,0.733333,+0.000000
+UNREVIEWED - process test only,bm25_lucene,BM25 (Lucene 9.12 PersianAnalyzer),colloquial,5,0.600000,0.600000,+0.000000,0.600000,0.600000,+0.000000,0.634091,0.634091,+0.000000
+UNREVIEWED - process test only,bm25_lucene,BM25 (Lucene 9.12 PersianAnalyzer),finglish,5,0.000000,0.400000,+0.400000,0.000000,0.400000,+0.400000,0.050232,0.439646,+0.389415
+UNREVIEWED - process test only,bm25_lucene,BM25 (Lucene 9.12 PersianAnalyzer),typo,5,0.400000,0.400000,+0.000000,0.800000,0.800000,+0.000000,0.608333,0.608333,+0.000000
+UNREVIEWED - process test only,bm25_lucene,BM25 (Lucene 9.12 PersianAnalyzer),english_mix,5,0.600000,0.600000,+0.000000,0.800000,0.800000,+0.000000,0.708333,0.708333,+0.000000
+UNREVIEWED - process test only,multilingual_e5_small,multilingual-e5-small,formal,5,1.000000,1.000000,+0.000000,1.000000,1.000000,+0.000000,1.000000,1.000000,+0.000000
+UNREVIEWED - process test only,multilingual_e5_small,multilingual-e5-small,colloquial,5,0.400000,0.400000,+0.000000,0.800000,0.800000,+0.000000,0.531667,0.531667,+0.000000
+UNREVIEWED - process test only,multilingual_e5_small,multilingual-e5-small,finglish,5,0.000000,0.400000,+0.400000,0.000000,0.400000,+0.400000,0.087267,0.441880,+0.354613
+UNREVIEWED - process test only,multilingual_e5_small,multilingual-e5-small,typo,5,0.600000,0.600000,+0.000000,1.000000,1.000000,+0.000000,0.800000,0.800000,+0.000000
+UNREVIEWED - process test only,multilingual_e5_small,multilingual-e5-small,english_mix,5,0.600000,0.600000,+0.000000,1.000000,1.000000,+0.000000,0.800000,0.800000,+0.000000
+UNREVIEWED - process test only,yalda_embedding,Yalda-Embedding,formal,5,1.000000,1.000000,+0.000000,1.000000,1.000000,+0.000000,1.000000,1.000000,+0.000000
+UNREVIEWED - process test only,yalda_embedding,Yalda-Embedding,colloquial,5,0.400000,0.400000,+0.000000,1.000000,1.000000,+0.000000,0.666667,0.666667,+0.000000
+UNREVIEWED - process test only,yalda_embedding,Yalda-Embedding,finglish,5,0.400000,0.400000,+0.000000,0.400000,0.800000,+0.400000,0.438958,0.588889,+0.149931
+UNREVIEWED - process test only,yalda_embedding,Yalda-Embedding,typo,5,1.000000,1.000000,+0.000000,1.000000,1.000000,+0.000000,1.000000,1.000000,+0.000000
+UNREVIEWED - process test only,yalda_embedding,Yalda-Embedding,english_mix,5,1.000000,1.000000,+0.000000,1.000000,1.000000,+0.000000,1.000000,1.000000,+0.000000
+UNREVIEWED - process test only,bge_m3,bge-m3,formal,5,1.000000,1.000000,+0.000000,1.000000,1.000000,+0.000000,1.000000,1.000000,+0.000000
+UNREVIEWED - process test only,bge_m3,bge-m3,colloquial,5,1.000000,1.000000,+0.000000,1.000000,1.000000,+0.000000,1.000000,1.000000,+0.000000
+UNREVIEWED - process test only,bge_m3,bge-m3,finglish,5,0.400000,0.600000,+0.200000,0.600000,1.000000,+0.400000,0.472222,0.750000,+0.277778
+UNREVIEWED - process test only,bge_m3,bge-m3,typo,5,1.000000,1.000000,+0.000000,1.000000,1.000000,+0.000000,1.000000,1.000000,+0.000000
+UNREVIEWED - process test only,bge_m3,bge-m3,english_mix,5,1.000000,1.000000,+0.000000,1.000000,1.000000,+0.000000,1.000000,1.000000,+0.000000

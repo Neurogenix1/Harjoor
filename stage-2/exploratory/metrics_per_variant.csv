@@ -1,0 +1,21 @@
+﻿system_id,system_display,variant,n_needs,recall_at_1,recall_at_5,mrr,status
+bm25_lucene,BM25 (Lucene 9.12 PersianAnalyzer),formal,5,0.6000,1.0000,0.7333,UNREVIEWED - process test only
+bm25_lucene,BM25 (Lucene 9.12 PersianAnalyzer),colloquial,5,0.6000,0.6000,0.6341,UNREVIEWED - process test only
+bm25_lucene,BM25 (Lucene 9.12 PersianAnalyzer),finglish,5,0.0000,0.0000,0.0502,UNREVIEWED - process test only
+bm25_lucene,BM25 (Lucene 9.12 PersianAnalyzer),typo,5,0.4000,0.8000,0.6083,UNREVIEWED - process test only
+bm25_lucene,BM25 (Lucene 9.12 PersianAnalyzer),english_mix,5,0.6000,0.8000,0.7083,UNREVIEWED - process test only
+multilingual_e5_small,multilingual-e5-small,formal,5,1.0000,1.0000,1.0000,UNREVIEWED - process test only
+multilingual_e5_small,multilingual-e5-small,colloquial,5,0.4000,0.8000,0.5317,UNREVIEWED - process test only
+multilingual_e5_small,multilingual-e5-small,finglish,5,0.0000,0.0000,0.0873,UNREVIEWED - process test only
+multilingual_e5_small,multilingual-e5-small,typo,5,0.6000,1.0000,0.8000,UNREVIEWED - process test only
+multilingual_e5_small,multilingual-e5-small,english_mix,5,0.6000,1.0000,0.8000,UNREVIEWED - process test only
+yalda_embedding,Yalda-Embedding,formal,5,1.0000,1.0000,1.0000,UNREVIEWED - process test only
+yalda_embedding,Yalda-Embedding,colloquial,5,0.4000,1.0000,0.6667,UNREVIEWED - process test only
+yalda_embedding,Yalda-Embedding,finglish,5,0.4000,0.4000,0.4390,UNREVIEWED - process test only
+yalda_embedding,Yalda-Embedding,typo,5,1.0000,1.0000,1.0000,UNREVIEWED - process test only
+yalda_embedding,Yalda-Embedding,english_mix,5,1.0000,1.0000,1.0000,UNREVIEWED - process test only
+bge_m3,bge-m3,formal,5,1.0000,1.0000,1.0000,UNREVIEWED - process test only
+bge_m3,bge-m3,colloquial,5,1.0000,1.0000,1.0000,UNREVIEWED - process test only
+bge_m3,bge-m3,finglish,5,0.4000,0.6000,0.4722,UNREVIEWED - process test only
+bge_m3,bge-m3,typo,5,1.0000,1.0000,1.0000,UNREVIEWED - process test only
+bge_m3,bge-m3,english_mix,5,1.0000,1.0000,1.0000,UNREVIEWED - process test only

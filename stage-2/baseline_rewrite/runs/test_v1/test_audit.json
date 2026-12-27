@@ -1,0 +1,1317 @@
+{
+  "run_id": "stage2-baseline-rewrite-test-v1",
+  "audit_date": "2026-12-27",
+  "status": "UNREVIEWED - process test only",
+  "scope": "UNREVIEWED test-split (25 queries, 5 needs x 5 variants) baseline_rewrite diagnostic; separate baseline table, not primary_native headline; no tuning, no hand fixes",
+  "benchmark_snapshot": "stage1-mini-v1 (UNREVIEWED snapshot; R1 query validation pending; A1 passage verdicts partial)",
+  "split": "test",
+  "test_queries_already_seen_earlier": true,
+  "confirmatory": false,
+  "contaminated": true,
+  "contamination_note": "The test queries were already seen earlier during the Stage 2 exploratory baseline, including rankings and rank-1 misses. This evaluation is contaminated/non-confirmatory.",
+  "separate_baseline_table": true,
+  "headline": false,
+  "human_review_status": {
+    "validation_rows": 0,
+    "all_query_validation_status_pending": true,
+    "exploratory_human_review_status": "R1 query validation pending; A1 passage verdicts (yes/partial/no) partially recorded; schema acceptance pending"
+  },
+  "frozen_configuration_checks": {
+    "baseline_norm.py_unchanged_vs_dev_v1": true,
+    "rewriter.py_unchanged_vs_dev_v1": true,
+    "vendor_manifest_unchanged_vs_dev_v1": true,
+    "frozen_exploratory_inputs_unchanged": true,
+    "before_rankings_source": "stage-2/exploratory/rankings/*.jsonl (frozen primary_native baseline)",
+    "documents_normalized_in_this_run": false,
+    "documents_note": "baseline_rewrite is query-only (spec §6.6 B2); corpus documents are raw and the frozen exploratory configurations are applied unchanged, so before/after isolates the query rewrite.",
+    "tuning": "none",
+    "hand_fixes": "none",
+    "run_count": "once",
+    "execution_note": "First retrieval invocation completed BM25 scoring but failed in BM25 manifest serialization (path-key bug) before any evaluation; manifest code was fixed and the runner invoked again before evaluation. No retrieval config/input changed and no scores were inspected; dense systems ran once. No result-driven rerun."
+  },
+  "input_hashes": {
+    "public/corpus.jsonl": {
+      "sha256": "d3066038a4698a0ba479532df5063db4297ef8281c400d9310c554cddaead3b6",
+      "bytes": 15213
+    },
+    "public/queries.jsonl": {
+      "sha256": "e718210b904a0d5f7758d160a3a4ca8c4b1429284a457ae395faf86888f97943",
+      "bytes": 3059
+    },
+    "evaluation/needs.jsonl": {
+      "sha256": "4d0385c00ffc3274542abfbd8ae715a95028855a9b90283e4d15f0b5d1a168cd",
+      "bytes": 2164
+    },
+    "evaluation/qrels.jsonl": {
+      "sha256": "03c3a8ddeee111e7e4514628e153aefc591f2286631134f51396d5d8ad4e46c9",
+      "bytes": 310
+    },
+    "evaluation/query_metadata.jsonl": {
+      "sha256": "3aaf1070f697c2d2ed6972025b317b2593fedf298229a6bb64820037d6355347",
+      "bytes": 16574
+    },
+    "evaluation/splits.json": {
+      "sha256": "ff2b33e90c2bba06a5ed5943f183fa8bf43bf665a384094be00fba085d81a6df",
+      "bytes": 256
+    }
+  },
+  "before_rankings_sha256": {
+    "bm25_lucene": "0f79c66e6e2e876aa28022a59f21a2ea0b5449a2bd2803050770a621baf4ebf9",
+    "multilingual_e5_small": "1e0b20a99a700c69c1bf990efb3bd8cc3f0f2914936f37eef9a55c56555819dc",
+    "yalda_embedding": "862f30b9d1fbf098c8c96161d8f6d3e9bcae79da7e3e64bb59c377bf06386ce8",
+    "bge_m3": "cd8cff5ee85ef138c0c38b7a130c31707a060b45b2a80f715b366023f5c2075a"
+  },
+  "after_rankings_sha256": {
+    "bm25_lucene": "4f4391ce4d9a3e8c2d4b3ea1cefef2cf0ed2cb3912d20ab709dc46eb2c430205",
+    "multilingual_e5_small": "266fd84bdba0289adea1c714f7c55713c3616bd1539f67adc7288b275e62890d",
+    "yalda_embedding": "1140f31df37802589401b1c9e3e19244220fd999499d003388f0602a1fc94973",
+    "bge_m3": "2028cf31e6abdff73090a6243e454be04b446b6414447677536bbc0896d7bbbc"
+  },
+  "rewrite_step": {
+    "rewritten_text_log": "stage-2/baseline_rewrite/runs/test_v1/rewritten_text_log.jsonl",
+    "rewritten_text_log_sha256": "4d579c537123f70c338007ea00c8d96fb98d36f5b318acd535013fc432b6dd3b",
+    "rewrite_manifest": "stage-2/baseline_rewrite/runs/test_v1/rewrite_manifest.json",
+    "rewrite_manifest_sha256": "b622dcc766c8f0e07dcea67846d8636b6dd503fd21bb2aeb0669f053b8066550",
+    "rewriter_id": "elektito-finglish-b7125029-punct-wrapper-v1",
+    "library_version": "1.5.1",
+    "stats": {
+      "queries": 25,
+      "normalization_changed": 0,
+      "rewriter_changed": 5,
+      "pipeline_changed": 5,
+      "failures": 0,
+      "empty_outputs": 0,
+      "routes": {
+        "passthrough_arabic_script": 20,
+        "transliterate_latin": 5
+      },
+      "persian_script_rows": 20,
+      "non_finglish_text_unchanged": 20,
+      "finglish_rows": 5,
+      "finglish_nonempty_persian_outputs": 5,
+      "finglish_residual_latin_rows": [],
+      "by_variant": {
+        "formal": {
+          "queries": 5,
+          "normalization_changed": 0,
+          "rewriter_changed": 0,
+          "pipeline_changed": 0,
+          "verbatim_pass_through": 5,
+          "failures": 0,
+          "empty_outputs": 0,
+          "routes": {
+            "passthrough_arabic_script": 5
+          }
+        },
+        "colloquial": {
+          "queries": 5,
+          "normalization_changed": 0,
+          "rewriter_changed": 0,
+          "pipeline_changed": 0,
+          "verbatim_pass_through": 5,
+          "failures": 0,
+          "empty_outputs": 0,
+          "routes": {
+            "passthrough_arabic_script": 5
+          }
+        },
+        "finglish": {
+          "queries": 5,
+          "normalization_changed": 0,
+          "rewriter_changed": 5,
+          "pipeline_changed": 5,
+          "verbatim_pass_through": 0,
+          "failures": 0,
+          "empty_outputs": 0,
+          "routes": {
+            "transliterate_latin": 5
+          }
+        },
+        "typo": {
+          "queries": 5,
+          "normalization_changed": 0,
+          "rewriter_changed": 0,
+          "pipeline_changed": 0,
+          "verbatim_pass_through": 5,
+          "failures": 0,
+          "empty_outputs": 0,
+          "routes": {
+            "passthrough_arabic_script": 5
+          }
+        },
+        "english_mix": {
+          "queries": 5,
+          "normalization_changed": 0,
+          "rewriter_changed": 0,
+          "pipeline_changed": 0,
+          "verbatim_pass_through": 5,
+          "failures": 0,
+          "empty_outputs": 0,
+          "routes": {
+            "passthrough_arabic_script": 5
+          }
+        }
+      }
+    },
+    "english_mix_span_audit": {
+      "rows": [
+        {
+          "need_id": "n_9r3t6w",
+          "query_id": "q_m4hebp",
+          "original_text": "پس از تأیید مرجوعی، مبلغ پرداختی چه زمانی به حساب من refund می‌شود؟",
+          "rewritten_text": "پس از تأیید مرجوعی، مبلغ پرداختی چه زمانی به حساب من refund می‌شود؟",
+          "full_text_unchanged": true,
+          "spans": [
+            {
+              "start_char": 53,
+              "end_char": 59,
+              "expected": "refund",
+              "rewritten_slice": "refund",
+              "preserved": true
+            }
+          ]
+        },
+        {
+          "need_id": "n_6s1y4b",
+          "query_id": "q_znvuhg",
+          "original_text": "آیا لوازم برقی فروشگاه warranty دارند و مدت اعتبار آن چقدر است؟",
+          "rewritten_text": "آیا لوازم برقی فروشگاه warranty دارند و مدت اعتبار آن چقدر است؟",
+          "full_text_unchanged": true,
+          "spans": [
+            {
+              "start_char": 23,
+              "end_char": 31,
+              "expected": "warranty",
+              "rewritten_slice": "warranty",
+              "preserved": true
+            }
+          ]
+        },
+        {
+          "need_id": "n_7k2m9x",
+          "query_id": "q_87877i",
+          "original_text": "چگونه می‌توانم وضعیت order خود را پیگیری کنم؟",
+          "rewritten_text": "چگونه می‌توانم وضعیت order خود را پیگیری کنم؟",
+          "full_text_unchanged": true,
+          "spans": [
+            {
+              "start_char": 21,
+              "end_char": 26,
+              "expected": "order",
+              "rewritten_slice": "order",
+              "preserved": true
+            }
+          ]
+        },
+        {
+          "need_id": "n_2h5n8c",
+          "query_id": "q_oaxehv",
+          "original_text": "هزینه shipping سفارش چگونه محاسبه می‌شود؟",
+          "rewritten_text": "هزینه shipping سفارش چگونه محاسبه می‌شود؟",
+          "full_text_unchanged": true,
+          "spans": [
+            {
+              "start_char": 6,
+              "end_char": 14,
+              "expected": "shipping",
+              "rewritten_slice": "shipping",
+              "preserved": true
+            }
+          ]
+        },
+        {
+          "need_id": "n_4p8q1v",
+          "query_id": "q_79sq2s",
+          "original_text": "برای return کالای خریداری‌شده چه شرایطی وجود دارد؟",
+          "rewritten_text": "برای return کالای خریداری‌شده چه شرایطی وجود دارد؟",
+          "full_text_unchanged": true,
+          "spans": [
+            {
+              "start_char": 5,
+              "end_char": 11,
+              "expected": "return",
+              "rewritten_slice": "return",
+              "preserved": true
+            }
+          ]
+        }
+      ],
+      "rows_unchanged": 5,
+      "spans_checked": 5,
+      "spans_preserved": 5
+    }
+  },
+  "metrics_all_variants": {
+    "bm25_lucene": {
+      "formal": {
+        "before": {
+          "n_queries": 5,
+          "recall_at_1": 0.6,
+          "recall_at_5": 1.0,
+          "mrr": 0.7333333333333333
+        },
+        "after": {
+          "n_queries": 5,
+          "recall_at_1": 0.6,
+          "recall_at_5": 1.0,
+          "mrr": 0.7333333333333333
+        },
+        "delta": {
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.0,
+          "mrr": 0.0
+        }
+      },
+      "colloquial": {
+        "before": {
+          "n_queries": 5,
+          "recall_at_1": 0.6,
+          "recall_at_5": 0.6,
+          "mrr": 0.634090909090909
+        },
+        "after": {
+          "n_queries": 5,
+          "recall_at_1": 0.6,
+          "recall_at_5": 0.6,
+          "mrr": 0.634090909090909
+        },
+        "delta": {
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.0,
+          "mrr": 0.0
+        }
+      },
+      "finglish": {
+        "before": {
+          "n_queries": 5,
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.0,
+          "mrr": 0.050231725322469424
+        },
+        "after": {
+          "n_queries": 5,
+          "recall_at_1": 0.4,
+          "recall_at_5": 0.4,
+          "mrr": 0.4396464646464646
+        },
+        "delta": {
+          "recall_at_1": 0.4,
+          "recall_at_5": 0.4,
+          "mrr": 0.3894147393239952
+        }
+      },
+      "typo": {
+        "before": {
+          "n_queries": 5,
+          "recall_at_1": 0.4,
+          "recall_at_5": 0.8,
+          "mrr": 0.6083333333333333
+        },
+        "after": {
+          "n_queries": 5,
+          "recall_at_1": 0.4,
+          "recall_at_5": 0.8,
+          "mrr": 0.6083333333333333
+        },
+        "delta": {
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.0,
+          "mrr": 0.0
+        }
+      },
+      "english_mix": {
+        "before": {
+          "n_queries": 5,
+          "recall_at_1": 0.6,
+          "recall_at_5": 0.8,
+          "mrr": 0.7083333333333333
+        },
+        "after": {
+          "n_queries": 5,
+          "recall_at_1": 0.6,
+          "recall_at_5": 0.8,
+          "mrr": 0.7083333333333333
+        },
+        "delta": {
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.0,
+          "mrr": 0.0
+        }
+      }
+    },
+    "multilingual_e5_small": {
+      "formal": {
+        "before": {
+          "n_queries": 5,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "after": {
+          "n_queries": 5,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "delta": {
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.0,
+          "mrr": 0.0
+        }
+      },
+      "colloquial": {
+        "before": {
+          "n_queries": 5,
+          "recall_at_1": 0.4,
+          "recall_at_5": 0.8,
+          "mrr": 0.5316666666666666
+        },
+        "after": {
+          "n_queries": 5,
+          "recall_at_1": 0.4,
+          "recall_at_5": 0.8,
+          "mrr": 0.5316666666666666
+        },
+        "delta": {
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.0,
+          "mrr": 0.0
+        }
+      },
+      "finglish": {
+        "before": {
+          "n_queries": 5,
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.0,
+          "mrr": 0.0872670807453416
+        },
+        "after": {
+          "n_queries": 5,
+          "recall_at_1": 0.4,
+          "recall_at_5": 0.4,
+          "mrr": 0.4418803418803419
+        },
+        "delta": {
+          "recall_at_1": 0.4,
+          "recall_at_5": 0.4,
+          "mrr": 0.3546132611350003
+        }
+      },
+      "typo": {
+        "before": {
+          "n_queries": 5,
+          "recall_at_1": 0.6,
+          "recall_at_5": 1.0,
+          "mrr": 0.8
+        },
+        "after": {
+          "n_queries": 5,
+          "recall_at_1": 0.6,
+          "recall_at_5": 1.0,
+          "mrr": 0.8
+        },
+        "delta": {
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.0,
+          "mrr": 0.0
+        }
+      },
+      "english_mix": {
+        "before": {
+          "n_queries": 5,
+          "recall_at_1": 0.6,
+          "recall_at_5": 1.0,
+          "mrr": 0.8
+        },
+        "after": {
+          "n_queries": 5,
+          "recall_at_1": 0.6,
+          "recall_at_5": 1.0,
+          "mrr": 0.8
+        },
+        "delta": {
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.0,
+          "mrr": 0.0
+        }
+      }
+    },
+    "yalda_embedding": {
+      "formal": {
+        "before": {
+          "n_queries": 5,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "after": {
+          "n_queries": 5,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "delta": {
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.0,
+          "mrr": 0.0
+        }
+      },
+      "colloquial": {
+        "before": {
+          "n_queries": 5,
+          "recall_at_1": 0.4,
+          "recall_at_5": 1.0,
+          "mrr": 0.6666666666666667
+        },
+        "after": {
+          "n_queries": 5,
+          "recall_at_1": 0.4,
+          "recall_at_5": 1.0,
+          "mrr": 0.6666666666666667
+        },
+        "delta": {
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.0,
+          "mrr": 0.0
+        }
+      },
+      "finglish": {
+        "before": {
+          "n_queries": 5,
+          "recall_at_1": 0.4,
+          "recall_at_5": 0.4,
+          "mrr": 0.4389576883384933
+        },
+        "after": {
+          "n_queries": 5,
+          "recall_at_1": 0.4,
+          "recall_at_5": 0.8,
+          "mrr": 0.5888888888888889
+        },
+        "delta": {
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.4,
+          "mrr": 0.1499312005503956
+        }
+      },
+      "typo": {
+        "before": {
+          "n_queries": 5,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "after": {
+          "n_queries": 5,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "delta": {
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.0,
+          "mrr": 0.0
+        }
+      },
+      "english_mix": {
+        "before": {
+          "n_queries": 5,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "after": {
+          "n_queries": 5,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "delta": {
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.0,
+          "mrr": 0.0
+        }
+      }
+    },
+    "bge_m3": {
+      "formal": {
+        "before": {
+          "n_queries": 5,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "after": {
+          "n_queries": 5,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "delta": {
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.0,
+          "mrr": 0.0
+        }
+      },
+      "colloquial": {
+        "before": {
+          "n_queries": 5,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "after": {
+          "n_queries": 5,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "delta": {
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.0,
+          "mrr": 0.0
+        }
+      },
+      "finglish": {
+        "before": {
+          "n_queries": 5,
+          "recall_at_1": 0.4,
+          "recall_at_5": 0.6,
+          "mrr": 0.4722222222222222
+        },
+        "after": {
+          "n_queries": 5,
+          "recall_at_1": 0.6,
+          "recall_at_5": 1.0,
+          "mrr": 0.75
+        },
+        "delta": {
+          "recall_at_1": 0.19999999999999996,
+          "recall_at_5": 0.4,
+          "mrr": 0.2777777777777778
+        }
+      },
+      "typo": {
+        "before": {
+          "n_queries": 5,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "after": {
+          "n_queries": 5,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "delta": {
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.0,
+          "mrr": 0.0
+        }
+      },
+      "english_mix": {
+        "before": {
+          "n_queries": 5,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "after": {
+          "n_queries": 5,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "delta": {
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.0,
+          "mrr": 0.0
+        }
+      }
+    }
+  },
+  "finglish_metrics_before_after": {
+    "bm25_lucene": {
+      "system_display": "BM25 (Lucene 9.12 PersianAnalyzer)",
+      "status": "UNREVIEWED - process test only",
+      "n_needs": 5,
+      "before": {
+        "n_queries": 5,
+        "recall_at_1": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.050231725322469424
+      },
+      "after": {
+        "n_queries": 5,
+        "recall_at_1": 0.4,
+        "recall_at_5": 0.4,
+        "mrr": 0.4396464646464646
+      },
+      "delta": {
+        "recall_at_1": 0.4,
+        "recall_at_5": 0.4,
+        "mrr": 0.3894147393239952
+      }
+    },
+    "multilingual_e5_small": {
+      "system_display": "multilingual-e5-small",
+      "status": "UNREVIEWED - process test only",
+      "n_needs": 5,
+      "before": {
+        "n_queries": 5,
+        "recall_at_1": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0872670807453416
+      },
+      "after": {
+        "n_queries": 5,
+        "recall_at_1": 0.4,
+        "recall_at_5": 0.4,
+        "mrr": 0.4418803418803419
+      },
+      "delta": {
+        "recall_at_1": 0.4,
+        "recall_at_5": 0.4,
+        "mrr": 0.3546132611350003
+      }
+    },
+    "yalda_embedding": {
+      "system_display": "Yalda-Embedding",
+      "status": "UNREVIEWED - process test only",
+      "n_needs": 5,
+      "before": {
+        "n_queries": 5,
+        "recall_at_1": 0.4,
+        "recall_at_5": 0.4,
+        "mrr": 0.4389576883384933
+      },
+      "after": {
+        "n_queries": 5,
+        "recall_at_1": 0.4,
+        "recall_at_5": 0.8,
+        "mrr": 0.5888888888888889
+      },
+      "delta": {
+        "recall_at_1": 0.0,
+        "recall_at_5": 0.4,
+        "mrr": 0.1499312005503956
+      }
+    },
+    "bge_m3": {
+      "system_display": "bge-m3",
+      "status": "UNREVIEWED - process test only",
+      "n_needs": 5,
+      "before": {
+        "n_queries": 5,
+        "recall_at_1": 0.4,
+        "recall_at_5": 0.6,
+        "mrr": 0.4722222222222222
+      },
+      "after": {
+        "n_queries": 5,
+        "recall_at_1": 0.6,
+        "recall_at_5": 1.0,
+        "mrr": 0.75
+      },
+      "delta": {
+        "recall_at_1": 0.19999999999999996,
+        "recall_at_5": 0.4,
+        "mrr": 0.2777777777777778
+      }
+    }
+  },
+  "finglish_per_query_rank_changes": [
+    {
+      "system_id": "bm25_lucene",
+      "system_display": "BM25 (Lucene 9.12 PersianAnalyzer)",
+      "status": "UNREVIEWED - process test only",
+      "need_id": "n_7k2m9x",
+      "scenario": "order_tracking",
+      "query_id": "q_02a0ge",
+      "finglish_input": "sefaresh dadam, alan az koja bebinam be koja reside?",
+      "rewritten_text": "سفارش دادم, آلن از کجا ببینم به کجا رسید?",
+      "gold_doc_id": "d_m7k2p9",
+      "before_gold_rank": 19,
+      "after_gold_rank": 9,
+      "rank_delta_before_minus_after": 10,
+      "rank_change": "19 → 9 (↑10)",
+      "rr_before": 0.05263157894736842,
+      "rr_after": 0.1111111111111111,
+      "rr_delta": 0.05847953216374269,
+      "recall_at_1_before": 0.0,
+      "recall_at_1_after": 0.0,
+      "recall_at_5_before": 0.0,
+      "recall_at_5_after": 0.0,
+      "before_gold_score": 0.0,
+      "after_gold_score": 0.43231028,
+      "before_top1_doc_id": "d_a3f7j2",
+      "after_top1_doc_id": "d_w9c6n2"
+    },
+    {
+      "system_id": "bm25_lucene",
+      "system_display": "BM25 (Lucene 9.12 PersianAnalyzer)",
+      "status": "UNREVIEWED - process test only",
+      "need_id": "n_4p8q1v",
+      "scenario": "return_eligibility",
+      "query_id": "q_qpc1rn",
+      "finglish_input": "age bekham jensi ke kharidam ro pas bedam, che sharayeti dare?",
+      "rewritten_text": "اگه بخوام جنسی که خریدم رو پس بدم, چه شریعتی در?",
+      "gold_doc_id": "d_r4x8n1",
+      "before_gold_rank": 22,
+      "after_gold_rank": 22,
+      "rank_delta_before_minus_after": 0,
+      "rank_change": "22 → 22 (=)",
+      "rr_before": 0.045454545454545456,
+      "rr_after": 0.045454545454545456,
+      "rr_delta": 0.0,
+      "recall_at_1_before": 0.0,
+      "recall_at_1_after": 0.0,
+      "recall_at_5_before": 0.0,
+      "recall_at_5_after": 0.0,
+      "before_gold_score": 0.0,
+      "after_gold_score": 0.0,
+      "before_top1_doc_id": "d_a3f7j2",
+      "after_top1_doc_id": "d_a3f7j2"
+    },
+    {
+      "system_id": "bm25_lucene",
+      "system_display": "BM25 (Lucene 9.12 PersianAnalyzer)",
+      "status": "UNREVIEWED - process test only",
+      "need_id": "n_9r3t6w",
+      "scenario": "refund_timing",
+      "query_id": "q_nyi5ma",
+      "finglish_input": "marjuim taid shode, pulam ki barmigarde be hesabam?",
+      "rewritten_text": "مرجویم تائید شد, پولم کی برمیگردع به هسبم?",
+      "gold_doc_id": "d_t9c3v6",
+      "before_gold_rank": 24,
+      "after_gold_rank": 24,
+      "rank_delta_before_minus_after": 0,
+      "rank_change": "24 → 24 (=)",
+      "rr_before": 0.041666666666666664,
+      "rr_after": 0.041666666666666664,
+      "rr_delta": 0.0,
+      "recall_at_1_before": 0.0,
+      "recall_at_1_after": 0.0,
+      "recall_at_5_before": 0.0,
+      "recall_at_5_after": 0.0,
+      "before_gold_score": 0.0,
+      "after_gold_score": 0.0,
+      "before_top1_doc_id": "d_a3f7j2",
+      "after_top1_doc_id": "d_a3f7j2"
+    },
+    {
+      "system_id": "bm25_lucene",
+      "system_display": "BM25 (Lucene 9.12 PersianAnalyzer)",
+      "status": "UNREVIEWED - process test only",
+      "need_id": "n_2h5n8c",
+      "scenario": "shipping_fee",
+      "query_id": "q_36d8x7",
+      "finglish_input": "hazine ersal sefaresh ro chejuri hesab mikonin?",
+      "rewritten_text": "هزینه ارسال سفارش رو چجوری حساب میکنین?",
+      "gold_doc_id": "d_h2w5s8",
+      "before_gold_rank": 13,
+      "after_gold_rank": 1,
+      "rank_delta_before_minus_after": 12,
+      "rank_change": "13 → 1 (↑12)",
+      "rr_before": 0.07692307692307693,
+      "rr_after": 1.0,
+      "rr_delta": 0.9230769230769231,
+      "recall_at_1_before": 0.0,
+      "recall_at_1_after": 1.0,
+      "recall_at_5_before": 0.0,
+      "recall_at_5_after": 1.0,
+      "before_gold_score": 0.0,
+      "after_gold_score": 3.221272,
+      "before_top1_doc_id": "d_a3f7j2",
+      "after_top1_doc_id": "d_h2w5s8"
+    },
+    {
+      "system_id": "bm25_lucene",
+      "system_display": "BM25 (Lucene 9.12 PersianAnalyzer)",
+      "status": "UNREVIEWED - process test only",
+      "need_id": "n_6s1y4b",
+      "scenario": "warranty_coverage",
+      "query_id": "q_wqs0bl",
+      "finglish_input": "lavazem barghitun garanti daran? chand vaghte?",
+      "rewritten_text": "لوازم برقیتون گارانتی داران? چند وقت?",
+      "gold_doc_id": "d_y6b1q4",
+      "before_gold_rank": 29,
+      "after_gold_rank": 1,
+      "rank_delta_before_minus_after": 28,
+      "rank_change": "29 → 1 (↑28)",
+      "rr_before": 0.034482758620689655,
+      "rr_after": 1.0,
+      "rr_delta": 0.9655172413793104,
+      "recall_at_1_before": 0.0,
+      "recall_at_1_after": 1.0,
+      "recall_at_5_before": 0.0,
+      "recall_at_5_after": 1.0,
+      "before_gold_score": 0.0,
+      "after_gold_score": 1.2073922,
+      "before_top1_doc_id": "d_a3f7j2",
+      "after_top1_doc_id": "d_y6b1q4"
+    },
+    {
+      "system_id": "multilingual_e5_small",
+      "system_display": "multilingual-e5-small",
+      "status": "UNREVIEWED - process test only",
+      "need_id": "n_7k2m9x",
+      "scenario": "order_tracking",
+      "query_id": "q_02a0ge",
+      "finglish_input": "sefaresh dadam, alan az koja bebinam be koja reside?",
+      "rewritten_text": "سفارش دادم, آلن از کجا ببینم به کجا رسید?",
+      "gold_doc_id": "d_m7k2p9",
+      "before_gold_rank": 23,
+      "after_gold_rank": 13,
+      "rank_delta_before_minus_after": 10,
+      "rank_change": "23 → 13 (↑10)",
+      "rr_before": 0.043478260869565216,
+      "rr_after": 0.07692307692307693,
+      "rr_delta": 0.03344481605351171,
+      "recall_at_1_before": 0.0,
+      "recall_at_1_after": 0.0,
+      "recall_at_5_before": 0.0,
+      "recall_at_5_after": 0.0,
+      "before_gold_score": 0.7430682182312012,
+      "after_gold_score": 0.7964583039283752,
+      "before_top1_doc_id": "d_b8m4z5",
+      "after_top1_doc_id": "d_c2q9x6"
+    },
+    {
+      "system_id": "multilingual_e5_small",
+      "system_display": "multilingual-e5-small",
+      "status": "UNREVIEWED - process test only",
+      "need_id": "n_4p8q1v",
+      "scenario": "return_eligibility",
+      "query_id": "q_qpc1rn",
+      "finglish_input": "age bekham jensi ke kharidam ro pas bedam, che sharayeti dare?",
+      "rewritten_text": "اگه بخوام جنسی که خریدم رو پس بدم, چه شریعتی در?",
+      "gold_doc_id": "d_r4x8n1",
+      "before_gold_rank": 20,
+      "after_gold_rank": 18,
+      "rank_delta_before_minus_after": 2,
+      "rank_change": "20 → 18 (↑2)",
+      "rr_before": 0.05,
+      "rr_after": 0.05555555555555555,
+      "rr_delta": 0.00555555555555555,
+      "recall_at_1_before": 0.0,
+      "recall_at_1_after": 0.0,
+      "recall_at_5_before": 0.0,
+      "recall_at_5_after": 0.0,
+      "before_gold_score": 0.7623966932296753,
+      "after_gold_score": 0.774506688117981,
+      "before_top1_doc_id": "d_y6b1q4",
+      "after_top1_doc_id": "d_l2x7m4"
+    },
+    {
+      "system_id": "multilingual_e5_small",
+      "system_display": "multilingual-e5-small",
+      "status": "UNREVIEWED - process test only",
+      "need_id": "n_9r3t6w",
+      "scenario": "refund_timing",
+      "query_id": "q_nyi5ma",
+      "finglish_input": "marjuim taid shode, pulam ki barmigarde be hesabam?",
+      "rewritten_text": "مرجویم تائید شد, پولم کی برمیگردع به هسبم?",
+      "gold_doc_id": "d_t9c3v6",
+      "before_gold_rank": 30,
+      "after_gold_rank": 13,
+      "rank_delta_before_minus_after": 17,
+      "rank_change": "30 → 13 (↑17)",
+      "rr_before": 0.03333333333333333,
+      "rr_after": 0.07692307692307693,
+      "rr_delta": 0.043589743589743594,
+      "recall_at_1_before": 0.0,
+      "recall_at_1_after": 0.0,
+      "recall_at_5_before": 0.0,
+      "recall_at_5_after": 0.0,
+      "before_gold_score": 0.7319191694259644,
+      "after_gold_score": 0.7824690937995911,
+      "before_top1_doc_id": "d_b8m4z5",
+      "after_top1_doc_id": "d_c2q9x6"
+    },
+    {
+      "system_id": "multilingual_e5_small",
+      "system_display": "multilingual-e5-small",
+      "status": "UNREVIEWED - process test only",
+      "need_id": "n_2h5n8c",
+      "scenario": "shipping_fee",
+      "query_id": "q_36d8x7",
+      "finglish_input": "hazine ersal sefaresh ro chejuri hesab mikonin?",
+      "rewritten_text": "هزینه ارسال سفارش رو چجوری حساب میکنین?",
+      "gold_doc_id": "d_h2w5s8",
+      "before_gold_rank": 7,
+      "after_gold_rank": 1,
+      "rank_delta_before_minus_after": 6,
+      "rank_change": "7 → 1 (↑6)",
+      "rr_before": 0.14285714285714285,
+      "rr_after": 1.0,
+      "rr_delta": 0.8571428571428572,
+      "recall_at_1_before": 0.0,
+      "recall_at_1_after": 1.0,
+      "recall_at_5_before": 0.0,
+      "recall_at_5_after": 1.0,
+      "before_gold_score": 0.7824711799621582,
+      "after_gold_score": 0.904301106929779,
+      "before_top1_doc_id": "d_p6v4h8",
+      "after_top1_doc_id": "d_h2w5s8"
+    },
+    {
+      "system_id": "multilingual_e5_small",
+      "system_display": "multilingual-e5-small",
+      "status": "UNREVIEWED - process test only",
+      "need_id": "n_6s1y4b",
+      "scenario": "warranty_coverage",
+      "query_id": "q_wqs0bl",
+      "finglish_input": "lavazem barghitun garanti daran? chand vaghte?",
+      "rewritten_text": "لوازم برقیتون گارانتی داران? چند وقت?",
+      "gold_doc_id": "d_y6b1q4",
+      "before_gold_rank": 6,
+      "after_gold_rank": 1,
+      "rank_delta_before_minus_after": 5,
+      "rank_change": "6 → 1 (↑5)",
+      "rr_before": 0.16666666666666666,
+      "rr_after": 1.0,
+      "rr_delta": 0.8333333333333334,
+      "recall_at_1_before": 0.0,
+      "recall_at_1_after": 1.0,
+      "recall_at_5_before": 0.0,
+      "recall_at_5_after": 1.0,
+      "before_gold_score": 0.8068743944168091,
+      "after_gold_score": 0.8503842353820801,
+      "before_top1_doc_id": "d_a3f7j2",
+      "after_top1_doc_id": "d_y6b1q4"
+    },
+    {
+      "system_id": "yalda_embedding",
+      "system_display": "Yalda-Embedding",
+      "status": "UNREVIEWED - process test only",
+      "need_id": "n_7k2m9x",
+      "scenario": "order_tracking",
+      "query_id": "q_02a0ge",
+      "finglish_input": "sefaresh dadam, alan az koja bebinam be koja reside?",
+      "rewritten_text": "سفارش دادم, آلن از کجا ببینم به کجا رسید?",
+      "gold_doc_id": "d_m7k2p9",
+      "before_gold_rank": 17,
+      "after_gold_rank": 9,
+      "rank_delta_before_minus_after": 8,
+      "rank_change": "17 → 9 (↑8)",
+      "rr_before": 0.058823529411764705,
+      "rr_after": 0.1111111111111111,
+      "rr_delta": 0.0522875816993464,
+      "recall_at_1_before": 0.0,
+      "recall_at_1_after": 0.0,
+      "recall_at_5_before": 0.0,
+      "recall_at_5_after": 0.0,
+      "before_gold_score": 0.10284115374088287,
+      "after_gold_score": 0.22134645283222198,
+      "before_top1_doc_id": "d_v1r4x8",
+      "after_top1_doc_id": "d_a6n3v9"
+    },
+    {
+      "system_id": "yalda_embedding",
+      "system_display": "Yalda-Embedding",
+      "status": "UNREVIEWED - process test only",
+      "need_id": "n_4p8q1v",
+      "scenario": "return_eligibility",
+      "query_id": "q_qpc1rn",
+      "finglish_input": "age bekham jensi ke kharidam ro pas bedam, che sharayeti dare?",
+      "rewritten_text": "اگه بخوام جنسی که خریدم رو پس بدم, چه شریعتی در?",
+      "gold_doc_id": "d_r4x8n1",
+      "before_gold_rank": 12,
+      "after_gold_rank": 2,
+      "rank_delta_before_minus_after": 10,
+      "rank_change": "12 → 2 (↑10)",
+      "rr_before": 0.08333333333333333,
+      "rr_after": 0.5,
+      "rr_delta": 0.4166666666666667,
+      "recall_at_1_before": 0.0,
+      "recall_at_1_after": 0.0,
+      "recall_at_5_before": 0.0,
+      "recall_at_5_after": 1.0,
+      "before_gold_score": 0.04885580390691757,
+      "after_gold_score": 0.32748305797576904,
+      "before_top1_doc_id": "d_t9c3v6",
+      "after_top1_doc_id": "d_j7t1n5"
+    },
+    {
+      "system_id": "yalda_embedding",
+      "system_display": "Yalda-Embedding",
+      "status": "UNREVIEWED - process test only",
+      "need_id": "n_9r3t6w",
+      "scenario": "refund_timing",
+      "query_id": "q_nyi5ma",
+      "finglish_input": "marjuim taid shode, pulam ki barmigarde be hesabam?",
+      "rewritten_text": "مرجویم تائید شد, پولم کی برمیگردع به هسبم?",
+      "gold_doc_id": "d_t9c3v6",
+      "before_gold_rank": 19,
+      "after_gold_rank": 3,
+      "rank_delta_before_minus_after": 16,
+      "rank_change": "19 → 3 (↑16)",
+      "rr_before": 0.05263157894736842,
+      "rr_after": 0.3333333333333333,
+      "rr_delta": 0.2807017543859649,
+      "recall_at_1_before": 0.0,
+      "recall_at_1_after": 0.0,
+      "recall_at_5_before": 0.0,
+      "recall_at_5_after": 1.0,
+      "before_gold_score": 0.09113643318414688,
+      "after_gold_score": 0.27514344453811646,
+      "before_top1_doc_id": "d_j7t1n5",
+      "after_top1_doc_id": "d_u5m7j3"
+    },
+    {
+      "system_id": "yalda_embedding",
+      "system_display": "Yalda-Embedding",
+      "status": "UNREVIEWED - process test only",
+      "need_id": "n_2h5n8c",
+      "scenario": "shipping_fee",
+      "query_id": "q_36d8x7",
+      "finglish_input": "hazine ersal sefaresh ro chejuri hesab mikonin?",
+      "rewritten_text": "هزینه ارسال سفارش رو چجوری حساب میکنین?",
+      "gold_doc_id": "d_h2w5s8",
+      "before_gold_rank": 1,
+      "after_gold_rank": 1,
+      "rank_delta_before_minus_after": 0,
+      "rank_change": "1 → 1 (=)",
+      "rr_before": 1.0,
+      "rr_after": 1.0,
+      "rr_delta": 0.0,
+      "recall_at_1_before": 1.0,
+      "recall_at_1_after": 1.0,
+      "recall_at_5_before": 1.0,
+      "recall_at_5_after": 1.0,
+      "before_gold_score": 0.23584933578968048,
+      "after_gold_score": 0.6843011379241943,
+      "before_top1_doc_id": "d_h2w5s8",
+      "after_top1_doc_id": "d_h2w5s8"
+    },
+    {
+      "system_id": "yalda_embedding",
+      "system_display": "Yalda-Embedding",
+      "status": "UNREVIEWED - process test only",
+      "need_id": "n_6s1y4b",
+      "scenario": "warranty_coverage",
+      "query_id": "q_wqs0bl",
+      "finglish_input": "lavazem barghitun garanti daran? chand vaghte?",
+      "rewritten_text": "لوازم برقیتون گارانتی داران? چند وقت?",
+      "gold_doc_id": "d_y6b1q4",
+      "before_gold_rank": 1,
+      "after_gold_rank": 1,
+      "rank_delta_before_minus_after": 0,
+      "rank_change": "1 → 1 (=)",
+      "rr_before": 1.0,
+      "rr_after": 1.0,
+      "rr_delta": 0.0,
+      "recall_at_1_before": 1.0,
+      "recall_at_1_after": 1.0,
+      "recall_at_5_before": 1.0,
+      "recall_at_5_after": 1.0,
+      "before_gold_score": 0.25479793548583984,
+      "after_gold_score": 0.6102330684661865,
+      "before_top1_doc_id": "d_y6b1q4",
+      "after_top1_doc_id": "d_y6b1q4"
+    },
+    {
+      "system_id": "bge_m3",
+      "system_display": "bge-m3",
+      "status": "UNREVIEWED - process test only",
+      "need_id": "n_7k2m9x",
+      "scenario": "order_tracking",
+      "query_id": "q_02a0ge",
+      "finglish_input": "sefaresh dadam, alan az koja bebinam be koja reside?",
+      "rewritten_text": "سفارش دادم, آلن از کجا ببینم به کجا رسید?",
+      "gold_doc_id": "d_m7k2p9",
+      "before_gold_rank": 18,
+      "after_gold_rank": 4,
+      "rank_delta_before_minus_after": 14,
+      "rank_change": "18 → 4 (↑14)",
+      "rr_before": 0.05555555555555555,
+      "rr_after": 0.25,
+      "rr_delta": 0.19444444444444445,
+      "recall_at_1_before": 0.0,
+      "recall_at_1_after": 0.0,
+      "recall_at_5_before": 0.0,
+      "recall_at_5_after": 1.0,
+      "before_gold_score": 0.1749320775270462,
+      "after_gold_score": 0.40973490476608276,
+      "before_top1_doc_id": "d_h4q9s3",
+      "after_top1_doc_id": "d_x2p5t7"
+    },
+    {
+      "system_id": "bge_m3",
+      "system_display": "bge-m3",
+      "status": "UNREVIEWED - process test only",
+      "need_id": "n_4p8q1v",
+      "scenario": "return_eligibility",
+      "query_id": "q_qpc1rn",
+      "finglish_input": "age bekham jensi ke kharidam ro pas bedam, che sharayeti dare?",
+      "rewritten_text": "اگه بخوام جنسی که خریدم رو پس بدم, چه شریعتی در?",
+      "gold_doc_id": "d_r4x8n1",
+      "before_gold_rank": 4,
+      "after_gold_rank": 2,
+      "rank_delta_before_minus_after": 2,
+      "rank_change": "4 → 2 (↑2)",
+      "rr_before": 0.25,
+      "rr_after": 0.5,
+      "rr_delta": 0.25,
+      "recall_at_1_before": 0.0,
+      "recall_at_1_after": 0.0,
+      "recall_at_5_before": 1.0,
+      "recall_at_5_after": 1.0,
+      "before_gold_score": 0.24618887901306152,
+      "after_gold_score": 0.49435243010520935,
+      "before_top1_doc_id": "d_m7k2p9",
+      "after_top1_doc_id": "d_j1w6c9"
+    },
+    {
+      "system_id": "bge_m3",
+      "system_display": "bge-m3",
+      "status": "UNREVIEWED - process test only",
+      "need_id": "n_9r3t6w",
+      "scenario": "refund_timing",
+      "query_id": "q_nyi5ma",
+      "finglish_input": "marjuim taid shode, pulam ki barmigarde be hesabam?",
+      "rewritten_text": "مرجویم تائید شد, پولم کی برمیگردع به هسبم?",
+      "gold_doc_id": "d_t9c3v6",
+      "before_gold_rank": 18,
+      "after_gold_rank": 1,
+      "rank_delta_before_minus_after": 17,
+      "rank_change": "18 → 1 (↑17)",
+      "rr_before": 0.05555555555555555,
+      "rr_after": 1.0,
+      "rr_delta": 0.9444444444444444,
+      "recall_at_1_before": 0.0,
+      "recall_at_1_after": 1.0,
+      "recall_at_5_before": 0.0,
+      "recall_at_5_after": 1.0,
+      "before_gold_score": 0.27701640129089355,
+      "after_gold_score": 0.6269224286079407,
+      "before_top1_doc_id": "d_b8m4z5",
+      "after_top1_doc_id": "d_t9c3v6"
+    },
+    {
+      "system_id": "bge_m3",
+      "system_display": "bge-m3",
+      "status": "UNREVIEWED - process test only",
+      "need_id": "n_2h5n8c",
+      "scenario": "shipping_fee",
+      "query_id": "q_36d8x7",
+      "finglish_input": "hazine ersal sefaresh ro chejuri hesab mikonin?",
+      "rewritten_text": "هزینه ارسال سفارش رو چجوری حساب میکنین?",
+      "gold_doc_id": "d_h2w5s8",
+      "before_gold_rank": 1,
+      "after_gold_rank": 1,
+      "rank_delta_before_minus_after": 0,
+      "rank_change": "1 → 1 (=)",
+      "rr_before": 1.0,
+      "rr_after": 1.0,
+      "rr_delta": 0.0,
+      "recall_at_1_before": 1.0,
+      "recall_at_1_after": 1.0,
+      "recall_at_5_before": 1.0,
+      "recall_at_5_after": 1.0,
+      "before_gold_score": 0.2728313207626343,
+      "after_gold_score": 0.7299789190292358,
+      "before_top1_doc_id": "d_h2w5s8",
+      "after_top1_doc_id": "d_h2w5s8"
+    },
+    {
+      "system_id": "bge_m3",
+      "system_display": "bge-m3",
+      "status": "UNREVIEWED - process test only",
+      "need_id": "n_6s1y4b",
+      "scenario": "warranty_coverage",
+      "query_id": "q_wqs0bl",
+      "finglish_input": "lavazem barghitun garanti daran? chand vaghte?",
+      "rewritten_text": "لوازم برقیتون گارانتی داران? چند وقت?",
+      "gold_doc_id": "d_y6b1q4",
+      "before_gold_rank": 1,
+      "after_gold_rank": 1,
+      "rank_delta_before_minus_after": 0,
+      "rank_change": "1 → 1 (=)",
+      "rr_before": 1.0,
+      "rr_after": 1.0,
+      "rr_delta": 0.0,
+      "recall_at_1_before": 1.0,
+      "recall_at_1_after": 1.0,
+      "recall_at_5_before": 1.0,
+      "recall_at_5_after": 1.0,
+      "before_gold_score": 0.3524863123893738,
+      "after_gold_score": 0.7707883715629578,
+      "before_top1_doc_id": "d_y6b1q4",
+      "after_top1_doc_id": "d_y6b1q4"
+    }
+  ],
+  "unaffected_check": {
+    "non_finglish_queries": 20,
+    "non_finglish_text_unchanged": 20,
+    "all_non_finglish_rankings_identical": true,
+    "all_non_finglish_scores_bit_identical": true,
+    "all_non_finglish_variant_metrics_identical": true,
+    "by_system": {
+      "bm25_lucene": {
+        "system_display": "BM25 (Lucene 9.12 PersianAnalyzer)",
+        "queries_checked": 20,
+        "ranking_pairs_identical": 20,
+        "ranking_pairs_total": 20,
+        "score_rows_checked": 600,
+        "score_rows_identical": 600,
+        "same_doc_at_same_rank_rows": 600,
+        "rank_values_identical": 600,
+        "max_abs_score_diff": 0.0,
+        "scores_bit_identical": true,
+        "rankings_identical": true,
+        "non_finglish_variant_metrics_identical": true,
+        "differing_query_ids": [],
+        "analyzed_tokens_identical_non_finglish": 20,
+        "analyzed_tokens_checked_non_finglish": 20
+      },
+      "multilingual_e5_small": {
+        "system_display": "multilingual-e5-small",
+        "queries_checked": 20,
+        "ranking_pairs_identical": 20,
+        "ranking_pairs_total": 20,
+        "score_rows_checked": 600,
+        "score_rows_identical": 600,
+        "same_doc_at_same_rank_rows": 600,
+        "rank_values_identical": 600,
+        "max_abs_score_diff": 0.0,
+        "scores_bit_identical": true,
+        "rankings_identical": true,
+        "non_finglish_variant_metrics_identical": true,
+        "differing_query_ids": []
+      },
+      "yalda_embedding": {
+        "system_display": "Yalda-Embedding",
+        "queries_checked": 20,
+        "ranking_pairs_identical": 20,
+        "ranking_pairs_total": 20,
+        "score_rows_checked": 600,
+        "score_rows_identical": 600,
+        "same_doc_at_same_rank_rows": 600,
+        "rank_values_identical": 600,
+        "max_abs_score_diff": 0.0,
+        "scores_bit_identical": true,
+        "rankings_identical": true,
+        "non_finglish_variant_metrics_identical": true,
+        "differing_query_ids": []
+      },
+      "bge_m3": {
+        "system_display": "bge-m3",
+        "queries_checked": 20,
+        "ranking_pairs_identical": 20,
+        "ranking_pairs_total": 20,
+        "score_rows_checked": 600,
+        "score_rows_identical": 600,
+        "same_doc_at_same_rank_rows": 600,
+        "rank_values_identical": 600,
+        "max_abs_score_diff": 0.0,
+        "scores_bit_identical": true,
+        "rankings_identical": true,
+        "non_finglish_variant_metrics_identical": true,
+        "differing_query_ids": []
+      }
+    }
+  }
+}

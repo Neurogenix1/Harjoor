@@ -1,0 +1,142 @@
+{
+  "run_id": "exploratory-yalda-embedding-20261226",
+  "benchmark_version": "stage1-mini-v1 (UNREVIEWED snapshot; R1 query validation pending; A1 passage verdicts partial)",
+  "status": "UNREVIEWED - process test only",
+  "system_id": "yalda_embedding",
+  "system_family": "dense",
+  "tier": "off_the_shelf",
+  "track": "primary_native",
+  "model_id": "Yaldat/Yalda-Embedding",
+  "model_revision": "998d1710853957d4108eff6ebebdc9474d986552",
+  "model_source": {
+    "type": "local_snapshot",
+    "path": "models/yalda",
+    "fetched_from": "Yaldat/Yalda-Embedding",
+    "revision": "998d1710853957d4108eff6ebebdc9474d986552"
+  },
+  "weight_file": {
+    "name": "model.safetensors",
+    "sha256": "c19679d9b55f269303b3188b0ef85fbcec6dd8f76ba7f8680cbc62524a7cca32",
+    "bytes": 2383139448
+  },
+  "tokenizer_id": "Yaldat/Yalda-Embedding",
+  "tokenizer_revision": "998d1710853957d4108eff6ebebdc9474d986552",
+  "code_commit": null,
+  "code_sha256": {
+    "run_dense.py": "c69311bff231df71f8a3e0b483a94faf7bb73fa36adaac2253e583471d75d9f5"
+  },
+  "license": "Apache-2.0",
+  "pooling": "last_token",
+  "similarity": "cosine",
+  "query_template": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:{text}",
+  "document_template": "{index_text}",
+  "query_prefix_literal": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
+  "document_prefix_literal": "",
+  "prompt_name": "query",
+  "saved_prompts": {
+    "query": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
+    "document": ""
+  },
+  "rewrite_component": {
+    "type": "none",
+    "version": null,
+    "applies_to": "none",
+    "rules_or_lexicon_sha256": null,
+    "model_id": null,
+    "model_revision": null,
+    "prompt_template": null,
+    "temperature": null,
+    "seed": null,
+    "rewritten_text_log": null
+  },
+  "max_query_tokens": 512,
+  "max_document_tokens": 512,
+  "native_max_seq_length": 512,
+  "truncation_side": "right",
+  "dtype": "float32",
+  "parameter_dtypes": [
+    "torch.float32"
+  ],
+  "floating_buffer_dtypes": [
+    "torch.float32"
+  ],
+  "batch_size_query": 1,
+  "batch_size_document": 16,
+  "padding_side": "left",
+  "framework_versions": {
+    "python": "3.12.0",
+    "torch": "2.13.0+cpu",
+    "transformers": "5.27.1",
+    "sentence_transformers": "6.3.0",
+    "numpy": "2.5.5",
+    "huggingface_hub": "2.8.0"
+  },
+  "hardware": {
+    "gpu": "not used (CPU-only run; torch CPU build)",
+    "cpu": "Intel64 Family 6 Model 151 Stepping 5, GenuineIntel",
+    "cpu_count": 8,
+    "vram_gb": null,
+    "driver": null,
+    "cuda": null
+  },
+  "index": {
+    "type": "exact",
+    "params": {
+      "method": "exhaustive cosine similarity over L2-normalized embeddings",
+      "num_docs": 30
+    },
+    "verified_ann_recall_at_5": null
+  },
+  "token_length_stats": {
+    "queries_including_prefix": {
+      "count": 25,
+      "min": 36,
+      "mean": 47.48,
+      "p95": 62,
+      "max": 62
+    },
+    "documents_including_prefix": {
+      "count": 30,
+      "min": 52,
+      "mean": 70.333,
+      "p95": 107,
+      "max": 122
+    }
+  },
+  "truncation_counts_by_variant": {
+    "colloquial": {
+      "count": 5,
+      "truncated_over_512": 0,
+      "max_tokens": 54
+    },
+    "english_mix": {
+      "count": 5,
+      "truncated_over_512": 0,
+      "max_tokens": 57
+    },
+    "finglish": {
+      "count": 5,
+      "truncated_over_512": 0,
+      "max_tokens": 41
+    },
+    "formal": {
+      "count": 5,
+      "truncated_over_512": 0,
+      "max_tokens": 62
+    },
+    "typo": {
+      "count": 5,
+      "truncated_over_512": 0,
+      "max_tokens": 62
+    }
+  },
+  "tie_break": "score desc, doc_id asc",
+  "query_independence_attestation": true,
+  "submission_date": "2026-12-26",
+  "wall_clock_seconds": {
+    "total": 35.881,
+    "encode_documents": 18.339,
+    "encode_queries": 10.084
+  },
+  "notes": "Exploratory process test only; mini-set is unreviewed. R1 query validation is pending, and A1's passage verdicts are only partially recorded from the supplied yes/partial/no table (schema acceptance pending). Saved query prompt selected via prompt_name='query' (no trailing space; query text follows 'Query:' directly). Saved document prompt is '' (raw passage). padding_side='left', max_seq_length=512, normalize_embeddings=True. The model config declares torch_dtype=bfloat16; this run passes model_kwargs={'dtype': torch.float32}, casts with model.float(), and asserts all parameters are float32 so the frozen float32 spec is honoured."
+}

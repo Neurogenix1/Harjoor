@@ -1,0 +1,5 @@
+﻿system_id,system_display,queries_with_any_score_tie,queries_with_top_score_tie,total_tied_groups,max_tie_group_size,status
+bm25_lucene,BM25 (Lucene 9.12 PersianAnalyzer),25,6,32,30,UNREVIEWED - process test only
+multilingual_e5_small,multilingual-e5-small,0,0,0,1,UNREVIEWED - process test only
+yalda_embedding,Yalda-Embedding,0,0,0,1,UNREVIEWED - process test only
+bge_m3,bge-m3,0,0,0,1,UNREVIEWED - process test only

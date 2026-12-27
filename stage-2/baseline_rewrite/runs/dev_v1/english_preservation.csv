@@ -1,0 +1,6 @@
+need_id,label_fa,gloss_en,query_id,original_text,rewritten_text,original_latin_spans,rewritten_latin_spans,latin_spans_preserved,full_text_unchanged,punctuation_preserved
+n_6b7bf7aa,لغو,cancellation,q_dbf8e4b4,تا چه زمانی می‌توانم سفارشم را cancel کنم؟,تا چه زمانی می‌توانم سفارشم را cancel کنم؟,cancel,cancel,True,True,True
+n_65553a64,نشانی,address,q_012321fe,چگونه می‌توانم address تحویل سفارشم را تغییر دهم؟,چگونه می‌توانم address تحویل سفارشم را تغییر دهم؟,address,address,True,True,True
+n_d20c946e,زمان تحویل,delivery time,q_64123f2a,order من چه زمانی به دستم می‌رسد؟,order من چه زمانی به دستم می‌رسد؟,order,order,True,True,True
+n_52791a31,کالای اشتباه,wrong item,q_7f3ba54c,item اشتباهی دریافت کرده‌ام، چه کاری باید انجام دهم؟,item اشتباهی دریافت کرده‌ام، چه کاری باید انجام دهم؟,item,item,True,True,True
+n_4025773b,کسر وجه,deduction,q_0d5a3565,مبلغ از حسابم کسر شده ولی order ثبت نشده است، چه کاری باید انجام دهم؟,مبلغ از حسابم کسر شده ولی order ثبت نشده است، چه کاری باید انجام دهم؟,order,order,True,True,True

@@ -1,0 +1,76 @@
+{
+  "dataset_name": "Stage 2 synthetic dev queries — Persian online-store support",
+  "semantic_version": "stage2-dev-v1",
+  "created_at": "2026-12-27",
+  "split": "dev",
+  "source": {
+    "type": "user_supplied_in_conversation",
+    "source_label": "مجموعه‌ی تنظیم (synthetic dev)",
+    "received_date": "2026-12-27",
+    "transcription": "verbatim from the supplied tables; no query text edited",
+    "external_sources": []
+  },
+  "synthetic": {
+    "is_synthetic": true,
+    "authoring_method": "llm",
+    "author": "AI",
+    "is_ai_written": true,
+    "human_validated": false,
+    "validation_status": "not_validated",
+    "note": "AI-written synthetic dev queries supplied by the user; not human-validated."
+  },
+  "variant_schema": {
+    "variants_present": [
+      "colloquial",
+      "finglish",
+      "typo",
+      "english_mix"
+    ],
+    "variants_absent": [
+      "formal"
+    ],
+    "mapping_from_supplied_tables": {
+      "محاوره": "colloquial",
+      "فینگلیش": "finglish",
+      "غلط تایپی (از روی رسمی)": "typo",
+      "ترکیبی (از روی رسمی)": "english_mix"
+    }
+  },
+  "counts": {
+    "needs": 5,
+    "queries": 20,
+    "variants": 4,
+    "formal_anchors": 0,
+    "by_split": {
+      "train": 0,
+      "dev": 20,
+      "test": 0
+    },
+    "by_variant": {
+      "colloquial": 5,
+      "finglish": 5,
+      "typo": 5,
+      "english_mix": 5
+    },
+    "by_need": {
+      "n_6b7bf7aa": 4,
+      "n_65553a64": 4,
+      "n_d20c946e": 4,
+      "n_52791a31": 4,
+      "n_4025773b": 4
+    }
+  },
+  "allowed_use": {
+    "track": "baseline_rewrite (and prerequisite baseline_norm) development",
+    "data_role": "dev split only; candidate rewriter selection and dev tuning/diagnostics",
+    "prohibited": "Never report these rows as test data or as headline/primary_native results; not human-validated; no go/no-go or scaling conclusion."
+  },
+  "known_limitations": [
+    "Synthetic, AI-written (LLM), and not human-validated: no R1/A1-style human review or validation records exist for these 20 dev queries.",
+    "No formal anchor queries were supplied, so the dev set has 4 non-formal variants per need; formal-side rewrite cost and formal-relative gaps cannot be computed from this directory.",
+    "No dev corpus, gold documents, qrels, or protected-span annotations were supplied; retrieval metrics (Recall/MRR) and formal baseline values cannot be computed on dev until those inputs exist.",
+    "Only 5 needs (N=5 per variant): tiny, descriptive/dev-tuning only.",
+    "Contamination limitation: the Stage 1 test queries were already seen by the agent earlier during the Stage 2 exploratory baseline (including rankings and rank-1 misses). That test split is not blind to the agent; do not inspect or tune on test queries. Future confirmatory test evaluation requires an independent/blind operator or a fresh hidden test set.",
+    "Query order in queries.jsonl is sorted by opaque query_id, independent of need/variant order; query_metadata.jsonl must stay outside the rewriter process."
+  ]
+}

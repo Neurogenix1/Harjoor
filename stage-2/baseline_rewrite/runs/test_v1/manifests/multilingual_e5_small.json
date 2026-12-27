@@ -1,0 +1,198 @@
+{
+  "run_id": "stage2-baseline-rewrite-test-v1__multilingual_e5_small",
+  "benchmark_version": "stage1-mini-v1 (UNREVIEWED snapshot; R1 query validation pending; A1 passage verdicts partial)",
+  "status": "UNREVIEWED - process test only",
+  "system_id": "multilingual_e5_small",
+  "system_family": "dense",
+  "tier": "off_the_shelf",
+  "track": "baseline_rewrite",
+  "model_id": "intfloat/multilingual-e5-small",
+  "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "model_source": {
+    "type": "local_snapshot",
+    "path": "models/e5_small",
+    "fetched_from": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+  },
+  "weight_file": {
+    "name": "model.safetensors",
+    "sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+    "bytes": 470641600
+  },
+  "tokenizer_id": "intfloat/multilingual-e5-small",
+  "tokenizer_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "code_commit": null,
+  "code_sha256": {
+    "run_test_retrieval.py": "fc560895520c16eb88e24d5ec52e2d94ff700968d80b778a5d08f2752d34909e",
+    "exploratory/run_dense.py": "c69311bff231df71f8a3e0b483a94faf7bb73fa36adaac2253e583471d75d9f5"
+  },
+  "license": "MIT",
+  "pooling": "mean",
+  "similarity": "cosine",
+  "query_template": "query: {text}",
+  "document_template": "passage: {index_text}",
+  "query_prefix_literal": "query: ",
+  "document_prefix_literal": "passage: ",
+  "prompt_name": null,
+  "saved_prompts": {
+    "query": "",
+    "document": ""
+  },
+  "rewrite_component": {
+    "type": "transliteration",
+    "version": "elektito/finglish 1.5.1 @ b71250293c26ba5401cc156a88b6da340a52ed6b + punctuation wrapper v1",
+    "applies_to": "query",
+    "rules_or_lexicon_sha256": "2b3b02beed55a3f61d0549eb5aa95cc8ade5626a05ae8ec545186bfefc9a29c4",
+    "model_id": null,
+    "model_revision": null,
+    "model_license": "MIT",
+    "model_source": "https://github.com/elektito/finglish",
+    "model_commit": "b71250293c26ba5401cc156a88b6da340a52ed6b",
+    "library_version": "1.5.1",
+    "parameters": {
+      "max_word_size": 15,
+      "cutoff": 3,
+      "candidate_selection": "top candidate by library confidence",
+      "tie_break": "library candidate order (highest confidence; first among equal-confidence candidates as returned by f2p_word)",
+      "script_routing": "pass through if any Arabic-script letter; transliterate if ASCII-Latin-only; otherwise logged failure",
+      "separator_handling": "tokenize ASCII Latin letter runs [A-Za-z]+ with f2p_word; preserve every non-Latin-letter character verbatim in place"
+    },
+    "vendor_data_sha256": {
+      "finglish/__init__.py": "34ad1de11a8793874d90820b65131e076092ecb6670d907913b71a89f7602657",
+      "finglish/version.py": "717bb942496df9390cdb661b60e3bc8dfafa08e07ca7684573602d65cf4ad4db",
+      "finglish/f2p.py": "f402b588679e77d1586c3253aa82613cfad56f890f822b1ed1e0afd677b8621c",
+      "finglish/f2p-beginning.txt": "fe2ac2b0e7099a9bea678cf312939feca2b2fa430b0016f5574ba25353379074",
+      "finglish/f2p-middle.txt": "4fae9c54e906aa9fd0785306e0e191d2812f64ce68e700b5b6b9c31468db4bff",
+      "finglish/f2p-ending.txt": "f27ec008dad6349447fdd653dd7debf21692af0dba88e8409e6e62e65589683b",
+      "finglish/f2p-dict.txt": "25fb290f6647ba073146e90df795a937aacf5c6f191ddfdd4ccf279f1a9529e3",
+      "finglish/persian-word-freq.txt": "05e91f5ae20a7dda6cb260b41afc59d45e0ff881706f9add5b719a43f5c1fc3d"
+    },
+    "prompt_template": null,
+    "temperature": null,
+    "seed": null,
+    "rewritten_text_log": "stage-2/baseline_rewrite/runs/test_v1/rewritten_text_log.jsonl",
+    "rewritten_text_log_sha256": "4d579c537123f70c338007ea00c8d96fb98d36f5b318acd535013fc432b6dd3b",
+    "code_sha256": {
+      "baseline_norm.py": "634a70c9084ba5c31f9e0037dc74842aeaf79c15793b775baa3e3411144117bf",
+      "rewriter.py": "a74faf02ca00c3b35561fdcc4368525b3a98a835a308201da990f426e2619471",
+      "run_test.py": "7a40bec5a00122d8979b800cd815b0d49417351630f966bc48bc0fbb1488fd0e"
+    },
+    "tuned": false,
+    "tuning_note": "No tuning; frozen dev_v1 configuration and default data/parameters applied unchanged. No hand fixes.",
+    "frozen_dev_v1_rewriter_sha256": "a74faf02ca00c3b35561fdcc4368525b3a98a835a308201da990f426e2619471",
+    "frozen_dev_v1_baseline_norm_sha256": "634a70c9084ba5c31f9e0037dc74842aeaf79c15793b775baa3e3411144117bf"
+  },
+  "max_query_tokens": 512,
+  "max_document_tokens": 512,
+  "native_max_seq_length": 512,
+  "truncation_side": "right",
+  "dtype": "float32",
+  "parameter_dtypes": [
+    "torch.float32"
+  ],
+  "floating_buffer_dtypes": [],
+  "batch_size_query": 1,
+  "batch_size_document": 16,
+  "padding_side": "right",
+  "framework_versions": {
+    "python": "3.12.0",
+    "torch": "2.13.0+cpu",
+    "transformers": "5.27.1",
+    "sentence_transformers": "6.3.0",
+    "numpy": "2.5.5",
+    "huggingface_hub": "2.8.0"
+  },
+  "hardware": {
+    "gpu": "not used (CPU-only run; torch CPU build)",
+    "cpu": "Intel64 Family 6 Model 151 Stepping 5, GenuineIntel",
+    "cpu_count": 8,
+    "vram_gb": null,
+    "driver": null,
+    "cuda": null
+  },
+  "index": {
+    "type": "exact",
+    "params": {
+      "method": "exhaustive cosine similarity over L2-normalized embeddings",
+      "num_docs": 30
+    },
+    "verified_ann_recall_at_5": null
+  },
+  "token_length_stats": {
+    "queries_including_prefix": {
+      "count": 25,
+      "min": 13,
+      "mean": 18.48,
+      "p95": 26,
+      "max": 27
+    },
+    "documents_including_prefix": {
+      "count": 30,
+      "min": 23,
+      "mean": 33.2,
+      "p95": 47,
+      "max": 52
+    }
+  },
+  "truncation_counts_by_variant": null,
+  "tie_break": "score desc, doc_id asc",
+  "query_independence_attestation": true,
+  "submission_date": "2026-12-27",
+  "wall_clock_seconds": {
+    "total": 8.245,
+    "encode_documents": 0.627,
+    "encode_queries": 0.628
+  },
+  "notes": "UNREVIEWED baseline_rewrite test process run (contaminated; queries seen before). Frozen exploratory dense config applied unchanged to rewritten test queries. Corpus documents are raw (baseline_rewrite is query-only; no document normalization in this run). The 20 Persian-script queries are unchanged by the rewrite; only 5 Finglish queries differ. No tuning or hand fixes. Separate baseline table, not primary_native. Required E5 prefixes applied: 'query: ' (trailing space) and 'passage: ' (trailing space).",
+  "normalization_component": {
+    "type": "deterministic_norm",
+    "id": "baseline-norm-v1",
+    "version": "1.0.0",
+    "applies_to": "query",
+    "recipe_declared_applies_to": "query+document",
+    "documents_normalized_in_this_run": false,
+    "documents_note": "baseline_rewrite is query-only (spec §6.6 B2): documents are not rewritten or normalized in this run; the frozen corpus/index of the exploratory baseline is reused unchanged so the before/after contrast isolates the query rewrite. This matches dev_v1, where no corpus was supplied and only queries were normalized. A document-normalizing run would be a separate baseline_norm variant.",
+    "recipe_spec": {
+      "id": "baseline-norm-v1",
+      "version": "1.0.0",
+      "steps": [
+        "Unicode NFKC normalization",
+        "unify Arabic letter forms: U+064A -> U+06CC, U+0643 -> U+06A9, U+0649 -> U+06CC",
+        "remove Arabic tatweel U+0640",
+        "map Arabic-Indic digits U+0660-U+0669 and Extended Arabic-Indic digits U+06F0-U+06F9 to ASCII 0-9",
+        "collapse ZWNJ runs; remove ZWNJ at string boundaries or adjacent to whitespace",
+        "collapse Unicode whitespace runs to one ASCII space and strip ends"
+      ],
+      "excluded": [
+        "spell correction",
+        "transliteration",
+        "query expansion",
+        "translation",
+        "LLM rewriting"
+      ],
+      "applies_to": "query+document"
+    },
+    "rules_or_lexicon_sha256": "634a70c9084ba5c31f9e0037dc74842aeaf79c15793b775baa3e3411144117bf",
+    "code_sha256": {
+      "baseline_norm.py": "634a70c9084ba5c31f9e0037dc74842aeaf79c15793b775baa3e3411144117bf"
+    }
+  },
+  "applies_to": "query",
+  "documents_normalized_in_this_run": false,
+  "query_text_source": "stage-2/baseline_rewrite/runs/test_v1/rewritten_text_log.jsonl (rewritten_text field)",
+  "corpus_file": "stage-1/templates/public/corpus.jsonl",
+  "corpus_sha256": "d3066038a4698a0ba479532df5063db4297ef8281c400d9310c554cddaead3b6",
+  "before_rankings_path": "stage-2/exploratory/rankings/multilingual_e5_small.jsonl",
+  "before_rankings_sha256": "1e0b20a99a700c69c1bf990efb3bd8cc3f0f2914936f37eef9a55c56555819dc",
+  "frozen_exploratory_manifest": "stage-2/exploratory/manifests/multilingual_e5_small.json",
+  "frozen_exploratory_manifest_sha256": "44b46fecfd8b0a3d3e50770f2082c4281c9c3ede0bd049615c9fe0fd3f324c1f",
+  "retrieval_config_unchanged_vs_exploratory": true,
+  "tuned": false,
+  "tuning_note": "No tuning after seeing results; frozen exploratory retrieval configuration applied unchanged.",
+  "test_queries_already_seen_earlier": true,
+  "confirmatory": false,
+  "contamination_note": "UNREVIEWED, contaminated process run: the test queries were already seen earlier during the Stage 2 exploratory baseline, including rankings and rank-1 misses. This is a separate baseline table, not primary_native, and not a benchmark result.",
+  "truncation_note": "Not computed in the retrieval runner (metadata not read); overall max query tokens and doc tokens are below 512, so zero truncation.",
+  "rankings_path": "stage-2/baseline_rewrite/runs/test_v1/rankings/multilingual_e5_small.jsonl",
+  "rankings_sha256": "266fd84bdba0289adea1c714f7c55713c3616bd1539f67adc7288b275e62890d"
+}

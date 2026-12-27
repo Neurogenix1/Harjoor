@@ -1,0 +1,106 @@
+{
+  "run_id": "exploratory-bm25-lucene912-persian-20261226",
+  "benchmark_version": "stage1-mini-v1 (UNREVIEWED snapshot; human review pending)",
+  "status": "UNREVIEWED - process test only",
+  "system_id": "bm25_lucene912_persian",
+  "system_family": "bm25",
+  "tier": "off_the_shelf",
+  "track": "primary_native",
+  "model_id": null,
+  "model_revision": null,
+  "weight_file": null,
+  "tokenizer_id": "org.apache.lucene.analysis.fa.PersianAnalyzer (Lucene 9.12.0)",
+  "tokenizer_revision": "9.12.0",
+  "code_commit": null,
+  "code_sha256": {
+    "run_bm25.py": "0aeb1c28238c27ef9a130ef98d47d14e949abdf0fdb3b26185f83b81abe03954",
+    "Bm25Lucene.java": "d6aa6d73d9662a75a3cdb10316662d43514e22da38fccaa45d26ac39b882306f"
+  },
+  "license": "Apache-2.0 (Apache Lucene 9.12.0)",
+  "pooling": null,
+  "similarity": "bm25",
+  "query_template": "{text}",
+  "document_template": "{index_text}",
+  "prompt_name": null,
+  "rewrite_component": {
+    "type": "none",
+    "version": null,
+    "applies_to": "none",
+    "rules_or_lexicon_sha256": null,
+    "model_id": null,
+    "model_revision": null,
+    "prompt_template": null,
+    "temperature": null,
+    "seed": null,
+    "rewritten_text_log": null
+  },
+  "max_query_tokens": null,
+  "max_document_tokens": null,
+  "truncation_side": null,
+  "dtype": null,
+  "batch_size_query": 1,
+  "batch_size_document": null,
+  "framework_versions": {
+    "python": "3.12.0",
+    "java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+    "lucene": "9.12.0"
+  },
+  "hardware": {
+    "gpu": "not used (CPU-only run)",
+    "cpu": "Intel64 Family 6 Model 151 Stepping 5, GenuineIntel",
+    "cpu_count": 8,
+    "vram_gb": null,
+    "driver": null,
+    "cuda": null
+  },
+  "index": {
+    "type": "exact",
+    "params": {
+      "directory": "ByteBuffersDirectory (in-memory)",
+      "field": "contents",
+      "index_text": "title + '\\n' + text when title non-empty, else text",
+      "field_weights": "none (single field)",
+      "num_docs": 30
+    },
+    "verified_ann_recall_at_5": null
+  },
+  "bm25": {
+    "implementation": "Apache Lucene 9.12.0",
+    "similarity_class": "org.apache.lucene.search.similarities.BM25Similarity",
+    "k1": 1.2,
+    "b": 0.75,
+    "discount_overlaps": true,
+    "analyzer_class": "org.apache.lucene.analysis.fa.PersianAnalyzer",
+    "analyzer_chain": [
+      "PersianCharFilter (ZWNJ -> space)",
+      "StandardTokenizer",
+      "DecimalDigitFilter",
+      "ArabicNormalizationFilter",
+      "PersianNormalizationFilter",
+      "LowerCaseFilter",
+      "PersianStopFilter (default stopword set)"
+    ],
+    "stopword_set": "PersianAnalyzer.getDefaultStopSet()",
+    "query_builder": "org.apache.lucene.util.QueryBuilder.createBooleanQuery('contents', text); default SHOULD operator",
+    "jars": [
+      {
+        "name": "lucene-core-9.12.0.jar",
+        "url": "https://repo1.maven.org/maven2/org/apache/lucene/lucene-core/9.12.0/lucene-core-9.12.0.jar",
+        "sha256": "6c7b774b75cd8f369e246f365a47caa54ae991cae6afa49c7f339e9921ca58a0"
+      },
+      {
+        "name": "lucene-analysis-common-9.12.0.jar",
+        "url": "https://repo1.maven.org/maven2/org/apache/lucene/lucene-analysis-common/9.12.0/lucene-analysis-common-9.12.0.jar",
+        "sha256": "8c79d8741f711cc6d7501805b03f7b5f505805d09cab1beb95f0be24b6d27655"
+      }
+    ],
+    "jdk": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+    "per_query_stats_path": "bm25_lucene/stats.json",
+    "analyzed_tokens_path": "bm25_lucene/tokens.tsv"
+  },
+  "tie_break": "score desc, doc_id asc",
+  "query_independence_attestation": true,
+  "submission_date": "2026-12-26",
+  "wall_clock_seconds": 1.1834,
+  "notes": "Exploratory process test only; mini-set is unreviewed and human validation/corpus review are pending. BM25 scores are Lucene float scores; non-matching docs receive 0.0. No benchmark-side normalization, spell correction, transliteration, or query expansion is applied."
+}

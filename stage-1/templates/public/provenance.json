@@ -1,0 +1,102 @@
+{
+  "benchmark_name": "Persian five-variant support retrieval — Stage 1 mini-set",
+  "semantic_version": "stage1-mini-v1",
+  "schema_version": "1.0.0",
+  "release_date": "2026-12-26",
+  "corpus_snapshot_date": "2026-12-26",
+  "corpus_snapshot_hash": null,
+  "source_domains_or_licences": [
+    "Synthetic passages authored for the Stage 1 mini-set from the five supplied fictional store rules; no third-party source text."
+  ],
+  "counts": {
+    "needs": 5,
+    "queries": 25,
+    "variants": 5,
+    "passages": 30,
+    "gold_passages": 5,
+    "distractor_passages": 25,
+    "by_split": {
+      "test": 5
+    },
+    "by_variant": {
+      "formal": 5,
+      "colloquial": 5,
+      "finglish": 5,
+      "typo": 5,
+      "english_mix": 5
+    },
+    "by_scenario": {
+      "order_tracking": 1,
+      "return_eligibility": 1,
+      "refund_timing": 1,
+      "shipping_fee": 1,
+      "warranty_coverage": 1
+    },
+    "by_doc_type": {
+      "policy": 18,
+      "faq": 5,
+      "guide": 6,
+      "product": 1
+    }
+  },
+  "annotation_protocol_version": "stage1-mini-annotation-v1",
+  "generator_judge_models": [],
+  "validation_summary": {
+    "rounds": [],
+    "iaa": null,
+    "notes": "R1 query validation ratings have not been submitted; all 25 query_metadata rows remain validation_status=pending and evaluation/validation.jsonl is empty. A1's later 30-passage judgement supersedes the earlier yes/partial table and is recorded in working/corpus_review.jsonl only at the level stated: d_m7k2p9 answers need 1, d_r4x8n1 need 2, d_t9c3v6 need 3, d_h2w5s8 need 4, and d_y6b1q4 need 5; the other 25 passages answer none. Unstated review fields remain null and decision remains pending, so corpus review is not validator-complete. Author A1 and adjudicator A1 are the same person; adjudication is not independent."
+  },
+  "known_limitations": [
+    "A single canonical Finglish spelling convention may understate real-world difficulty: real customer Finglish includes spelling variation, and alternative-spelling/noise realizations are deferred to a separate diagnostic arm.",
+    "Author A1 and adjudicator A1 are the same person; adjudication is not independent.",
+    "R1 query validation remains pending (no query ratings recorded); A1's later passage judgement (superseding the earlier yes/partial table) is recorded, but unstated corpus-review fields remain null and decisions pending, so the full corpus-review schema is not yet satisfied."
+  ],
+  "tie_breaking_aggregation_constants": {
+    "status": "not_applicable_no_scoring_in_stage1"
+  },
+  "checksum_manifest": {
+    "status": "deferred_to_30_need_scale"
+  },
+  "mini_set_limits": {
+    "purpose": "process_validation_only",
+    "go_no_go_conclusions": "not_applicable",
+    "pii_scan": "deferred_to_30_need_scale",
+    "checksums": "deferred_to_30_need_scale"
+  },
+  "conventions": {
+    "finglish_romanization": {
+      "id": "stage1-mini-finglish-v1",
+      "approved": "ch, sh, kh, zh, gh (ق/غ), a (َ/آ), e, o, i, u; drop ع and hamza",
+      "digraphs": [
+        "ch",
+        "sh",
+        "kh",
+        "zh",
+        "gh"
+      ],
+      "vowels": [
+        "a",
+        "e",
+        "o",
+        "i",
+        "u"
+      ],
+      "dropped": [
+        "ع",
+        "hamza"
+      ],
+      "gh_covers": [
+        "ق",
+        "غ"
+      ],
+      "a_covers": [
+        "َ",
+        "آ"
+      ]
+    },
+    "digits": {
+      "persian_script_variants": "Persian digits ۰۱۲۳۴۵۶۷۸۹ preserved; ASCII digits forbidden outside protected entities",
+      "finglish": "not exercised; no digits in supplied queries"
+    }
+  }
+}

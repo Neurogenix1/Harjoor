@@ -1,0 +1,1386 @@
+{
+  "status": "UNREVIEWED - process test only",
+  "date": "2026-12-26",
+  "benchmark_snapshot": "stage1-mini-v1 (unfrozen; R1 query validation pending; A1 passage verdicts partial)",
+  "human_review_status": "R1 query validation pending; A1 passage verdicts (yes/partial/no) partially recorded; schema acceptance pending",
+  "n_needs": 5,
+  "n_queries": 25,
+  "n_passages": 30,
+  "single_gold_needs": 5,
+  "multi_gold_needs": 0,
+  "input_hashes": {
+    "public/corpus.jsonl": {
+      "sha256": "d3066038a4698a0ba479532df5063db4297ef8281c400d9310c554cddaead3b6",
+      "bytes": 15213
+    },
+    "public/queries.jsonl": {
+      "sha256": "e718210b904a0d5f7758d160a3a4ca8c4b1429284a457ae395faf86888f97943",
+      "bytes": 3059
+    },
+    "evaluation/needs.jsonl": {
+      "sha256": "4d0385c00ffc3274542abfbd8ae715a95028855a9b90283e4d15f0b5d1a168cd",
+      "bytes": 2164
+    },
+    "evaluation/qrels.jsonl": {
+      "sha256": "03c3a8ddeee111e7e4514628e153aefc591f2286631134f51396d5d8ad4e46c9",
+      "bytes": 310
+    },
+    "evaluation/query_metadata.jsonl": {
+      "sha256": "3aaf1070f697c2d2ed6972025b317b2593fedf298229a6bb64820037d6355347",
+      "bytes": 16574
+    },
+    "evaluation/splits.json": {
+      "sha256": "ff2b33e90c2bba06a5ed5943f183fa8bf43bf665a384094be00fba085d81a6df",
+      "bytes": 256
+    },
+    "evaluation/validation.jsonl": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "working/corpus_review.jsonl": {
+      "sha256": "89bb526b7b28ef2509cf9fab832f5834d264e4f0b13e9f67355cebf810f2e443",
+      "bytes": 7440
+    }
+  },
+  "systems": {
+    "bm25_lucene": {
+      "display": "BM25 (Lucene 9.12 PersianAnalyzer)",
+      "per_variant": {
+        "formal": {
+          "n_needs": 5,
+          "recall_at_1": 0.6,
+          "recall_at_5": 1.0,
+          "mrr": 0.7333333333333333
+        },
+        "colloquial": {
+          "n_needs": 5,
+          "recall_at_1": 0.6,
+          "recall_at_5": 0.6,
+          "mrr": 0.634090909090909
+        },
+        "finglish": {
+          "n_needs": 5,
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.0,
+          "mrr": 0.050231725322469424
+        },
+        "typo": {
+          "n_needs": 5,
+          "recall_at_1": 0.4,
+          "recall_at_5": 0.8,
+          "mrr": 0.6083333333333333
+        },
+        "english_mix": {
+          "n_needs": 5,
+          "recall_at_1": 0.6,
+          "recall_at_5": 0.8,
+          "mrr": 0.7083333333333333
+        }
+      },
+      "overall": {
+        "n_queries": 25,
+        "recall_at_1": 0.44,
+        "recall_at_5": 0.64,
+        "mrr": 0.5468645268826757
+      },
+      "gaps": {
+        "colloquial": {
+          "gap": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.4,
+            "mrr": 0.09924242424242424
+          },
+          "source_gap": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.4,
+            "mrr": 0.09924242424242424
+          },
+          "source_form": "formal"
+        },
+        "finglish": {
+          "gap": {
+            "recall_at_1": 0.6,
+            "recall_at_5": 1.0,
+            "mrr": 0.6831016080108638
+          },
+          "source_gap": {
+            "recall_at_1": 0.6,
+            "recall_at_5": 0.6,
+            "mrr": 0.5838591837684396
+          },
+          "source_form": "colloquial"
+        },
+        "typo": {
+          "gap": {
+            "recall_at_1": 0.19999999999999996,
+            "recall_at_5": 0.19999999999999996,
+            "mrr": 0.125
+          },
+          "source_gap": {
+            "recall_at_1": 0.19999999999999996,
+            "recall_at_5": 0.19999999999999996,
+            "mrr": 0.125
+          },
+          "source_form": "formal"
+        },
+        "english_mix": {
+          "gap": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.19999999999999996,
+            "mrr": 0.025000000000000022
+          },
+          "source_gap": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.19999999999999996,
+            "mrr": 0.025000000000000022
+          },
+          "source_form": "formal"
+        }
+      },
+      "finglish_decomposition": {
+        "register_gap": {
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.4,
+          "mrr": 0.09924242424242424
+        },
+        "script_gap": {
+          "recall_at_1": 0.6,
+          "recall_at_5": 0.6,
+          "mrr": 0.5838591837684396
+        }
+      },
+      "ties": {
+        "queries_with_any_score_tie": 25,
+        "queries_with_top_score_tie": 6,
+        "total_tied_groups": 32,
+        "max_tie_group_size": 30
+      },
+      "rank1_miss_count": 14,
+      "rank1_misses": [
+        {
+          "system_id": "bm25_lucene",
+          "system_display": "BM25 (Lucene 9.12 PersianAnalyzer)",
+          "query_id": "q_m4hebp",
+          "need_id": "n_9r3t6w",
+          "variant": "english_mix",
+          "query_text": "پس از تأیید مرجوعی، مبلغ پرداختی چه زمانی به حساب من refund می‌شود؟",
+          "gold_doc_id": "d_t9c3v6",
+          "gold_rank": 2,
+          "gold_score": "2.015707",
+          "gold_in_top3": "yes",
+          "top1_doc_id": "d_s3k9f1",
+          "top1_score": "2.948118",
+          "top1_title": "بازگشت وجه سفارش لغوشده",
+          "top1_text": "اگر سفارش پیش از ارسال لغو شود، مبلغ پرداختی حداکثر تا ۴۸ ساعت به حساب مشتری بازمی‌گردد.",
+          "top2_doc_id": "d_t9c3v6",
+          "top2_score": "2.015707",
+          "top2_title": "زمان‌بندی بازگشت وجه پس از تأیید کالای بازگشتی",
+          "top2_text": "زمان‌بندی بازگشت وجه از لحظه‌ای آغاز می‌شود که واحد بررسی، کالای بازگشتی را تأیید کند؛ وجه پرداخت‌شده حداکثر تا ۷ روز کاری به حساب پرداخت‌کننده واریز می‌شود.",
+          "top3_doc_id": "d_v1r4x8",
+          "top3_score": "1.455712",
+          "top3_title": "بازگشت وجه کالای ناموجود",
+          "top3_text": "اگر کالای سفارش‌شده موجود نباشد، فروشگاه سفارش را لغو می‌کند و مبلغ را به حساب بانکی پرداخت‌کننده برمی‌گرداند.",
+          "status": "UNREVIEWED - process test only"
+        },
+        {
+          "system_id": "bm25_lucene",
+          "system_display": "BM25 (Lucene 9.12 PersianAnalyzer)",
+          "query_id": "q_i65cj4",
+          "need_id": "n_4p8q1v",
+          "variant": "typo",
+          "query_text": "برای بازگردادن کالای خریداری‌شده چه شرایطی وجود دارد؟",
+          "gold_doc_id": "d_r4x8n1",
+          "gold_rank": 24,
+          "gold_score": "0.000000",
+          "gold_in_top3": "no",
+          "top1_doc_id": "d_j1w6c9",
+          "top1_score": "1.675918",
+          "top1_title": "جایگزینی کالای اشتباه",
+          "top1_text": "اگر کالای اشتباهی برای مشتری ارسال شود، فروشگاه کالای صحیح را جایگزین می‌کند و کالای اشتباه را بازمی‌گرداند.",
+          "top2_doc_id": "d_v1r4x8",
+          "top2_score": "1.287903",
+          "top2_title": "بازگشت وجه کالای ناموجود",
+          "top2_text": "اگر کالای سفارش‌شده موجود نباشد، فروشگاه سفارش را لغو می‌کند و مبلغ را به حساب بانکی پرداخت‌کننده برمی‌گرداند.",
+          "top3_doc_id": "d_a6n3v9",
+          "top3_score": "1.207392",
+          "top3_title": "پوشش ارسال به شهرها",
+          "top3_text": "ارسال سفارش به همه‌ی شهرهای کشور انجام می‌شود و محدودیتی برای نشانی تحویل وجود ندارد.",
+          "status": "UNREVIEWED - process test only"
+        },
+        {
+          "system_id": "bm25_lucene",
+          "system_display": "BM25 (Lucene 9.12 PersianAnalyzer)",
+          "query_id": "q_9iotft",
+          "need_id": "n_9r3t6w",
+          "variant": "formal",
+          "query_text": "پس از تأیید مرجوعی، مبلغ پرداختی چه زمانی به حساب من بازگردانده می‌شود؟",
+          "gold_doc_id": "d_t9c3v6",
+          "gold_rank": 3,
+          "gold_score": "2.015707",
+          "gold_in_top3": "yes",
+          "top1_doc_id": "d_s3k9f1",
+          "top1_score": "2.948118",
+          "top1_title": "بازگشت وجه سفارش لغوشده",
+          "top1_text": "اگر سفارش پیش از ارسال لغو شود، مبلغ پرداختی حداکثر تا ۴۸ ساعت به حساب مشتری بازمی‌گردد.",
+          "top2_doc_id": "d_e3r6x8",
+          "top2_score": "2.428064",
+          "top2_title": "تضمین اصالت کالاهای برقی",
+          "top2_text": "فروشگاه اصالت کالاهای برقی را تضمین می‌کند و در صورت اثبات تقلبی بودن، مبلغ خرید بازگردانده می‌شود.",
+          "top3_doc_id": "d_t9c3v6",
+          "top3_score": "2.015707",
+          "top3_title": "زمان‌بندی بازگشت وجه پس از تأیید کالای بازگشتی",
+          "top3_text": "زمان‌بندی بازگشت وجه از لحظه‌ای آغاز می‌شود که واحد بررسی، کالای بازگشتی را تأیید کند؛ وجه پرداخت‌شده حداکثر تا ۷ روز کاری به حساب پرداخت‌کننده واریز می‌شود.",
+          "status": "UNREVIEWED - process test only"
+        },
+        {
+          "system_id": "bm25_lucene",
+          "system_display": "BM25 (Lucene 9.12 PersianAnalyzer)",
+          "query_id": "q_qpc1rn",
+          "need_id": "n_4p8q1v",
+          "variant": "finglish",
+          "query_text": "age bekham jensi ke kharidam ro pas bedam, che sharayeti dare?",
+          "gold_doc_id": "d_r4x8n1",
+          "gold_rank": 22,
+          "gold_score": "0.000000",
+          "gold_in_top3": "no",
+          "top1_doc_id": "d_a3f7j2",
+          "top1_score": "0.000000",
+          "top1_title": "لغو سفارش پیش از آماده‌سازی بسته",
+          "top1_text": "برای لغو سفارش، باید پیش از آماده‌سازی بسته از بخش «سفارش‌های من» درخواست لغو ثبت شود.",
+          "top2_doc_id": "d_a6n3v9",
+          "top2_score": "0.000000",
+          "top2_title": "پوشش ارسال به شهرها",
+          "top2_text": "ارسال سفارش به همه‌ی شهرهای کشور انجام می‌شود و محدودیتی برای نشانی تحویل وجود ندارد.",
+          "top3_doc_id": "d_b1s7m4",
+          "top3_score": "0.000000",
+          "top3_title": "روش‌های ارسال سفارش",
+          "top3_text": "برای ارسال سفارش‌ها، فروشگاه از شرکت‌های پست و پیک استفاده می‌کند و مشتری می‌تواند روش ارسال را در مرحله‌ی ثبت سفارش انتخاب کند.",
+          "status": "UNREVIEWED - process test only"
+        },
+        {
+          "system_id": "bm25_lucene",
+          "system_display": "BM25 (Lucene 9.12 PersianAnalyzer)",
+          "query_id": "q_36d8x7",
+          "need_id": "n_2h5n8c",
+          "variant": "finglish",
+          "query_text": "hazine ersal sefaresh ro chejuri hesab mikonin?",
+          "gold_doc_id": "d_h2w5s8",
+          "gold_rank": 13,
+          "gold_score": "0.000000",
+          "gold_in_top3": "no",
+          "top1_doc_id": "d_a3f7j2",
+          "top1_score": "0.000000",
+          "top1_title": "لغو سفارش پیش از آماده‌سازی بسته",
+          "top1_text": "برای لغو سفارش، باید پیش از آماده‌سازی بسته از بخش «سفارش‌های من» درخواست لغو ثبت شود.",
+          "top2_doc_id": "d_a6n3v9",
+          "top2_score": "0.000000",
+          "top2_title": "پوشش ارسال به شهرها",
+          "top2_text": "ارسال سفارش به همه‌ی شهرهای کشور انجام می‌شود و محدودیتی برای نشانی تحویل وجود ندارد.",
+          "top3_doc_id": "d_b1s7m4",
+          "top3_score": "0.000000",
+          "top3_title": "روش‌های ارسال سفارش",
+          "top3_text": "برای ارسال سفارش‌ها، فروشگاه از شرکت‌های پست و پیک استفاده می‌کند و مشتری می‌تواند روش ارسال را در مرحله‌ی ثبت سفارش انتخاب کند.",
+          "status": "UNREVIEWED - process test only"
+        },
+        {
+          "system_id": "bm25_lucene",
+          "system_display": "BM25 (Lucene 9.12 PersianAnalyzer)",
+          "query_id": "q_engyc3",
+          "need_id": "n_7k2m9x",
+          "variant": "colloquial",
+          "query_text": "سفارش دادم، الان از کجا ببینم به کجا رسیده؟",
+          "gold_doc_id": "d_m7k2p9",
+          "gold_rank": 8,
+          "gold_score": "0.432310",
+          "gold_in_top3": "no",
+          "top1_doc_id": "d_a3f7j2",
+          "top1_score": "0.509014",
+          "top1_title": "لغو سفارش پیش از آماده‌سازی بسته",
+          "top1_text": "برای لغو سفارش، باید پیش از آماده‌سازی بسته از بخش «سفارش‌های من» درخواست لغو ثبت شود.",
+          "top2_doc_id": "d_c2q9x6",
+          "top2_score": "0.501598",
+          "top2_title": "جست‌وجو در سفارش‌های من",
+          "top2_text": "در صفحه‌ی «سفارش‌های من»، امکان جست‌وجو بر اساس تاریخ ثبت سفارش وجود دارد.",
+          "top3_doc_id": "d_b1s7m4",
+          "top3_score": "0.480591",
+          "top3_title": "روش‌های ارسال سفارش",
+          "top3_text": "برای ارسال سفارش‌ها، فروشگاه از شرکت‌های پست و پیک استفاده می‌کند و مشتری می‌تواند روش ارسال را در مرحله‌ی ثبت سفارش انتخاب کند.",
+          "status": "UNREVIEWED - process test only"
+        },
+        {
+          "system_id": "bm25_lucene",
+          "system_display": "BM25 (Lucene 9.12 PersianAnalyzer)",
+          "query_id": "q_aaa8oj",
+          "need_id": "n_4p8q1v",
+          "variant": "colloquial",
+          "query_text": "اگه بخوام جنسی که خریدم رو پس بدم، چه شرایطی داره؟",
+          "gold_doc_id": "d_r4x8n1",
+          "gold_rank": 22,
+          "gold_score": "0.000000",
+          "gold_in_top3": "no",
+          "top1_doc_id": "d_a3f7j2",
+          "top1_score": "0.000000",
+          "top1_title": "لغو سفارش پیش از آماده‌سازی بسته",
+          "top1_text": "برای لغو سفارش، باید پیش از آماده‌سازی بسته از بخش «سفارش‌های من» درخواست لغو ثبت شود.",
+          "top2_doc_id": "d_a6n3v9",
+          "top2_score": "0.000000",
+          "top2_title": "پوشش ارسال به شهرها",
+          "top2_text": "ارسال سفارش به همه‌ی شهرهای کشور انجام می‌شود و محدودیتی برای نشانی تحویل وجود ندارد.",
+          "top3_doc_id": "d_b1s7m4",
+          "top3_score": "0.000000",
+          "top3_title": "روش‌های ارسال سفارش",
+          "top3_text": "برای ارسال سفارش‌ها، فروشگاه از شرکت‌های پست و پیک استفاده می‌کند و مشتری می‌تواند روش ارسال را در مرحله‌ی ثبت سفارش انتخاب کند.",
+          "status": "UNREVIEWED - process test only"
+        },
+        {
+          "system_id": "bm25_lucene",
+          "system_display": "BM25 (Lucene 9.12 PersianAnalyzer)",
+          "query_id": "q_02a0ge",
+          "need_id": "n_7k2m9x",
+          "variant": "finglish",
+          "query_text": "sefaresh dadam, alan az koja bebinam be koja reside?",
+          "gold_doc_id": "d_m7k2p9",
+          "gold_rank": 19,
+          "gold_score": "0.000000",
+          "gold_in_top3": "no",
+          "top1_doc_id": "d_a3f7j2",
+          "top1_score": "0.000000",
+          "top1_title": "لغو سفارش پیش از آماده‌سازی بسته",
+          "top1_text": "برای لغو سفارش، باید پیش از آماده‌سازی بسته از بخش «سفارش‌های من» درخواست لغو ثبت شود.",
+          "top2_doc_id": "d_a6n3v9",
+          "top2_score": "0.000000",
+          "top2_title": "پوشش ارسال به شهرها",
+          "top2_text": "ارسال سفارش به همه‌ی شهرهای کشور انجام می‌شود و محدودیتی برای نشانی تحویل وجود ندارد.",
+          "top3_doc_id": "d_b1s7m4",
+          "top3_score": "0.000000",
+          "top3_title": "روش‌های ارسال سفارش",
+          "top3_text": "برای ارسال سفارش‌ها، فروشگاه از شرکت‌های پست و پیک استفاده می‌کند و مشتری می‌تواند روش ارسال را در مرحله‌ی ثبت سفارش انتخاب کند.",
+          "status": "UNREVIEWED - process test only"
+        },
+        {
+          "system_id": "bm25_lucene",
+          "system_display": "BM25 (Lucene 9.12 PersianAnalyzer)",
+          "query_id": "q_nyi5ma",
+          "need_id": "n_9r3t6w",
+          "variant": "finglish",
+          "query_text": "marjuim taid shode, pulam ki barmigarde be hesabam?",
+          "gold_doc_id": "d_t9c3v6",
+          "gold_rank": 24,
+          "gold_score": "0.000000",
+          "gold_in_top3": "no",
+          "top1_doc_id": "d_a3f7j2",
+          "top1_score": "0.000000",
+          "top1_title": "لغو سفارش پیش از آماده‌سازی بسته",
+          "top1_text": "برای لغو سفارش، باید پیش از آماده‌سازی بسته از بخش «سفارش‌های من» درخواست لغو ثبت شود.",
+          "top2_doc_id": "d_a6n3v9",
+          "top2_score": "0.000000",
+          "top2_title": "پوشش ارسال به شهرها",
+          "top2_text": "ارسال سفارش به همه‌ی شهرهای کشور انجام می‌شود و محدودیتی برای نشانی تحویل وجود ندارد.",
+          "top3_doc_id": "d_b1s7m4",
+          "top3_score": "0.000000",
+          "top3_title": "روش‌های ارسال سفارش",
+          "top3_text": "برای ارسال سفارش‌ها، فروشگاه از شرکت‌های پست و پیک استفاده می‌کند و مشتری می‌تواند روش ارسال را در مرحله‌ی ثبت سفارش انتخاب کند.",
+          "status": "UNREVIEWED - process test only"
+        },
+        {
+          "system_id": "bm25_lucene",
+          "system_display": "BM25 (Lucene 9.12 PersianAnalyzer)",
+          "query_id": "q_79sq2s",
+          "need_id": "n_4p8q1v",
+          "variant": "english_mix",
+          "query_text": "برای return کالای خریداری‌شده چه شرایطی وجود دارد؟",
+          "gold_doc_id": "d_r4x8n1",
+          "gold_rank": 24,
+          "gold_score": "0.000000",
+          "gold_in_top3": "no",
+          "top1_doc_id": "d_j1w6c9",
+          "top1_score": "1.675918",
+          "top1_title": "جایگزینی کالای اشتباه",
+          "top1_text": "اگر کالای اشتباهی برای مشتری ارسال شود، فروشگاه کالای صحیح را جایگزین می‌کند و کالای اشتباه را بازمی‌گرداند.",
+          "top2_doc_id": "d_v1r4x8",
+          "top2_score": "1.287903",
+          "top2_title": "بازگشت وجه کالای ناموجود",
+          "top2_text": "اگر کالای سفارش‌شده موجود نباشد، فروشگاه سفارش را لغو می‌کند و مبلغ را به حساب بانکی پرداخت‌کننده برمی‌گرداند.",
+          "top3_doc_id": "d_a6n3v9",
+          "top3_score": "1.207392",
+          "top3_title": "پوشش ارسال به شهرها",
+          "top3_text": "ارسال سفارش به همه‌ی شهرهای کشور انجام می‌شود و محدودیتی برای نشانی تحویل وجود ندارد.",
+          "status": "UNREVIEWED - process test only"
+        },
+        {
+          "system_id": "bm25_lucene",
+          "system_display": "BM25 (Lucene 9.12 PersianAnalyzer)",
+          "query_id": "q_tj3184",
+          "need_id": "n_9r3t6w",
+          "variant": "typo",
+          "query_text": "پس از تأیید مرجوعی، مبلغ پرداخی چه زمانی به حساب من بازگردانده می‌شود؟",
+          "gold_doc_id": "d_t9c3v6",
+          "gold_rank": 2,
+          "gold_score": "2.015707",
+          "gold_in_top3": "yes",
+          "top1_doc_id": "d_e3r6x8",
+          "top1_score": "2.428064",
+          "top1_title": "تضمین اصالت کالاهای برقی",
+          "top1_text": "فروشگاه اصالت کالاهای برقی را تضمین می‌کند و در صورت اثبات تقلبی بودن، مبلغ خرید بازگردانده می‌شود.",
+          "top2_doc_id": "d_t9c3v6",
+          "top2_score": "2.015707",
+          "top2_title": "زمان‌بندی بازگشت وجه پس از تأیید کالای بازگشتی",
+          "top2_text": "زمان‌بندی بازگشت وجه از لحظه‌ای آغاز می‌شود که واحد بررسی، کالای بازگشتی را تأیید کند؛ وجه پرداخت‌شده حداکثر تا ۷ روز کاری به حساب پرداخت‌کننده واریز می‌شود.",
+          "top3_doc_id": "d_s3k9f1",
+          "top3_score": "1.575286",
+          "top3_title": "بازگشت وجه سفارش لغوشده",
+          "top3_text": "اگر سفارش پیش از ارسال لغو شود، مبلغ پرداختی حداکثر تا ۴۸ ساعت به حساب مشتری بازمی‌گردد.",
+          "status": "UNREVIEWED - process test only"
+        },
+        {
+          "system_id": "bm25_lucene",
+          "system_display": "BM25 (Lucene 9.12 PersianAnalyzer)",
+          "query_id": "q_9kf59l",
+          "need_id": "n_7k2m9x",
+          "variant": "typo",
+          "query_text": "چگونه می‌توانم وضعیت سفارش خود را پیگیزی کنم؟",
+          "gold_doc_id": "d_m7k2p9",
+          "gold_rank": 2,
+          "gold_score": "1.328266",
+          "gold_in_top3": "yes",
+          "top1_doc_id": "d_g4t8p2",
+          "top1_score": "1.733935",
+          "top1_title": "وضعیت درخواست بازگشت",
+          "top1_text": "وضعیت درخواست بازگشت ثبت‌شده در بخش «درخواست‌های من» نمایش داده می‌شود.",
+          "top2_doc_id": "d_m7k2p9",
+          "top2_score": "1.328266",
+          "top2_title": "پیگیری وضعیت سفارش",
+          "top2_text": "کد رهگیری حداکثر تا ۲۴ ساعت از زمان ثبت سفارش با پیامک ارسال می‌شود. مشتری می‌تواند با واردکردن این کد در صفحه‌ی پیگیری سایت، مرحله‌ی فعلی سفارش را ببیند.",
+          "top3_doc_id": "d_a3f7j2",
+          "top3_score": "0.509014",
+          "top3_title": "لغو سفارش پیش از آماده‌سازی بسته",
+          "top3_text": "برای لغو سفارش، باید پیش از آماده‌سازی بسته از بخش «سفارش‌های من» درخواست لغو ثبت شود.",
+          "status": "UNREVIEWED - process test only"
+        },
+        {
+          "system_id": "bm25_lucene",
+          "system_display": "BM25 (Lucene 9.12 PersianAnalyzer)",
+          "query_id": "q_wqs0bl",
+          "need_id": "n_6s1y4b",
+          "variant": "finglish",
+          "query_text": "lavazem barghitun garanti daran? chand vaghte?",
+          "gold_doc_id": "d_y6b1q4",
+          "gold_rank": 29,
+          "gold_score": "0.000000",
+          "gold_in_top3": "no",
+          "top1_doc_id": "d_a3f7j2",
+          "top1_score": "0.000000",
+          "top1_title": "لغو سفارش پیش از آماده‌سازی بسته",
+          "top1_text": "برای لغو سفارش، باید پیش از آماده‌سازی بسته از بخش «سفارش‌های من» درخواست لغو ثبت شود.",
+          "top2_doc_id": "d_a6n3v9",
+          "top2_score": "0.000000",
+          "top2_title": "پوشش ارسال به شهرها",
+          "top2_text": "ارسال سفارش به همه‌ی شهرهای کشور انجام می‌شود و محدودیتی برای نشانی تحویل وجود ندارد.",
+          "top3_doc_id": "d_b1s7m4",
+          "top3_score": "0.000000",
+          "top3_title": "روش‌های ارسال سفارش",
+          "top3_text": "برای ارسال سفارش‌ها، فروشگاه از شرکت‌های پست و پیک استفاده می‌کند و مشتری می‌تواند روش ارسال را در مرحله‌ی ثبت سفارش انتخاب کند.",
+          "status": "UNREVIEWED - process test only"
+        },
+        {
+          "system_id": "bm25_lucene",
+          "system_display": "BM25 (Lucene 9.12 PersianAnalyzer)",
+          "query_id": "q_hojeso",
+          "need_id": "n_4p8q1v",
+          "variant": "formal",
+          "query_text": "برای بازگرداندن کالای خریداری‌شده چه شرایطی وجود دارد؟",
+          "gold_doc_id": "d_r4x8n1",
+          "gold_rank": 3,
+          "gold_score": "1.268625",
+          "gold_in_top3": "yes",
+          "top1_doc_id": "d_j1w6c9",
+          "top1_score": "1.675918",
+          "top1_title": "جایگزینی کالای اشتباه",
+          "top1_text": "اگر کالای اشتباهی برای مشتری ارسال شود، فروشگاه کالای صحیح را جایگزین می‌کند و کالای اشتباه را بازمی‌گرداند.",
+          "top2_doc_id": "d_v1r4x8",
+          "top2_score": "1.287903",
+          "top2_title": "بازگشت وجه کالای ناموجود",
+          "top2_text": "اگر کالای سفارش‌شده موجود نباشد، فروشگاه سفارش را لغو می‌کند و مبلغ را به حساب بانکی پرداخت‌کننده برمی‌گرداند.",
+          "top3_doc_id": "d_r4x8n1",
+          "top3_score": "1.268625",
+          "top3_title": "شرایط بازگرداندن کالا",
+          "top3_text": "مشتری می‌تواند تا ۷ روز پس از تحویل، درخواست عودت کالا را ثبت کند، به شرطی که محصول سالم باشد و بسته‌بندی اولیه‌ی آن حفظ شده باشد.",
+          "status": "UNREVIEWED - process test only"
+        }
+      ]
+    },
+    "multilingual_e5_small": {
+      "display": "multilingual-e5-small",
+      "per_variant": {
+        "formal": {
+          "n_needs": 5,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "colloquial": {
+          "n_needs": 5,
+          "recall_at_1": 0.4,
+          "recall_at_5": 0.8,
+          "mrr": 0.5316666666666666
+        },
+        "finglish": {
+          "n_needs": 5,
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.0,
+          "mrr": 0.0872670807453416
+        },
+        "typo": {
+          "n_needs": 5,
+          "recall_at_1": 0.6,
+          "recall_at_5": 1.0,
+          "mrr": 0.8
+        },
+        "english_mix": {
+          "n_needs": 5,
+          "recall_at_1": 0.6,
+          "recall_at_5": 1.0,
+          "mrr": 0.8
+        }
+      },
+      "overall": {
+        "n_queries": 25,
+        "recall_at_1": 0.52,
+        "recall_at_5": 0.76,
+        "mrr": 0.6437867494824016
+      },
+      "gaps": {
+        "colloquial": {
+          "gap": {
+            "recall_at_1": 0.6,
+            "recall_at_5": 0.19999999999999996,
+            "mrr": 0.4683333333333334
+          },
+          "source_gap": {
+            "recall_at_1": 0.6,
+            "recall_at_5": 0.19999999999999996,
+            "mrr": 0.4683333333333334
+          },
+          "source_form": "formal"
+        },
+        "finglish": {
+          "gap": {
+            "recall_at_1": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 0.9127329192546584
+          },
+          "source_gap": {
+            "recall_at_1": 0.4,
+            "recall_at_5": 0.8,
+            "mrr": 0.444399585921325
+          },
+          "source_form": "colloquial"
+        },
+        "typo": {
+          "gap": {
+            "recall_at_1": 0.4,
+            "recall_at_5": 0.0,
+            "mrr": 0.19999999999999996
+          },
+          "source_gap": {
+            "recall_at_1": 0.4,
+            "recall_at_5": 0.0,
+            "mrr": 0.19999999999999996
+          },
+          "source_form": "formal"
+        },
+        "english_mix": {
+          "gap": {
+            "recall_at_1": 0.4,
+            "recall_at_5": 0.0,
+            "mrr": 0.19999999999999996
+          },
+          "source_gap": {
+            "recall_at_1": 0.4,
+            "recall_at_5": 0.0,
+            "mrr": 0.19999999999999996
+          },
+          "source_form": "formal"
+        }
+      },
+      "finglish_decomposition": {
+        "register_gap": {
+          "recall_at_1": 0.6,
+          "recall_at_5": 0.19999999999999996,
+          "mrr": 0.4683333333333334
+        },
+        "script_gap": {
+          "recall_at_1": 0.4,
+          "recall_at_5": 0.8,
+          "mrr": 0.444399585921325
+        }
+      },
+      "ties": {
+        "queries_with_any_score_tie": 0,
+        "queries_with_top_score_tie": 0,
+        "total_tied_groups": 0,
+        "max_tie_group_size": 1
+      },
+      "rank1_miss_count": 12,
+      "rank1_misses": [
+        {
+          "system_id": "multilingual_e5_small",
+          "system_display": "multilingual-e5-small",
+          "query_id": "q_i65cj4",
+          "need_id": "n_4p8q1v",
+          "variant": "typo",
+          "query_text": "برای بازگردادن کالای خریداری‌شده چه شرایطی وجود دارد؟",
+          "gold_doc_id": "d_r4x8n1",
+          "gold_rank": 2,
+          "gold_score": "0.866060",
+          "gold_in_top3": "yes",
+          "top1_doc_id": "d_v1r4x8",
+          "top1_score": "0.870875",
+          "top1_title": "بازگشت وجه کالای ناموجود",
+          "top1_text": "اگر کالای سفارش‌شده موجود نباشد، فروشگاه سفارش را لغو می‌کند و مبلغ را به حساب بانکی پرداخت‌کننده برمی‌گرداند.",
+          "top2_doc_id": "d_r4x8n1",
+          "top2_score": "0.866060",
+          "top2_title": "شرایط بازگرداندن کالا",
+          "top2_text": "مشتری می‌تواند تا ۷ روز پس از تحویل، درخواست عودت کالا را ثبت کند، به شرطی که محصول سالم باشد و بسته‌بندی اولیه‌ی آن حفظ شده باشد.",
+          "top3_doc_id": "d_j1w6c9",
+          "top3_score": "0.862931",
+          "top3_title": "جایگزینی کالای اشتباه",
+          "top3_text": "اگر کالای اشتباهی برای مشتری ارسال شود، فروشگاه کالای صحیح را جایگزین می‌کند و کالای اشتباه را بازمی‌گرداند.",
+          "status": "UNREVIEWED - process test only"
+        },
+        {
+          "system_id": "multilingual_e5_small",
+          "system_display": "multilingual-e5-small",
+          "query_id": "q_87877i",
+          "need_id": "n_7k2m9x",
+          "variant": "english_mix",
+          "query_text": "چگونه می‌توانم وضعیت order خود را پیگیری کنم؟",
+          "gold_doc_id": "d_m7k2p9",
+          "gold_rank": 2,
+          "gold_score": "0.840839",
+          "gold_in_top3": "yes",
+          "top1_doc_id": "d_g4t8p2",
+          "top1_score": "0.848305",
+          "top1_title": "وضعیت درخواست بازگشت",
+          "top1_text": "وضعیت درخواست بازگشت ثبت‌شده در بخش «درخواست‌های من» نمایش داده می‌شود.",
+          "top2_doc_id": "d_m7k2p9",
+          "top2_score": "0.840839",
+          "top2_title": "پیگیری وضعیت سفارش",
+          "top2_text": "کد رهگیری حداکثر تا ۲۴ ساعت از زمان ثبت سفارش با پیامک ارسال می‌شود. مشتری می‌تواند با واردکردن این کد در صفحه‌ی پیگیری سایت، مرحله‌ی فعلی سفارش را ببیند.",
+          "top3_doc_id": "d_g8m2v7",
+          "top3_score": "0.830734",
+          "top3_title": "خدمات پس از فروش",
+          "top3_text": "بخش «خدمات پس از فروش» در سایت، راهنمای تماس با پشتیبانی و پیگیری درخواست‌ها را ارائه می‌دهد.",
+          "status": "UNREVIEWED - process test only"
+        },
+        {
+          "system_id": "multilingual_e5_small",
+          "system_display": "multilingual-e5-small",
+          "query_id": "q_guwbxa",
+          "need_id": "n_9r3t6w",
+          "variant": "colloquial",
+          "query_text": "مرجوعیم تأیید شده، پولم کی برمی‌گرده به حسابم؟",
+          "gold_doc_id": "d_t9c3v6",
+          "gold_rank": 5,
+          "gold_score": "0.801199",
+          "gold_in_top3": "no",
+          "top1_doc_id": "d_u5m7j3",
+          "top1_score": "0.804805",
+          "top1_title": "حساب بانکی بازگشت وجه سفارش لغوشده",
+          "top1_text": "بازگشت وجه بابت سفارش‌های لغوشده تنها به حساب بانکی پرداخت‌کننده انجام می‌شود.",
+          "top2_doc_id": "d_c2q9x6",
+          "top2_score": "0.804480",
+          "top2_title": "جست‌وجو در سفارش‌های من",
+          "top2_text": "در صفحه‌ی «سفارش‌های من»، امکان جست‌وجو بر اساس تاریخ ثبت سفارش وجود دارد.",
+          "top3_doc_id": "d_q8b2s5",
+          "top3_score": "0.801933",
+          "top3_title": "سابقه‌ی تراکنش‌ها",
+          "top3_text": "بخش «تراکنش‌ها» در حساب کاربری، سابقه‌ی پرداخت‌های انجام‌شده را نمایش می‌دهد.",
+          "status": "UNREVIEWED - process test only"
+        },
+        {
+          "system_id": "multilingual_e5_small",
+          "system_display": "multilingual-e5-small",
+          "query_id": "q_qpc1rn",
+          "need_id": "n_4p8q1v",
+          "variant": "finglish",
+          "query_text": "age bekham jensi ke kharidam ro pas bedam, che sharayeti dare?",
+          "gold_doc_id": "d_r4x8n1",
+          "gold_rank": 20,
+          "gold_score": "0.762397",
+          "gold_in_top3": "no",
+          "top1_doc_id": "d_y6b1q4",
+          "top1_score": "0.791765",
+          "top1_title": "ضمانت تعمیر لوازم برقی",
+          "top1_text": "برای محصولات برقی، ۱۸ ماه ضمانت تعمیر از تاریخ تحویل در نظر گرفته شده است.",
+          "top2_doc_id": "d_c2q9x6",
+          "top2_score": "0.786906",
+          "top2_title": "جست‌وجو در سفارش‌های من",
+          "top2_text": "در صفحه‌ی «سفارش‌های من»، امکان جست‌وجو بر اساس تاریخ ثبت سفارش وجود دارد.",
+          "top3_doc_id": "d_b8m4z5",
+          "top3_score": "0.779823",
+          "top3_title": "صفحه‌ی پرسش‌های متداول",
+          "top3_text": "صفحه‌ی پرسش‌های متداول، پاسخ پرسش‌های عمومی درباره‌ی حساب کاربری و سفارش‌ها را در چند دسته ارائه می‌کند.",
+          "status": "UNREVIEWED - process test only"
+        },
+        {
+          "system_id": "multilingual_e5_small",
+          "system_display": "multilingual-e5-small",
+          "query_id": "q_36d8x7",
+          "need_id": "n_2h5n8c",
+          "variant": "finglish",
+          "query_text": "hazine ersal sefaresh ro chejuri hesab mikonin?",
+          "gold_doc_id": "d_h2w5s8",
+          "gold_rank": 7,
+          "gold_score": "0.782471",
+          "gold_in_top3": "no",
+          "top1_doc_id": "d_p6v4h8",
+          "top1_score": "0.790963",
+          "top1_title": "مشاهده‌ی سابقه‌ی خریدها",
+          "top1_text": "برای مشاهده‌ی سابقه‌ی خریدها، کاربر می‌تواند وارد بخش «سفارش‌های من» در حساب کاربری شود.",
+          "top2_doc_id": "d_h4q9s3",
+          "top2_score": "0.787298",
+          "top2_title": "کالاهای غیربرقی و ضمانت تعمیر",
+          "top2_text": "کالاهای غیربرقی مانند پوشاک و لوازم خانگی غیربرقی مشمول ضمانت تعمیر نیستند.",
+          "top3_doc_id": "d_e3r6x8",
+          "top3_score": "0.786596",
+          "top3_title": "تضمین اصالت کالاهای برقی",
+          "top3_text": "فروشگاه اصالت کالاهای برقی را تضمین می‌کند و در صورت اثبات تقلبی بودن، مبلغ خرید بازگردانده می‌شود.",
+          "status": "UNREVIEWED - process test only"
+        },
+        {
+          "system_id": "multilingual_e5_small",
+          "system_display": "multilingual-e5-small",
+          "query_id": "q_engyc3",
+          "need_id": "n_7k2m9x",
+          "variant": "colloquial",
+          "query_text": "سفارش دادم، الان از کجا ببینم به کجا رسیده؟",
+          "gold_doc_id": "d_m7k2p9",
+          "gold_rank": 8,
+          "gold_score": "0.824274",
+          "gold_in_top3": "no",
+          "top1_doc_id": "d_c2q9x6",
+          "top1_score": "0.848809",
+          "top1_title": "جست‌وجو در سفارش‌های من",
+          "top1_text": "در صفحه‌ی «سفارش‌های من»، امکان جست‌وجو بر اساس تاریخ ثبت سفارش وجود دارد.",
+          "top2_doc_id": "d_h2w5s8",
+          "top2_score": "0.842645",
+          "top2_title": "هزینه‌ی ارسال سفارش",
+          "top2_text": "ارسال سفارش‌های ۲ میلیون تومان و بیشتر رایگان است. برای خریدهای کمتر از ۲ میلیون تومان، هزینه‌ی ارسال ۶۰ هزار تومان است.",
+          "top3_doc_id": "d_x2p5t7",
+          "top3_score": "0.836930",
+          "top3_title": "زمان تقریبی تحویل سفارش",
+          "top3_text": "زمان تحویل سفارش به شهر مقصد بستگی دارد و در صفحه‌ی محصول به‌صورت تقریبی اعلام می‌شود.",
+          "status": "UNREVIEWED - process test only"
+        },
+        {
+          "system_id": "multilingual_e5_small",
+          "system_display": "multilingual-e5-small",
+          "query_id": "q_aaa8oj",
+          "need_id": "n_4p8q1v",
+          "variant": "colloquial",
+          "query_text": "اگه بخوام جنسی که خریدم رو پس بدم، چه شرایطی داره؟",
+          "gold_doc_id": "d_r4x8n1",
+          "gold_rank": 3,
+          "gold_score": "0.824047",
+          "gold_in_top3": "yes",
+          "top1_doc_id": "d_p6v4h8",
+          "top1_score": "0.827165",
+          "top1_title": "مشاهده‌ی سابقه‌ی خریدها",
+          "top1_text": "برای مشاهده‌ی سابقه‌ی خریدها، کاربر می‌تواند وارد بخش «سفارش‌های من» در حساب کاربری شود.",
+          "top2_doc_id": "d_e3r6x8",
+          "top2_score": "0.824902",
+          "top2_title": "تضمین اصالت کالاهای برقی",
+          "top2_text": "فروشگاه اصالت کالاهای برقی را تضمین می‌کند و در صورت اثبات تقلبی بودن، مبلغ خرید بازگردانده می‌شود.",
+          "top3_doc_id": "d_r4x8n1",
+          "top3_score": "0.824047",
+          "top3_title": "شرایط بازگرداندن کالا",
+          "top3_text": "مشتری می‌تواند تا ۷ روز پس از تحویل، درخواست عودت کالا را ثبت کند، به شرطی که محصول سالم باشد و بسته‌بندی اولیه‌ی آن حفظ شده باشد.",
+          "status": "UNREVIEWED - process test only"
+        },
+        {
+          "system_id": "multilingual_e5_small",
+          "system_display": "multilingual-e5-small",
+          "query_id": "q_02a0ge",
+          "need_id": "n_7k2m9x",
+          "variant": "finglish",
+          "query_text": "sefaresh dadam, alan az koja bebinam be koja reside?",
+          "gold_doc_id": "d_m7k2p9",
+          "gold_rank": 23,
+          "gold_score": "0.743068",
+          "gold_in_top3": "no",
+          "top1_doc_id": "d_b8m4z5",
+          "top1_score": "0.781390",
+          "top1_title": "صفحه‌ی پرسش‌های متداول",
+          "top1_text": "صفحه‌ی پرسش‌های متداول، پاسخ پرسش‌های عمومی درباره‌ی حساب کاربری و سفارش‌ها را در چند دسته ارائه می‌کند.",
+          "top2_doc_id": "d_p6v4h8",
+          "top2_score": "0.774858",
+          "top2_title": "مشاهده‌ی سابقه‌ی خریدها",
+          "top2_text": "برای مشاهده‌ی سابقه‌ی خریدها، کاربر می‌تواند وارد بخش «سفارش‌های من» در حساب کاربری شود.",
+          "top3_doc_id": "d_c2q9x6",
+          "top3_score": "0.771877",
+          "top3_title": "جست‌وجو در سفارش‌های من",
+          "top3_text": "در صفحه‌ی «سفارش‌های من»، امکان جست‌وجو بر اساس تاریخ ثبت سفارش وجود دارد.",
+          "status": "UNREVIEWED - process test only"
+        },
+        {
+          "system_id": "multilingual_e5_small",
+          "system_display": "multilingual-e5-small",
+          "query_id": "q_nyi5ma",
+          "need_id": "n_9r3t6w",
+          "variant": "finglish",
+          "query_text": "marjuim taid shode, pulam ki barmigarde be hesabam?",
+          "gold_doc_id": "d_t9c3v6",
+          "gold_rank": 30,
+          "gold_score": "0.731919",
+          "gold_in_top3": "no",
+          "top1_doc_id": "d_b8m4z5",
+          "top1_score": "0.781156",
+          "top1_title": "صفحه‌ی پرسش‌های متداول",
+          "top1_text": "صفحه‌ی پرسش‌های متداول، پاسخ پرسش‌های عمومی درباره‌ی حساب کاربری و سفارش‌ها را در چند دسته ارائه می‌کند.",
+          "top2_doc_id": "d_w9c6n2",
+          "top2_score": "0.778472",
+          "top2_title": "نگهداری رسید تراکنش",
+          "top2_text": "در راهنمای پرداخت سایت، نکاتی درباره‌ی نگهداری رسید تراکنش برای پیگیری‌های بعدی آمده است.",
+          "top3_doc_id": "d_l2x7m4",
+          "top3_score": "0.776782",
+          "top3_title": "پرسش و پاسخ محصول",
+          "top3_text": "در صفحه‌ی هر کالا، بخش «پرسش و پاسخ محصول» برای پرسش خریداران درباره‌ی ویژگی‌های کالا در نظر گرفته شده است.",
+          "status": "UNREVIEWED - process test only"
+        },
+        {
+          "system_id": "multilingual_e5_small",
+          "system_display": "multilingual-e5-small",
+          "query_id": "q_79sq2s",
+          "need_id": "n_4p8q1v",
+          "variant": "english_mix",
+          "query_text": "برای return کالای خریداری‌شده چه شرایطی وجود دارد؟",
+          "gold_doc_id": "d_r4x8n1",
+          "gold_rank": 2,
+          "gold_score": "0.873467",
+          "gold_in_top3": "yes",
+          "top1_doc_id": "d_v1r4x8",
+          "top1_score": "0.874188",
+          "top1_title": "بازگشت وجه کالای ناموجود",
+          "top1_text": "اگر کالای سفارش‌شده موجود نباشد، فروشگاه سفارش را لغو می‌کند و مبلغ را به حساب بانکی پرداخت‌کننده برمی‌گرداند.",
+          "top2_doc_id": "d_r4x8n1",
+          "top2_score": "0.873467",
+          "top2_title": "شرایط بازگرداندن کالا",
+          "top2_text": "مشتری می‌تواند تا ۷ روز پس از تحویل، درخواست عودت کالا را ثبت کند، به شرطی که محصول سالم باشد و بسته‌بندی اولیه‌ی آن حفظ شده باشد.",
+          "top3_doc_id": "d_e3r6x8",
+          "top3_score": "0.868550",
+          "top3_title": "تضمین اصالت کالاهای برقی",
+          "top3_text": "فروشگاه اصالت کالاهای برقی را تضمین می‌کند و در صورت اثبات تقلبی بودن، مبلغ خرید بازگردانده می‌شود.",
+          "status": "UNREVIEWED - process test only"
+        },
+        {
+          "system_id": "multilingual_e5_small",
+          "system_display": "multilingual-e5-small",
+          "query_id": "q_tj3184",
+          "need_id": "n_9r3t6w",
+          "variant": "typo",
+          "query_text": "پس از تأیید مرجوعی، مبلغ پرداخی چه زمانی به حساب من بازگردانده می‌شود؟",
+          "gold_doc_id": "d_t9c3v6",
+          "gold_rank": 2,
+          "gold_score": "0.843726",
+          "gold_in_top3": "yes",
+          "top1_doc_id": "d_s3k9f1",
+          "top1_score": "0.859795",
+          "top1_title": "بازگشت وجه سفارش لغوشده",
+          "top1_text": "اگر سفارش پیش از ارسال لغو شود، مبلغ پرداختی حداکثر تا ۴۸ ساعت به حساب مشتری بازمی‌گردد.",
+          "top2_doc_id": "d_t9c3v6",
+          "top2_score": "0.843726",
+          "top2_title": "زمان‌بندی بازگشت وجه پس از تأیید کالای بازگشتی",
+          "top2_text": "زمان‌بندی بازگشت وجه از لحظه‌ای آغاز می‌شود که واحد بررسی، کالای بازگشتی را تأیید کند؛ وجه پرداخت‌شده حداکثر تا ۷ روز کاری به حساب پرداخت‌کننده واریز می‌شود.",
+          "top3_doc_id": "d_u5m7j3",
+          "top3_score": "0.839768",
+          "top3_title": "حساب بانکی بازگشت وجه سفارش لغوشده",
+          "top3_text": "بازگشت وجه بابت سفارش‌های لغوشده تنها به حساب بانکی پرداخت‌کننده انجام می‌شود.",
+          "status": "UNREVIEWED - process test only"
+        },
+        {
+          "system_id": "multilingual_e5_small",
+          "system_display": "multilingual-e5-small",
+          "query_id": "q_wqs0bl",
+          "need_id": "n_6s1y4b",
+          "variant": "finglish",
+          "query_text": "lavazem barghitun garanti daran? chand vaghte?",
+          "gold_doc_id": "d_y6b1q4",
+          "gold_rank": 6,
+          "gold_score": "0.806874",
+          "gold_in_top3": "no",
+          "top1_doc_id": "d_a3f7j2",
+          "top1_score": "0.817411",
+          "top1_title": "لغو سفارش پیش از آماده‌سازی بسته",
+          "top1_text": "برای لغو سفارش، باید پیش از آماده‌سازی بسته از بخش «سفارش‌های من» درخواست لغو ثبت شود.",
+          "top2_doc_id": "d_j7t1n5",
+          "top2_score": "0.814332",
+          "top2_title": "انتقال ضمانت تعمیر به خریدار بعدی",
+          "top2_text": "ضمانت تعمیر کالا فقط برای خریدار اول معتبر است و به خریدار بعدی منتقل نمی‌شود.",
+          "top3_doc_id": "d_k9n3r5",
+          "top3_score": "0.811928",
+          "top3_title": "لغو درخواست بازگشت",
+          "top3_text": "درخواست بازگشت ثبت‌شده را می‌توان پیش از تحویل بسته به پست لغو کرد.",
+          "status": "UNREVIEWED - process test only"
+        }
+      ]
+    },
+    "yalda_embedding": {
+      "display": "Yalda-Embedding",
+      "per_variant": {
+        "formal": {
+          "n_needs": 5,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "colloquial": {
+          "n_needs": 5,
+          "recall_at_1": 0.4,
+          "recall_at_5": 1.0,
+          "mrr": 0.6666666666666667
+        },
+        "finglish": {
+          "n_needs": 5,
+          "recall_at_1": 0.4,
+          "recall_at_5": 0.4,
+          "mrr": 0.4389576883384933
+        },
+        "typo": {
+          "n_needs": 5,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "english_mix": {
+          "n_needs": 5,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "overall": {
+        "n_queries": 25,
+        "recall_at_1": 0.76,
+        "recall_at_5": 0.88,
+        "mrr": 0.8211248710010319
+      },
+      "gaps": {
+        "colloquial": {
+          "gap": {
+            "recall_at_1": 0.6,
+            "recall_at_5": 0.0,
+            "mrr": 0.33333333333333326
+          },
+          "source_gap": {
+            "recall_at_1": 0.6,
+            "recall_at_5": 0.0,
+            "mrr": 0.33333333333333326
+          },
+          "source_form": "formal"
+        },
+        "finglish": {
+          "gap": {
+            "recall_at_1": 0.6,
+            "recall_at_5": 0.6,
+            "mrr": 0.5610423116615066
+          },
+          "source_gap": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.6,
+            "mrr": 0.22770897832817344
+          },
+          "source_form": "colloquial"
+        },
+        "typo": {
+          "gap": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "mrr": 0.0
+          },
+          "source_gap": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "mrr": 0.0
+          },
+          "source_form": "formal"
+        },
+        "english_mix": {
+          "gap": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "mrr": 0.0
+          },
+          "source_gap": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "mrr": 0.0
+          },
+          "source_form": "formal"
+        }
+      },
+      "finglish_decomposition": {
+        "register_gap": {
+          "recall_at_1": 0.6,
+          "recall_at_5": 0.0,
+          "mrr": 0.33333333333333326
+        },
+        "script_gap": {
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.6,
+          "mrr": 0.22770897832817344
+        }
+      },
+      "ties": {
+        "queries_with_any_score_tie": 0,
+        "queries_with_top_score_tie": 0,
+        "total_tied_groups": 0,
+        "max_tie_group_size": 1
+      },
+      "rank1_miss_count": 6,
+      "rank1_misses": [
+        {
+          "system_id": "yalda_embedding",
+          "system_display": "Yalda-Embedding",
+          "query_id": "q_guwbxa",
+          "need_id": "n_9r3t6w",
+          "variant": "colloquial",
+          "query_text": "مرجوعیم تأیید شده، پولم کی برمی‌گرده به حسابم؟",
+          "gold_doc_id": "d_t9c3v6",
+          "gold_rank": 2,
+          "gold_score": "0.306156",
+          "gold_in_top3": "yes",
+          "top1_doc_id": "d_u5m7j3",
+          "top1_score": "0.366834",
+          "top1_title": "حساب بانکی بازگشت وجه سفارش لغوشده",
+          "top1_text": "بازگشت وجه بابت سفارش‌های لغوشده تنها به حساب بانکی پرداخت‌کننده انجام می‌شود.",
+          "top2_doc_id": "d_t9c3v6",
+          "top2_score": "0.306156",
+          "top2_title": "زمان‌بندی بازگشت وجه پس از تأیید کالای بازگشتی",
+          "top2_text": "زمان‌بندی بازگشت وجه از لحظه‌ای آغاز می‌شود که واحد بررسی، کالای بازگشتی را تأیید کند؛ وجه پرداخت‌شده حداکثر تا ۷ روز کاری به حساب پرداخت‌کننده واریز می‌شود.",
+          "top3_doc_id": "d_z4h8q1",
+          "top3_score": "0.289878",
+          "top3_title": "ویرایش نشانی در حساب کاربری",
+          "top3_text": "کاربر می‌تواند نشانی تحویل را در بخش «آدرس‌های من» از حساب کاربری ویرایش کند.",
+          "status": "UNREVIEWED - process test only"
+        },
+        {
+          "system_id": "yalda_embedding",
+          "system_display": "Yalda-Embedding",
+          "query_id": "q_qpc1rn",
+          "need_id": "n_4p8q1v",
+          "variant": "finglish",
+          "query_text": "age bekham jensi ke kharidam ro pas bedam, che sharayeti dare?",
+          "gold_doc_id": "d_r4x8n1",
+          "gold_rank": 12,
+          "gold_score": "0.048856",
+          "gold_in_top3": "no",
+          "top1_doc_id": "d_t9c3v6",
+          "top1_score": "0.096412",
+          "top1_title": "زمان‌بندی بازگشت وجه پس از تأیید کالای بازگشتی",
+          "top1_text": "زمان‌بندی بازگشت وجه از لحظه‌ای آغاز می‌شود که واحد بررسی، کالای بازگشتی را تأیید کند؛ وجه پرداخت‌شده حداکثر تا ۷ روز کاری به حساب پرداخت‌کننده واریز می‌شود.",
+          "top2_doc_id": "d_y6b1q4",
+          "top2_score": "0.089925",
+          "top2_title": "ضمانت تعمیر لوازم برقی",
+          "top2_text": "برای محصولات برقی، ۱۸ ماه ضمانت تعمیر از تاریخ تحویل در نظر گرفته شده است.",
+          "top3_doc_id": "d_j7t1n5",
+          "top3_score": "0.081670",
+          "top3_title": "انتقال ضمانت تعمیر به خریدار بعدی",
+          "top3_text": "ضمانت تعمیر کالا فقط برای خریدار اول معتبر است و به خریدار بعدی منتقل نمی‌شود.",
+          "status": "UNREVIEWED - process test only"
+        },
+        {
+          "system_id": "yalda_embedding",
+          "system_display": "Yalda-Embedding",
+          "query_id": "q_engyc3",
+          "need_id": "n_7k2m9x",
+          "variant": "colloquial",
+          "query_text": "سفارش دادم، الان از کجا ببینم به کجا رسیده؟",
+          "gold_doc_id": "d_m7k2p9",
+          "gold_rank": 3,
+          "gold_score": "0.373944",
+          "gold_in_top3": "yes",
+          "top1_doc_id": "d_c2q9x6",
+          "top1_score": "0.434007",
+          "top1_title": "جست‌وجو در سفارش‌های من",
+          "top1_text": "در صفحه‌ی «سفارش‌های من»، امکان جست‌وجو بر اساس تاریخ ثبت سفارش وجود دارد.",
+          "top2_doc_id": "d_x2p5t7",
+          "top2_score": "0.396288",
+          "top2_title": "زمان تقریبی تحویل سفارش",
+          "top2_text": "زمان تحویل سفارش به شهر مقصد بستگی دارد و در صفحه‌ی محصول به‌صورت تقریبی اعلام می‌شود.",
+          "top3_doc_id": "d_m7k2p9",
+          "top3_score": "0.373944",
+          "top3_title": "پیگیری وضعیت سفارش",
+          "top3_text": "کد رهگیری حداکثر تا ۲۴ ساعت از زمان ثبت سفارش با پیامک ارسال می‌شود. مشتری می‌تواند با واردکردن این کد در صفحه‌ی پیگیری سایت، مرحله‌ی فعلی سفارش را ببیند.",
+          "status": "UNREVIEWED - process test only"
+        },
+        {
+          "system_id": "yalda_embedding",
+          "system_display": "Yalda-Embedding",
+          "query_id": "q_aaa8oj",
+          "need_id": "n_4p8q1v",
+          "variant": "colloquial",
+          "query_text": "اگه بخوام جنسی که خریدم رو پس بدم، چه شرایطی داره؟",
+          "gold_doc_id": "d_r4x8n1",
+          "gold_rank": 2,
+          "gold_score": "0.357176",
+          "gold_in_top3": "yes",
+          "top1_doc_id": "d_j7t1n5",
+          "top1_score": "0.364927",
+          "top1_title": "انتقال ضمانت تعمیر به خریدار بعدی",
+          "top1_text": "ضمانت تعمیر کالا فقط برای خریدار اول معتبر است و به خریدار بعدی منتقل نمی‌شود.",
+          "top2_doc_id": "d_r4x8n1",
+          "top2_score": "0.357176",
+          "top2_title": "شرایط بازگرداندن کالا",
+          "top2_text": "مشتری می‌تواند تا ۷ روز پس از تحویل، درخواست عودت کالا را ثبت کند، به شرطی که محصول سالم باشد و بسته‌بندی اولیه‌ی آن حفظ شده باشد.",
+          "top3_doc_id": "d_v1r4x8",
+          "top3_score": "0.351484",
+          "top3_title": "بازگشت وجه کالای ناموجود",
+          "top3_text": "اگر کالای سفارش‌شده موجود نباشد، فروشگاه سفارش را لغو می‌کند و مبلغ را به حساب بانکی پرداخت‌کننده برمی‌گرداند.",
+          "status": "UNREVIEWED - process test only"
+        },
+        {
+          "system_id": "yalda_embedding",
+          "system_display": "Yalda-Embedding",
+          "query_id": "q_02a0ge",
+          "need_id": "n_7k2m9x",
+          "variant": "finglish",
+          "query_text": "sefaresh dadam, alan az koja bebinam be koja reside?",
+          "gold_doc_id": "d_m7k2p9",
+          "gold_rank": 17,
+          "gold_score": "0.102841",
+          "gold_in_top3": "no",
+          "top1_doc_id": "d_v1r4x8",
+          "top1_score": "0.172948",
+          "top1_title": "بازگشت وجه کالای ناموجود",
+          "top1_text": "اگر کالای سفارش‌شده موجود نباشد، فروشگاه سفارش را لغو می‌کند و مبلغ را به حساب بانکی پرداخت‌کننده برمی‌گرداند.",
+          "top2_doc_id": "d_j1w6c9",
+          "top2_score": "0.167057",
+          "top2_title": "جایگزینی کالای اشتباه",
+          "top2_text": "اگر کالای اشتباهی برای مشتری ارسال شود، فروشگاه کالای صحیح را جایگزین می‌کند و کالای اشتباه را بازمی‌گرداند.",
+          "top3_doc_id": "d_a6n3v9",
+          "top3_score": "0.139156",
+          "top3_title": "پوشش ارسال به شهرها",
+          "top3_text": "ارسال سفارش به همه‌ی شهرهای کشور انجام می‌شود و محدودیتی برای نشانی تحویل وجود ندارد.",
+          "status": "UNREVIEWED - process test only"
+        },
+        {
+          "system_id": "yalda_embedding",
+          "system_display": "Yalda-Embedding",
+          "query_id": "q_nyi5ma",
+          "need_id": "n_9r3t6w",
+          "variant": "finglish",
+          "query_text": "marjuim taid shode, pulam ki barmigarde be hesabam?",
+          "gold_doc_id": "d_t9c3v6",
+          "gold_rank": 19,
+          "gold_score": "0.091136",
+          "gold_in_top3": "no",
+          "top1_doc_id": "d_j7t1n5",
+          "top1_score": "0.154040",
+          "top1_title": "انتقال ضمانت تعمیر به خریدار بعدی",
+          "top1_text": "ضمانت تعمیر کالا فقط برای خریدار اول معتبر است و به خریدار بعدی منتقل نمی‌شود.",
+          "top2_doc_id": "d_v1r4x8",
+          "top2_score": "0.133789",
+          "top2_title": "بازگشت وجه کالای ناموجود",
+          "top2_text": "اگر کالای سفارش‌شده موجود نباشد، فروشگاه سفارش را لغو می‌کند و مبلغ را به حساب بانکی پرداخت‌کننده برمی‌گرداند.",
+          "top3_doc_id": "d_l2x7m4",
+          "top3_score": "0.133014",
+          "top3_title": "پرسش و پاسخ محصول",
+          "top3_text": "در صفحه‌ی هر کالا، بخش «پرسش و پاسخ محصول» برای پرسش خریداران درباره‌ی ویژگی‌های کالا در نظر گرفته شده است.",
+          "status": "UNREVIEWED - process test only"
+        }
+      ]
+    },
+    "bge_m3": {
+      "display": "bge-m3",
+      "per_variant": {
+        "formal": {
+          "n_needs": 5,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "colloquial": {
+          "n_needs": 5,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "finglish": {
+          "n_needs": 5,
+          "recall_at_1": 0.4,
+          "recall_at_5": 0.6,
+          "mrr": 0.4722222222222222
+        },
+        "typo": {
+          "n_needs": 5,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "english_mix": {
+          "n_needs": 5,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "overall": {
+        "n_queries": 25,
+        "recall_at_1": 0.88,
+        "recall_at_5": 0.92,
+        "mrr": 0.8944444444444444
+      },
+      "gaps": {
+        "colloquial": {
+          "gap": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "mrr": 0.0
+          },
+          "source_gap": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "mrr": 0.0
+          },
+          "source_form": "formal"
+        },
+        "finglish": {
+          "gap": {
+            "recall_at_1": 0.6,
+            "recall_at_5": 0.4,
+            "mrr": 0.5277777777777778
+          },
+          "source_gap": {
+            "recall_at_1": 0.6,
+            "recall_at_5": 0.4,
+            "mrr": 0.5277777777777778
+          },
+          "source_form": "colloquial"
+        },
+        "typo": {
+          "gap": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "mrr": 0.0
+          },
+          "source_gap": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "mrr": 0.0
+          },
+          "source_form": "formal"
+        },
+        "english_mix": {
+          "gap": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "mrr": 0.0
+          },
+          "source_gap": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "mrr": 0.0
+          },
+          "source_form": "formal"
+        }
+      },
+      "finglish_decomposition": {
+        "register_gap": {
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.0,
+          "mrr": 0.0
+        },
+        "script_gap": {
+          "recall_at_1": 0.6,
+          "recall_at_5": 0.4,
+          "mrr": 0.5277777777777778
+        }
+      },
+      "ties": {
+        "queries_with_any_score_tie": 0,
+        "queries_with_top_score_tie": 0,
+        "total_tied_groups": 0,
+        "max_tie_group_size": 1
+      },
+      "rank1_miss_count": 3,
+      "rank1_misses": [
+        {
+          "system_id": "bge_m3",
+          "system_display": "bge-m3",
+          "query_id": "q_qpc1rn",
+          "need_id": "n_4p8q1v",
+          "variant": "finglish",
+          "query_text": "age bekham jensi ke kharidam ro pas bedam, che sharayeti dare?",
+          "gold_doc_id": "d_r4x8n1",
+          "gold_rank": 4,
+          "gold_score": "0.246189",
+          "gold_in_top3": "no",
+          "top1_doc_id": "d_m7k2p9",
+          "top1_score": "0.290199",
+          "top1_title": "پیگیری وضعیت سفارش",
+          "top1_text": "کد رهگیری حداکثر تا ۲۴ ساعت از زمان ثبت سفارش با پیامک ارسال می‌شود. مشتری می‌تواند با واردکردن این کد در صفحه‌ی پیگیری سایت، مرحله‌ی فعلی سفارش را ببیند.",
+          "top2_doc_id": "d_y6b1q4",
+          "top2_score": "0.271629",
+          "top2_title": "ضمانت تعمیر لوازم برقی",
+          "top2_text": "برای محصولات برقی، ۱۸ ماه ضمانت تعمیر از تاریخ تحویل در نظر گرفته شده است.",
+          "top3_doc_id": "d_j7t1n5",
+          "top3_score": "0.260824",
+          "top3_title": "انتقال ضمانت تعمیر به خریدار بعدی",
+          "top3_text": "ضمانت تعمیر کالا فقط برای خریدار اول معتبر است و به خریدار بعدی منتقل نمی‌شود.",
+          "status": "UNREVIEWED - process test only"
+        },
+        {
+          "system_id": "bge_m3",
+          "system_display": "bge-m3",
+          "query_id": "q_02a0ge",
+          "need_id": "n_7k2m9x",
+          "variant": "finglish",
+          "query_text": "sefaresh dadam, alan az koja bebinam be koja reside?",
+          "gold_doc_id": "d_m7k2p9",
+          "gold_rank": 18,
+          "gold_score": "0.174932",
+          "gold_in_top3": "no",
+          "top1_doc_id": "d_h4q9s3",
+          "top1_score": "0.208735",
+          "top1_title": "کالاهای غیربرقی و ضمانت تعمیر",
+          "top1_text": "کالاهای غیربرقی مانند پوشاک و لوازم خانگی غیربرقی مشمول ضمانت تعمیر نیستند.",
+          "top2_doc_id": "d_j7t1n5",
+          "top2_score": "0.200227",
+          "top2_title": "انتقال ضمانت تعمیر به خریدار بعدی",
+          "top2_text": "ضمانت تعمیر کالا فقط برای خریدار اول معتبر است و به خریدار بعدی منتقل نمی‌شود.",
+          "top3_doc_id": "d_z4h8q1",
+          "top3_score": "0.200130",
+          "top3_title": "ویرایش نشانی در حساب کاربری",
+          "top3_text": "کاربر می‌تواند نشانی تحویل را در بخش «آدرس‌های من» از حساب کاربری ویرایش کند.",
+          "status": "UNREVIEWED - process test only"
+        },
+        {
+          "system_id": "bge_m3",
+          "system_display": "bge-m3",
+          "query_id": "q_nyi5ma",
+          "need_id": "n_9r3t6w",
+          "variant": "finglish",
+          "query_text": "marjuim taid shode, pulam ki barmigarde be hesabam?",
+          "gold_doc_id": "d_t9c3v6",
+          "gold_rank": 18,
+          "gold_score": "0.277016",
+          "gold_in_top3": "no",
+          "top1_doc_id": "d_b8m4z5",
+          "top1_score": "0.362027",
+          "top1_title": "صفحه‌ی پرسش‌های متداول",
+          "top1_text": "صفحه‌ی پرسش‌های متداول، پاسخ پرسش‌های عمومی درباره‌ی حساب کاربری و سفارش‌ها را در چند دسته ارائه می‌کند.",
+          "top2_doc_id": "d_v1r4x8",
+          "top2_score": "0.340887",
+          "top2_title": "بازگشت وجه کالای ناموجود",
+          "top2_text": "اگر کالای سفارش‌شده موجود نباشد، فروشگاه سفارش را لغو می‌کند و مبلغ را به حساب بانکی پرداخت‌کننده برمی‌گرداند.",
+          "top3_doc_id": "d_u5m7j3",
+          "top3_score": "0.332477",
+          "top3_title": "حساب بانکی بازگشت وجه سفارش لغوشده",
+          "top3_text": "بازگشت وجه بابت سفارش‌های لغوشده تنها به حساب بانکی پرداخت‌کننده انجام می‌شود.",
+          "status": "UNREVIEWED - process test only"
+        }
+      ]
+    }
+  }
+}

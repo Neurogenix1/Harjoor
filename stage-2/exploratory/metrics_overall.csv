@@ -1,0 +1,5 @@
+﻿system_id,system_display,n_queries,recall_at_1,recall_at_5,mrr,status
+bm25_lucene,BM25 (Lucene 9.12 PersianAnalyzer),25,0.4400,0.6400,0.5469,UNREVIEWED - process test only
+multilingual_e5_small,multilingual-e5-small,25,0.5200,0.7600,0.6438,UNREVIEWED - process test only
+yalda_embedding,Yalda-Embedding,25,0.7600,0.8800,0.8211,UNREVIEWED - process test only
+bge_m3,bge-m3,25,0.8800,0.9200,0.8944,UNREVIEWED - process test only

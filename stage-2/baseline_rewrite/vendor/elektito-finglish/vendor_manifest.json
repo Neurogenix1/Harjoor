@@ -1,0 +1,96 @@
+{
+  "repository": "https://github.com/elektito/finglish",
+  "commit": "b71250293c26ba5401cc156a88b6da340a52ed6b",
+  "pinned_ref": "b71250293c26ba5401cc156a88b6da340a52ed6b",
+  "license": "MIT",
+  "license_file": "LICENSE.txt",
+  "fetched_at": "2026-12-27",
+  "fetch_method": "raw.githubusercontent.com at pinned commit; size and git blob SHA-1 verified against GitHub git tree API",
+  "tree_api_url": "https://api.github.com/repos/elektito/finglish/git/trees/b71250293c26ba5401cc156a88b6da340a52ed6b?recursive=1",
+  "files": [
+    {
+      "path": "LICENSE.txt",
+      "bytes": 1080,
+      "sha256": "ad87692ebdc9dbf38b2494d40135d5fe9ebf07b4494372edbc3167872a50d15b",
+      "git_blob_sha1": "f386b45d352384c2fdeb04416f3b560ead8d788f",
+      "source_url": "https://raw.githubusercontent.com/elektito/finglish/b71250293c26ba5401cc156a88b6da340a52ed6b/LICENSE.txt"
+    },
+    {
+      "path": "README.rst",
+      "bytes": 449,
+      "sha256": "682bf8dfd33696a3ac21de2b54607d5896f06e5eae74a946415d2dffff5bdabe",
+      "git_blob_sha1": "35e208b888b0281c8d3236e42a8b8d667513efe3",
+      "source_url": "https://raw.githubusercontent.com/elektito/finglish/b71250293c26ba5401cc156a88b6da340a52ed6b/README.rst"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_url": "https://raw.githubusercontent.com/elektito/finglish/b71250293c26ba5401cc156a88b6da340a52ed6b/requirements.txt"
+    },
+    {
+      "path": "setup.py",
+      "bytes": 1288,
+      "sha256": "797541c95b29982518a479c91fbc7a5a10fc3ea4edc71db58b4417d8b1c5f736",
+      "git_blob_sha1": "933e1e1712d35f666736baa4d9986c016d2789ae",
+      "source_url": "https://raw.githubusercontent.com/elektito/finglish/b71250293c26ba5401cc156a88b6da340a52ed6b/setup.py"
+    },
+    {
+      "path": "finglish/__init__.py",
+      "bytes": 120,
+      "sha256": "34ad1de11a8793874d90820b65131e076092ecb6670d907913b71a89f7602657",
+      "git_blob_sha1": "5ec364b9987040009d7c94a76f9e6af29bc9338e",
+      "source_url": "https://raw.githubusercontent.com/elektito/finglish/b71250293c26ba5401cc156a88b6da340a52ed6b/finglish/__init__.py"
+    },
+    {
+      "path": "finglish/version.py",
+      "bytes": 22,
+      "sha256": "717bb942496df9390cdb661b60e3bc8dfafa08e07ca7684573602d65cf4ad4db",
+      "git_blob_sha1": "51ed7c486cb0cf770abbe77cbfe470896a06893f",
+      "source_url": "https://raw.githubusercontent.com/elektito/finglish/b71250293c26ba5401cc156a88b6da340a52ed6b/finglish/version.py"
+    },
+    {
+      "path": "finglish/f2p.py",
+      "bytes": 6952,
+      "sha256": "f402b588679e77d1586c3253aa82613cfad56f890f822b1ed1e0afd677b8621c",
+      "git_blob_sha1": "2f1706304294a3773a14aa226db603da56b4e219",
+      "source_url": "https://raw.githubusercontent.com/elektito/finglish/b71250293c26ba5401cc156a88b6da340a52ed6b/finglish/f2p.py"
+    },
+    {
+      "path": "finglish/f2p-beginning.txt",
+      "bytes": 389,
+      "sha256": "fe2ac2b0e7099a9bea678cf312939feca2b2fa430b0016f5574ba25353379074",
+      "git_blob_sha1": "3a5d6a82c8b1cc3621e257ddfe0dd87d8dcc77e3",
+      "source_url": "https://raw.githubusercontent.com/elektito/finglish/b71250293c26ba5401cc156a88b6da340a52ed6b/finglish/f2p-beginning.txt"
+    },
+    {
+      "path": "finglish/f2p-middle.txt",
+      "bytes": 532,
+      "sha256": "4fae9c54e906aa9fd0785306e0e191d2812f64ce68e700b5b6b9c31468db4bff",
+      "git_blob_sha1": "92e91305b996e7fca6dda9e5d5f6985c3af9b9f0",
+      "source_url": "https://raw.githubusercontent.com/elektito/finglish/b71250293c26ba5401cc156a88b6da340a52ed6b/finglish/f2p-middle.txt"
+    },
+    {
+      "path": "finglish/f2p-ending.txt",
+      "bytes": 427,
+      "sha256": "f27ec008dad6349447fdd653dd7debf21692af0dba88e8409e6e62e65589683b",
+      "git_blob_sha1": "521e5d5c2b80d65c970c3e02553a33445fb745c2",
+      "source_url": "https://raw.githubusercontent.com/elektito/finglish/b71250293c26ba5401cc156a88b6da340a52ed6b/finglish/f2p-ending.txt"
+    },
+    {
+      "path": "finglish/f2p-dict.txt",
+      "bytes": 12355,
+      "sha256": "25fb290f6647ba073146e90df795a937aacf5c6f191ddfdd4ccf279f1a9529e3",
+      "git_blob_sha1": "aa9a89fd5f9deb0883ea435c89c52f5c816739b5",
+      "source_url": "https://raw.githubusercontent.com/elektito/finglish/b71250293c26ba5401cc156a88b6da340a52ed6b/finglish/f2p-dict.txt"
+    },
+    {
+      "path": "finglish/persian-word-freq.txt",
+      "bytes": 7111364,
+      "sha256": "05e91f5ae20a7dda6cb260b41afc59d45e0ff881706f9add5b719a43f5c1fc3d",
+      "git_blob_sha1": "582a1b342119f78408077a89e60354fab8599590",
+      "source_url": "https://raw.githubusercontent.com/elektito/finglish/b71250293c26ba5401cc156a88b6da340a52ed6b/finglish/persian-word-freq.txt"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "version": "stage2-dev-v1",
+  "group_key": "need_id",
+  "seed": null,
+  "splits": {
+    "train": [],
+    "dev": [
+      "n_6b7bf7aa",
+      "n_65553a64",
+      "n_d20c946e",
+      "n_52791a31",
+      "n_4025773b"
+    ],
+    "test": []
+  },
+  "notes": "All five supplied needs are in dev. test is empty: this directory contains no test data, and the Stage 1 test split is not included or referenced as data."
+}

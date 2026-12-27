@@ -1,0 +1,17 @@
+﻿system_id,system_display,variant,source_form,gap_recall_at_1,gap_recall_at_5,gap_mrr,source_gap_recall_at_1,source_gap_recall_at_5,source_gap_mrr,status
+bm25_lucene,BM25 (Lucene 9.12 PersianAnalyzer),colloquial,formal,0.0000,0.4000,0.0992,0.0000,0.4000,0.0992,UNREVIEWED - process test only
+bm25_lucene,BM25 (Lucene 9.12 PersianAnalyzer),finglish,colloquial,0.6000,1.0000,0.6831,0.6000,0.6000,0.5839,UNREVIEWED - process test only
+bm25_lucene,BM25 (Lucene 9.12 PersianAnalyzer),typo,formal,0.2000,0.2000,0.1250,0.2000,0.2000,0.1250,UNREVIEWED - process test only
+bm25_lucene,BM25 (Lucene 9.12 PersianAnalyzer),english_mix,formal,0.0000,0.2000,0.0250,0.0000,0.2000,0.0250,UNREVIEWED - process test only
+multilingual_e5_small,multilingual-e5-small,colloquial,formal,0.6000,0.2000,0.4683,0.6000,0.2000,0.4683,UNREVIEWED - process test only
+multilingual_e5_small,multilingual-e5-small,finglish,colloquial,1.0000,1.0000,0.9127,0.4000,0.8000,0.4444,UNREVIEWED - process test only
+multilingual_e5_small,multilingual-e5-small,typo,formal,0.4000,0.0000,0.2000,0.4000,0.0000,0.2000,UNREVIEWED - process test only
+multilingual_e5_small,multilingual-e5-small,english_mix,formal,0.4000,0.0000,0.2000,0.4000,0.0000,0.2000,UNREVIEWED - process test only
+yalda_embedding,Yalda-Embedding,colloquial,formal,0.6000,0.0000,0.3333,0.6000,0.0000,0.3333,UNREVIEWED - process test only
+yalda_embedding,Yalda-Embedding,finglish,colloquial,0.6000,0.6000,0.5610,0.0000,0.6000,0.2277,UNREVIEWED - process test only
+yalda_embedding,Yalda-Embedding,typo,formal,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,UNREVIEWED - process test only
+yalda_embedding,Yalda-Embedding,english_mix,formal,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,UNREVIEWED - process test only
+bge_m3,bge-m3,colloquial,formal,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,UNREVIEWED - process test only
+bge_m3,bge-m3,finglish,colloquial,0.6000,0.4000,0.5278,0.6000,0.4000,0.5278,UNREVIEWED - process test only
+bge_m3,bge-m3,typo,formal,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,UNREVIEWED - process test only
+bge_m3,bge-m3,english_mix,formal,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,UNREVIEWED - process test only
